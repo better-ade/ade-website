@@ -44,3 +44,49 @@ describe("text is never painted on the terminal surface in a theme-flipping colo
     expect(defs.length).toBeGreaterThanOrEqual(2);
   });
 });
+
+/** WCAG relative luminance and contrast, for opaque #rrggbb colours. */
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+function tokens(block: string): Record<string, string> {
+  return Object.fromEntries([...block.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+}
+
+/**
+ * Story W-enterprise-theme: every text token reads at AA (4.5 to 1) on every surface token, in light and in dark, and
+ * the primary button's ink reads on the button. The values are literal hex, so the check needs no browser.
+ */
+describe("contrast AA in light and dark", () => {
+  const light = tokens(/:root\s*\{([^}]*)\}/.exec(css)![1]);
+  const darkData = tokens(/:root\[data-theme="dark"\]\s*\{([^}]*)\}/.exec(css)![1]);
+  const darkSystem = tokens(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/.exec(css)![1]);
+  const dark = { ...light, ...darkData };
+  const INKS = ["text", "text-2", "text-3", "orange", "accent-text", "violet"];
+  const SURFACES = ["bg", "bg-2", "panel", "panel-2"];
+
+  it("the dark theme is the same whether the system or the toggle picks it", () => {
+    expect(darkSystem).toEqual(darkData);
+  });
+
+  for (const [name, theme] of [["light", light], ["dark", dark]] as const) {
+    it(`${name}: each text token is at least 4.5 to 1 on each surface`, () => {
+      for (const ink of INKS) {
+        for (const s of SURFACES) {
+          expect(theme[ink], `--${ink}`).toMatch(/^#[0-9a-f]{6}$/i);
+          expect(theme[s], `--${s}`).toMatch(/^#[0-9a-f]{6}$/i);
+          expect(contrast(theme[ink], theme[s]), `${name}: --${ink} on --${s}`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    });
+
+    it(`${name}: the primary button's ink is at least 4.5 to 1 on the button`, () => {
+      expect(contrast(theme["btn-ink"], theme["btn-bg"]), name).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+});

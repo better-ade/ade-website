@@ -221,9 +221,11 @@ Alternates:
 ## The pages
 
 - The site is three pages: the home page, **Get started** and the **technical paper**.
-- **The home page** is about 500 words in five sections, in this order: the hero (one line, the install command, the
-  drawing); "A day with ADE" (the four steps, one line each); "One ADE Computer per engagement" (one line); "How it
-  works" (the five steps of the loop, one line each); "Used on real work", with links to Get started and the paper. Everything else is on Get started.
+- **The home page** is in buyer order, each section plain or tinted in turn: the hero (the headline, one sub-line,
+  the install command, the drawing); "The problem" (one headline, one paragraph); "How it works" (the five steps of
+  the loop, one line each); "Trust" (four points); "Secure storage" (the security detail); "A day with ADE" (the four
+  steps); "The brain"; "Scenarios"; "One ADE Computer per engagement" (one line); "Used on real work", with links to
+  Get started and the paper. The new words are in "Home page for buyers" below. Everything else is on Get started.
 - **Get started** is numbered steps, one command each, then the ADE Computer, the verification commands and what
   ships. The guide, the Repos page
   and the ADE app page are gone; their addresses, and every older address that pointed at them, redirect to the
@@ -234,6 +236,26 @@ Alternates:
   numbers are as of 23 November 2026 and say so. The home page links it as "Read the technical paper".
 - Where a page used to link to a guide page, it links to the README of the public better-ade repo that documents the
   same thing, or to nothing.
+
+## Home page for buyers
+
+Story W-enterprise-theme. Written for a team lead or CTO: the problem, how ADE works, why it can be trusted. Every
+claim is true on main; no customers, numbers, certifications or compliance claims. Awaiting the owner's approval.
+
+- **Hero sub-line** (under the headline, which is unchanged):
+  AI agents that plan, build and review your software on machines you control. Nothing counts as done until the tests pass.
+- **The problem.** Headline: AI writes code fast. Trusting it is the hard part. Paragraph: An agent that grades its own
+  work can say it passes when it does not, and a key pasted into a chat stays in its history. ADE puts a separate
+  reviewer, a key store and a computer you control between the agents and your work.
+- **Trust.** Headline: Built to be checked, not taken on trust. Four points:
+  - Verified, not self-reported: The reviewer, never the builder, runs the verification command. Green is Done; red
+    goes back to the builder. (ade-method's rules.)
+  - Keys out of the agents’ reach: A key is typed once, at a hidden prompt, into secure storage. Agents never see
+    the value, and the guard refuses commands that print a stored token. (ade-brain's `bin/keys`, ade-skills' guard.)
+  - Open source, under MIT: Read every line: ade-cli, ade-brain, ade-method, ade-skills and ade-secrets are public
+    under the MIT License. (Each repo's LICENSE on main.)
+  - Runs on machines you control: Your Mac or Linux machine, or an ADE Computer: one Ubuntu desktop on a mini PC, a
+    compute instance or your own Docker.
 
 ## What works today, in plain words
 

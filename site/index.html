@@ -10,7 +10,8 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
     <div class="hero-copy">
       <div class="hero-mark"><img src="{{ img }}logo.svg" width="76" height="76" alt=""></div>
       <p class="hero-kicker">ADE Computer &middot; early preview</p>
-      <h1>Your AI delivery team, <span class="grad-text">in a computer you&nbsp;control.</span></h1>
+      <h1>Your AI delivery team, in a computer you&nbsp;control.</h1>
+      <p class="hero-sub">AI agents that plan, build and review your software on machines you control. Nothing counts as done until the tests pass.</p>
       <div class="dl-install hero-install"><code>{{ site.cli_install }}</code></div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{ site.preview_url }}" data-preview-mail>Ask for an early preview <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -20,6 +21,81 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
       {% include downloads.html %}
     </div>
     {% include hero-computer.html %}
+  </div>
+</section>
+
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">The problem</span>
+      <h2>AI writes code fast. Trusting it is the hard part.</h2>
+      <p>An agent that grades its own work can say it passes when it does not, and a key pasted into a chat stays in its history. ADE puts a separate reviewer, a key store and a computer you control between the agents and your work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">How it works</span>
+      <h2>Ticket to Done.</h2>
+    </div>
+    <ol class="flow">
+      <li><span class="flow-step">Ticket</span><p>A small story with a risk level.</p></li>
+      <li><span class="flow-step">Build</span><p>A failing test first, then the code.</p></li>
+      <li><span class="flow-step">Review</span><p>Scaled to the risk.</p></li>
+      <li><span class="flow-step">Verified</span><p>The reviewer, never the builder, runs the tests.</p></li>
+      <li><span class="flow-step">Done</span><p>Green only. Red goes back to the builder.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="trust">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Trust</span>
+      <h2>Built to be checked, not taken on trust.</h2>
+    </div>
+    <div class="trust-grid">
+      <article class="trust-card" data-trust="verification">
+        <h3>Verified, not self-reported</h3>
+        <p>The reviewer, never the builder, runs the verification command. Green is Done; red goes back to the builder.</p>
+      </article>
+      <article class="trust-card" data-trust="security">
+        <h3>Keys out of the agents&rsquo; reach</h3>
+        <p>A key is typed once, at a hidden prompt, into secure storage. Agents never see the value, and the <code data-truth="plugin">guard</code> refuses commands that print a stored token.</p>
+      </article>
+      <article class="trust-card" data-trust="open-source">
+        <h3>Open source, under MIT</h3>
+        <p>Read every line: <a href="https://github.com/better-ade/ade-cli">ade-cli</a>, <a href="https://github.com/better-ade/ade-brain">ade-brain</a>, <a href="https://github.com/better-ade/ade-method">ade-method</a>, <a href="https://github.com/better-ade/ade-skills">ade-skills</a> and <a href="https://github.com/better-ade/ade-secrets">ade-secrets</a> are public under the MIT License.</p>
+      </article>
+      <article class="trust-card" data-trust="local">
+        <h3>Runs on machines you control</h3>
+        <p>Your Mac or Linux machine, or an ADE Computer: one Ubuntu desktop on a mini PC, a compute instance or your own Docker.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="storage">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Secure storage</span>
+      <h2>Keys stay in secure storage.</h2>
+      <p>A key is typed once, at a hidden prompt in your own terminal. Agents never see the value.</p>
+    </div>
+    <figure class="storage-fig">
+      <img class="fig-light" src="/assets/img/paper/keys.svg" alt="Where a key can and cannot go: typed once at a hidden prompt into secure storage; Claude Code receives it at request time; an agent's shell has no path to the value." loading="lazy" width="880" height="300">
+      <img class="fig-dark" src="/assets/img/keys-dark.svg" alt="Where a key can and cannot go: typed once at a hidden prompt into secure storage; Claude Code receives it at request time; an agent's shell has no path to the value." loading="lazy" width="880" height="300">
+    </figure>
+    <ul class="checks storage-list">
+      <li><strong>Where it lives:</strong> the macOS Keychain. On Linux, pass (encrypted), or private owner-only files, which <code>bin/doctor</code> calls the weaker store.</li>
+      <li><strong>How it goes in:</strong> <code>bin/keys set</code>, at a hidden prompt. Never a chat, a file or a command line.</li>
+      <li><strong>How it is used:</strong> Claude Code asks for it through its key helper when it needs it. The hub's files hold names only.</li>
+      <li><strong>How it is shared:</strong> <code>bin/keys share</code> seals it to one person; <code>bin/keys receive</code> opens it into their own storage.</li>
+      <li><strong>If you paste one by mistake:</strong> the paste guard stops a message to Claude that holds a key, before it is sent, and names the command that stores it instead. It knows the common key shapes (Anthropic, OpenAI, GitHub, GitLab, Slack, AWS, Google, Telegram, private keys).</li>
+    </ul>
+    <p class="storage-more"><a class="more" href="/paper/">How it works, in the paper <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -178,43 +254,6 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
       <p data-story="computer">An ADE Computer is one Ubuntu desktop: a mini PC, a compute instance or a container on your own Docker, for dedicated work or several contracts.</p>
       <p><a class="more" href="{{ site.preview_url }}" data-preview-mail>Ask for an early preview <span aria-hidden="true">&rarr;</span></a></p>
     </div>
-  </div>
-</section>
-
-<section class="section" id="how-it-works">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">How it works</span>
-      <h2>Ticket to Done.</h2>
-    </div>
-    <ol class="flow">
-      <li><span class="flow-step">Ticket</span><p>A small story with a risk level.</p></li>
-      <li><span class="flow-step">Build</span><p>A failing test first, then the code.</p></li>
-      <li><span class="flow-step">Review</span><p>Scaled to the risk.</p></li>
-      <li><span class="flow-step">Verified</span><p>The reviewer, never the builder, runs the tests.</p></li>
-      <li><span class="flow-step">Done</span><p>Green only. Red goes back to the builder.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section tint" id="storage">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Secure storage</span>
-      <h2>Keys stay in secure storage.</h2>
-      <p>A key is typed once, at a hidden prompt in your own terminal. Agents never see the value.</p>
-    </div>
-    <figure class="storage-fig">
-      <img src="/assets/img/paper/keys.svg" alt="Where a key can and cannot go: typed once at a hidden prompt into secure storage; Claude Code receives it at request time; an agent's shell has no path to the value." loading="lazy" width="880" height="300">
-    </figure>
-    <ul class="checks storage-list">
-      <li><strong>Where it lives:</strong> the macOS Keychain. On Linux, pass (encrypted), or private owner-only files, which <code>bin/doctor</code> calls the weaker store.</li>
-      <li><strong>How it goes in:</strong> <code>bin/keys set</code>, at a hidden prompt. Never a chat, a file or a command line.</li>
-      <li><strong>How it is used:</strong> Claude Code asks for it through its key helper when it needs it. The hub's files hold names only.</li>
-      <li><strong>How it is shared:</strong> <code>bin/keys share</code> seals it to one person; <code>bin/keys receive</code> opens it into their own storage.</li>
-      <li><strong>If you paste one by mistake:</strong> the paste guard stops a message to Claude that holds a key, before it is sent, and names the command that stores it instead. It knows the common key shapes (Anthropic, OpenAI, GitHub, GitLab, Slack, AWS, Google, Telegram, private keys).</li>
-    </ul>
-    <p class="storage-more"><a class="more" href="/paper/">How it works, in the paper <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
