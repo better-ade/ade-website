@@ -1065,22 +1065,18 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
 .hx-wall { fill: var(--panel-2); }
 .hx-bar, .hx-dock { fill: var(--panel); }
 .hx-rule { fill: none; stroke: var(--line-2); }
-.hx-frame { fill: none; stroke: var(--line-3); }
-.hx-tile { fill: var(--panel-2); stroke: var(--line-2); }
-.hx-tile--on { stroke: var(--orange); }
+.hx-frame { fill: none; stroke: var(--line-2); }
 .hx-ico { fill: none; stroke: var(--c, var(--text-2)); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hx-card { fill: var(--panel); stroke: var(--line-3); }
-.hx-tag { fill: var(--panel); stroke: var(--c); }
-.hx-tag--done { stroke: var(--agent-green); }
+.hx-card { fill: var(--panel); stroke: var(--line-2); }
+.hx-tag { fill: var(--panel); stroke: var(--line-2); }
+.hx-tag--done { stroke: var(--line-2); }
 .hx-key { --c: var(--violet); }
-.hx-phone-body { fill: var(--panel); stroke: var(--line-3); stroke-width: 1.5; }
+.hx-phone-body { fill: var(--panel); stroke: var(--line-2); stroke-width: 1; }
 .hx-web-dot { fill: var(--c); opacity: .45; }
 .hero-caption { position: relative; margin: 12px 0 0; color: var(--text-3); font-size: 13px; line-height: 1.5; text-align: center; }
 .hero-caption code { font: .9em var(--mono); color: var(--text-2); }
-.hx-phone-notch { fill: none; stroke: var(--line-3); stroke-width: 2.5; stroke-linecap: round; }
 .hx-term { fill: var(--term-bg); stroke: var(--term-line); }
 .hx-term-rule { stroke: var(--term-line); }
-.hx-term-dots { stroke: #34353b; stroke-width: 6; stroke-linecap: round; }
 
 /* The agents take the brand colour, then step towards the neutral slate (--violet), in order. */
 .hx-c1 { --c: var(--orange); }
@@ -1088,22 +1084,20 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
 .hx-c3 { --c: color-mix(in srgb, var(--orange) 50%, var(--violet)); }
 .hx-c4 { --c: color-mix(in srgb, var(--orange) 25%, var(--violet)); }
 .hx-c5 { --c: var(--violet); }
-.hx-face-head { fill: var(--c); fill-opacity: .16; stroke: var(--c); stroke-width: 1.5; }
+.hx-face-head { fill: var(--c); fill-opacity: .1; stroke: var(--c); stroke-width: 1.25; }
 .hx-face-dot { fill: var(--c); }
-.hx-face-line { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-linecap: round; }
+.hx-face-line { fill: none; stroke: var(--c); stroke-width: 1.25; stroke-linecap: round; }
 .hx-glow { fill: var(--c); opacity: 0; }
 .hx-job { fill: var(--panel); stroke: var(--c); stroke-width: .8; }
 .hx-ico--s { stroke-width: 2.6; }
 .hx-check-dot { fill: var(--agent-green); }
-.hx-check-tick { fill: none; stroke: var(--panel); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.hx-check-tick { fill: none; stroke: var(--panel); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .hx-bubble { fill: var(--panel-2); stroke: var(--line-2); }
-.hx-bubble--out { stroke: var(--c); }
+.hx-bubble--out { fill: var(--panel); stroke: var(--line-2); }
 .hx-shot { fill: var(--term-bg); }
-.hx-shot-ok { fill: none; stroke: #3fb950; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.hx-shot-line { stroke: #9a9ba3; stroke-width: 1.5; stroke-linecap: round; }
-.hx-ring { fill: none; stroke: var(--c); stroke-width: 2.5; opacity: 0; }
-.hx-wire { fill: none; stroke: var(--line-3); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2 5; }
-.hx-pulse { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-dasharray: .25 1; stroke-dashoffset: .25; opacity: 0; animation-timing-function: linear; }
+.hx-shot-ok { fill: none; stroke: #3fb950; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.hx-wire { fill: none; stroke: var(--line-3); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 1 4; }
+.hx-pulse { fill: none; stroke: var(--c); stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: .25 1; stroke-dashoffset: .25; opacity: 0; animation-timing-function: linear; }
 .hx-cover { fill: var(--term-bg); transform-box: fill-box; transform-origin: 100% 50%; transform: scaleX(0); }
 
 /* The loop, 12 seconds: message, ticket, the Architect's turn, the terminal and its test, Done, the note back, then a

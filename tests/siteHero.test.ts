@@ -200,7 +200,27 @@ describe("the hero's ADE Computer, with the agents at work", () => {
     expect((wire.getAttribute("d")!.match(/M/g) ?? []).length).toBe(6);
     expect(own).toMatch(/\.hx-wire\s*\{[^}]*stroke:\s*var\(--line-3\)[^}]*stroke-dasharray/);
     expect(svg.querySelectorAll(".hx-pulse").length, "one pulse for each hand-off").toBe(7);
-    expect(svg.querySelectorAll(".hx-ring").length, "one ring for each agent").toBe(5);
+  });
+
+  it("is calm and minimal: fewer parts, no ornaments, and quiet lines in the line tokens", () => {
+    // Story W-enterprise-theme: the drawing keeps every part docs/messaging.md asks for and nothing more. No clock in
+    // the top bar, no window buttons on the terminal, no phone notches, no tiles behind the dock's icons and no ring
+    // round a working badge (its light says it works).
+    const drawn = [...svg.querySelectorAll("rect, circle, ellipse, path, line, polygon, text, use")].filter((e) => !e.closest("defs"));
+    expect(drawn.length).toBeLessThanOrEqual(104);
+    expect(svg.querySelectorAll(".hx-term-dots, .hx-phone-notch, .hx-tile, .hx-ring, .hx-shot-line").length).toBe(0);
+    expect(labels("text").filter((t) => /^\d{1,2}:\d{2}$/.test(t))).toEqual([]);
+    expect(own).not.toMatch(/\.hx-(term-dots|phone-notch|tile|ring|shot-line)\b/);
+    // Quiet lines: no stroke over 1.25 units, except the icons, drawn in a 24-unit box and shown at 7 to 11 units.
+    const rules = [...own.matchAll(/(^|\n)([^{}@\n]+)\{([^}]*)\}/g)].map((m) => ({ sel: m[2].trim(), body: m[3] }));
+    for (const r of rules.filter((r) => !/\.hx-ico\b|\.hx-ico--s\b/.test(r.sel))) {
+      const w = /stroke-width:\s*([\d.]+)/.exec(r.body);
+      if (w) expect(Number(w[1]), r.sel).toBeLessThanOrEqual(1.25);
+    }
+    // Outlines in the line tokens, not a role colour: the tags, the message bubble, the cards, the frame, the phones.
+    for (const cls of ["hx-tag", "hx-tag--done", "hx-bubble--out", "hx-card", "hx-frame", "hx-phone-body"]) {
+      expect(own, cls).toMatch(new RegExp(`\\.${cls}\\s*\\{[^}]*stroke:\\s*var\\(--line-[12]\\)`));
+    }
   });
 
   it("draws Telegram as a phone beside the window's lower-left corner, apart from it", () => {
@@ -295,9 +315,8 @@ describe("the hero's ADE Computer, with the agents at work", () => {
     expect(agents.map((g) => g.querySelector(".hx-corner use")!.getAttribute("href"))).toEqual(
       ["#hx-i-orch", "#hx-i-product", "#hx-i-architect", "#hx-i-developer", "#hx-i-reviewer"],
     );
-    // The light shares its role's ring animation, so it glows exactly while that role is working.
+    // The light carries its role's animation, so it glows exactly while that role is working.
     agents.forEach((g, i) => {
-      expect(g.querySelector(".hx-ring")!.classList.contains(`hx-r${i + 1}`)).toBe(true);
       expect(g.querySelector(".hx-glow")!.classList.contains(`hx-r${i + 1}`)).toBe(true);
       expect([...g.classList]).toContain(`hx-c${i + 1}`);
     });
