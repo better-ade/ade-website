@@ -292,16 +292,18 @@ describe("stage_csp: no script, no style attribute, the CSP unchanged, each scen
     expect(head).toContain(
       `content="default-src 'self'; script-src 'self' 'sha256-FsIZN6Mqzes8U6LwztrW72hqF7cLDnCGBES+X937vAQ='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'"`,
     );
-    let changed = "";
+    // Only the policy is held: the theme-color lines beside it follow the site's theme (story W-enterprise-theme).
+    const policy = (text: string) => text.split("\n").find((l) => l.includes('http-equiv="Content-Security-Policy"')) ?? "";
+    let before = "";
     try {
-      changed = execFileSync("git", ["diff", "--name-only", "origin/main", "--", "site/_includes/head.html"], {
+      before = execFileSync("git", ["show", "origin/main:site/_includes/head.html"], {
         cwd: resolve(__dirname, ".."),
         encoding: "utf8",
       });
     } catch {
-      changed = ""; // no git history (an export): the policy text above still holds it
+      before = ""; // no git history (an export): the policy text above still holds it
     }
-    expect(changed.trim()).toBe("");
+    if (before) expect(policy(head)).toBe(policy(before));
   });
 });
 
