@@ -11,13 +11,16 @@ const sec = home.querySelector("#storage");
 const text = ((sec?.textContent) ?? "").replace(/\s+/g, " ");
 
 describe("the home page's secure storage section", () => {
-  it("is a section of its own, with its kicker and heading, right after How it works", () => {
+  // Story W-enterprise-theme puts the home page in buyer order: How it works, then Trust, then this section as the
+  // detail of Trust's security point. It no longer sits right after How it works, nor right before the close.
+  it("is a section of its own, with its kicker and heading, right after Trust", () => {
     expect(sec).not.toBeNull();
     expect(sec!.querySelector(".kicker")!.textContent).toBe("Secure storage");
     expect(sec!.querySelector("h2")!.textContent).toBe("Keys stay in secure storage.");
     const ids = [...home.querySelectorAll("main section[id]")].map((s) => s.id);
-    expect(ids.indexOf("storage")).toBe(ids.indexOf("how-it-works") + 1);
-    expect(ids.indexOf("built-with")).toBe(ids.indexOf("storage") + 1);
+    expect(ids.indexOf("trust")).toBe(ids.indexOf("how-it-works") + 1);
+    expect(ids.indexOf("storage")).toBe(ids.indexOf("trust") + 1);
+    expect(ids[ids.length - 1]).toBe("built-with");
   });
 
   it("keeps the sections alternating plain and tinted", () => {

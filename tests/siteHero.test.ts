@@ -48,9 +48,13 @@ describe("the hero is two columns on a wide screen", () => {
     expect(copy.querySelectorAll("a.btn").length).toBe(2);
     expect(copy.querySelectorAll(".hero-meta").length).toBe(1);
     expect(copy.querySelector(".hero-kicker")).not.toBeNull();
-    // One line saying what ADE is, then the install command; nothing more in words but the download count, when the
-    // build has one (tests/siteDownloads.test.ts).
-    expect(copy.querySelectorAll("p:not(.hero-kicker):not(.hero-meta):not(.downloads)").length).toBe(0);
+    // The headline, one sub-line saying what ADE does (story W-enterprise-theme: a buyer reads what it does before the
+    // install command), then the install command; nothing more in words but the download count, when the build has
+    // one (tests/siteDownloads.test.ts).
+    expect(copy.querySelectorAll("p:not(.hero-kicker):not(.hero-meta):not(.downloads)").length).toBe(1);
+    const sub = copy.querySelector("p.hero-sub")!;
+    expect(sub).not.toBeNull();
+    expect(copy.querySelector("h1")!.nextElementSibling).toBe(sub);
     expect((copy.querySelector(".hero-install code")!.textContent ?? "").trim()).toMatch(/^curl -fsSL \S+\/install\.sh \| bash$/);
     expect(grid.children[1].querySelector("svg.hx")).not.toBeNull();
   });

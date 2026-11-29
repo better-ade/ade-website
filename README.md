@@ -75,6 +75,9 @@ in. This repo is the site that describes them.
   - `siteScenarioWebkit`: the scenario scenes in real browsers, WebKit (Safari) and Chromium, through
     Playwright: desktop and phone width, light and dark, and reduced motion. Each card shows once scrolled to, and
     each scene paints the frame that is playing, at two times in the loop.
+  - `siteTheme`, `siteThemeLayout`: the calm look (story W-enterprise-theme). No gradient text, glow, blur or
+    two-colour gradient; the logo's orange the one brand colour; the home page in buyer order with its Trust section,
+    each claim checked against the repos; and no page wider than the window at 375 and 1440px, light and dark.
 - `scripts/paper-page.py <folder>`: makes `site/paper.md` from the paper's source
   (`ade-technical-paper.md`), and copies its four figures and its PDF
   (`ade-whitepaper.pdf`) into `site/assets/`. The text is copied as it is; the few
