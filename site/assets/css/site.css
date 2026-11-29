@@ -547,6 +547,15 @@ pre {
 /* The secure storage section: the paper's Figure 4 on a white card (it is drawn on white, in both themes), then the list. */
 .storage-fig { max-width: 880px; margin: 0 auto 40px; }
 .storage-fig img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line-2); border-radius: 12px; }
+/* The paper's figure is drawn on white; in the dark theme the section shows keys-dark.svg, the same figure drawn in
+   the dark tokens, whether the system or the toggle picks the theme. */
+.storage-fig img.fig-dark { display: none; background: var(--panel); }
+:root[data-theme="dark"] .storage-fig img.fig-light { display: none; }
+:root[data-theme="dark"] .storage-fig img.fig-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .storage-fig img.fig-light { display: none; }
+  :root:not([data-theme="light"]) .storage-fig img.fig-dark { display: block; }
+}
 .storage-list { max-width: 760px; margin: 0 auto; }
 .storage-more { text-align: center; margin-top: 28px; }
 @media (min-width: 1024px) { .hero-copy .hero-install { margin-left: 0; justify-content: flex-start; } }

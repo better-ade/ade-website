@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { parse, readBuilt, readRepo, site } from "./paths";
 
 /**
@@ -84,5 +84,26 @@ describe("the home page's secure storage section", () => {
     }
     expect(guard).toMatch(/UserPromptSubmit/);
     expect(line).not.toMatch(/never (reach|reaches|written|stored)|not (saved|stored|written)|no local file/i);
+  });
+});
+
+describe("the secure storage figure in both themes (story W-enterprise-theme)", () => {
+  // The paper's Figure 4 (keys.svg) is drawn on white, and an <img> cannot take the page's colours; so the section
+  // shows it in the light theme and a dark drawing of the same figure in the dark one. tests/siteThemeVisual.test.ts
+  // checks which one a browser shows, whichever picks the theme.
+  const figure = sec!.querySelector("figure")!;
+  const imgs = [...figure.querySelectorAll("img")];
+
+  it("has the paper's figure for light and a dark drawing of it for dark, with the same words for a screen reader", () => {
+    expect(imgs.map((i) => [i.className, i.getAttribute("src")])).toEqual([
+      ["fig-light", "/assets/img/paper/keys.svg"],
+      ["fig-dark", "/assets/img/keys-dark.svg"],
+    ]);
+    expect(imgs[1].getAttribute("alt")).toBe(imgs[0].getAttribute("alt"));
+    const dark = readFileSync(site("assets/img/keys-dark.svg"), "utf8");
+    expect(dark).not.toMatch(/fill="(#fff|#ffffff|white)"/i);
+    // The same figure: every word of the paper's drawing is in the dark one.
+    const words = (svg: string) => [...svg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((m) => m[1]);
+    expect(words(dark)).toEqual(words(readFileSync(site("assets/img/paper/keys.svg"), "utf8")));
   });
 });
