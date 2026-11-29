@@ -67,8 +67,9 @@ ade connect clickup
 <li data-role="developer">Developer: <b>Gemini</b></li>
 <li data-role="reviewer">Reviewer: <b>DeepSeek</b></li>
 </ul>
+<p>The orchestrator runs on Claude. In your own hubs it can also run on DeepSeek, Kimi or Qwen, once that service passes the orchestrator's live check. <span class="coming">Coming</span></p>
 <p>Specialists such as <b class="specialist">Support</b> and <b class="specialist">Sysadmin</b> are loaded when needed.</p>
-<p>Available today: <span class="svc-now"><span>Claude</span>, <span>DeepSeek</span>, <span>Gemini</span></span>. Not yet: <span class="svc-soon"><span><b>GLM</b> <span class="coming">Coming</span></span>, <span><b>Muse</b> <span class="coming">Coming</span></span></span></p>
+<p>Available today: <span class="svc-now"><span>Claude</span>, <span>DeepSeek</span>, <span>Gemini</span></span>. Not yet: <span class="svc-soon"><span><b>Kimi</b> <span class="coming">Coming</span></span>, <span><b>Qwen</b> <span class="coming">Coming</span></span></span></p>
 </div>
 
 ## 3. Projects and customers
