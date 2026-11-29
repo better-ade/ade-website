@@ -440,7 +440,7 @@ pre {
 }
 @media (max-width: 420px) {
   .wrap { padding: 0 16px; }
-  .hero h1 { font-size: 40px; letter-spacing: -0.045em; }
+  .hero h1 { font-size: 36px; letter-spacing: -0.04em; }
   .hero-cta .btn { flex: 1 1 100%; }
   .footer-cols { gap: 28px 40px; }
 }
@@ -1025,7 +1025,7 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
   .hero-grid .hero-mark { width: 48px; height: 48px; margin: 0 0 22px; }
   .hero-grid .hero-mark img { width: 48px; height: 48px; border-radius: 12px; }
   .hero-grid .hero-kicker { margin-top: 0; }
-  .hero-grid h1 { font-size: clamp(48px, 4vw, 56px); margin: 18px 0 20px; }
+  .hero-grid h1 { font-size: clamp(44px, 3.4vw, 48px); margin: 18px 0 20px; }
   .hero-grid .hero-sub { margin: 0 0 26px; }
   .hero-grid .hero-cta, .hero-grid .hero-meta { justify-content: flex-start; }
   .hero-grid .hero-computer { margin: 0; max-width: none; }

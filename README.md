@@ -78,6 +78,8 @@ in. This repo is the site that describes them.
   - `siteTheme`, `siteThemeLayout`: the calm look (story W-enterprise-theme). No gradient text, glow, blur or
     two-colour gradient; the logo's orange the one brand colour; the home page in buyer order with its Trust section,
     each claim checked against the repos; and no page wider than the window at 375 and 1440px, light and dark.
+  - `siteThemeVisual`: the calm look as Chromium draws it, through Playwright: the hero headline two or three lines
+    from 1024 to 1920px and at most three at 375px.
 - `scripts/paper-page.py <folder>`: makes `site/paper.md` from the paper's source
   (`ade-technical-paper.md`), and copies its four figures and its PDF
   (`ade-whitepaper.pdf`) into `site/assets/`. The text is copied as it is; the few
