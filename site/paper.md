@@ -148,8 +148,9 @@ terminal. Entries are scanned for instruction-like content before they load, so 
 
 ### 3.5 Mixed AI services
 
-Each role can run on a different service. Today ADE runs Claude, DeepSeek and Gemini, with GLM and Muse waiting on their
-live test <span class="coming">Coming</span>. Every service is tested live before a role may use it; a failed test offers to sign in again, retry, switch
+Each role can run on a different service. Today ADE runs Claude, DeepSeek and Gemini, with Kimi and Qwen waiting on their
+live test <span class="coming">Coming</span>. The orchestrator runs on Claude; running it on DeepSeek, Kimi or Qwen, in the owner's own hubs
+only, is next <span class="coming">Coming</span>. Every service is tested live before a role may use it; a failed test offers to sign in again, retry, switch
 service, or go on untested, which is recorded as untested and keeps that service out of focus roles.
 
 ### 3.6 ADE Computer
@@ -304,7 +305,7 @@ Benchmarks such as SWE-bench [5] measure whether a model can resolve a real issu
 - <span class="coming">Coming</span> Approval buttons on Telegram for every focus agent; pairing without slash commands;
   `ade connect` for GitHub.
 - {:.later}Later: progress commands on Telegram; per-hub keys (`ade key`, `ade vault`); ADE Computer in the cloud;
-  Kimi and ChatGPT as services; a code-security plugin.
+  ChatGPT as a service; a code-security plugin.
 
 ## 9. Conclusion
 

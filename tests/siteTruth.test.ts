@@ -217,7 +217,10 @@ describe("numbers and versions", () => {
  * one is merged, take it off this list and drop its labels in the same change.
  */
 const NOT_MERGED: [string, RegExp][] = [
-  ["the GLM and Muse providers", /\b(GLM|Muse)\b/i],
+  // In ade-brain's provider list with no go line yet (bin/lib.sh providers(), provider_feature_go).
+  ["the Kimi and Qwen providers", /\b(Kimi|Qwen)\b/i],
+  // ade-brain story SP3 (bin/root --provider): not merged, and no provider has an orchestrator go.
+  ["the orchestrator on another service", /orchestrator[^.]*\b(DeepSeek|Kimi|Qwen)\b|running it on (DeepSeek|Kimi|Qwen)/i],
   ["the Gemini CLI in ade setup's live test", /live test[^.|]*Gemini|Gemini[^.|]*live test/i],
   ["an Anthropic API key or DeepSeek for the orchestrator", /(API key|DeepSeek) for the orchestrator|API key kept in the hub/i],
   // ade connect (ade-cli A16) is merged; the recipes it reads for these services are `held` in ade-skills (K7 makes
@@ -234,7 +237,7 @@ const NEXT = ["approval buttons for focus agents", "Telegram pairing without typ
  * per item. Anywhere else on the site, none of these is mentioned at all.
  */
 const LATER: [string, RegExp][] = [
-  ["the Kimi and ChatGPT providers (nothing for either is in ade-cli yet)", /\b(Kimi|ChatGPT)\b/i],
+  ["the ChatGPT provider (nothing for it is in ade-cli or ade-brain yet)", /\bChatGPT\b/i],
   ["ade key and ade vault inside ade, with keys per hub (ade-cli A13, A14; ade-brain H2)", /\bade (key|vault)\b|keys` on ade-secrets/i],
   ["the Telegram commands for status and progress", /Telegram commands|progress commands|(?:^|[\s(,])\/(status|progress|start|stop)\b/i],
   ["ADE Computer in the cloud", /\bin the cloud\b|\bFly(\.io)?\b/],

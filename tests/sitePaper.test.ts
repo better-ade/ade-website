@@ -167,8 +167,18 @@ describe("what the paper says is true of the repos", () => {
       expect(live, id).toContain(id);
       expect(gated.has(id), id).toBe(false);
     }
-    for (const id of ["glm", "muse"]) expect(gated.has(id), id).toBe(true);
-    expect(para.querySelector(".coming")).not.toBeNull();
+    // Kimi and Qwen are rows in ade-brain with no go line yet; no provider has an orchestrator go.
+    const lib = readRepo("brain", "bin/lib.sh");
+    const rows = /^providers\(\) \{ echo "([^"]*)"; \}/m.exec(lib)![1].split(/\s+/);
+    for (const id of ["kimi", "qwen"]) {
+      expect(rows, id).toContain(id);
+      expect(lib, id).not.toMatch(new RegExp(`^\\s*${id}:[a-z]+\\) return 0`, "m"));
+    }
+    expect(lib).not.toMatch(/^\s*[a-z]+:orchestrator\) return 0/m);
+    const said = (para.textContent ?? "").replace(/\s+/g, " ");
+    expect(said).toContain("with Kimi and Qwen waiting on their live test");
+    expect(said).toContain("The orchestrator runs on Claude; running it on DeepSeek, Kimi or Qwen, in the owner’s own hubs only, is next");
+    expect(para.querySelectorAll(".coming").length).toBe(2);
   });
 
   it("the sixth security point says what bin/keys receive checks in a signed block (ade-brain story I5)", () => {
