@@ -202,3 +202,18 @@ describe("the home page has the trust section", () => {
 function readFileSyncSafe(path: string): string {
   return readFileSync(resolve(__dirname, "..", path), "utf8");
 }
+
+describe("the browser's colour bar follows the new theme", () => {
+  /** The value of `--<name>` in a block of the stylesheet. */
+  const token = (block: string, name: string) => new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, "i").exec(block)![1].toLowerCase();
+  const light = css.slice(css.indexOf(":root {"), css.indexOf("@media (prefers-color-scheme: dark)"));
+  const dark = css.slice(css.indexOf(':root[data-theme="dark"] {'));
+  const meta = (scheme: string) =>
+    home.querySelector(`meta[name="theme-color"][media="(prefers-color-scheme: ${scheme})"]`)?.getAttribute("content")?.toLowerCase();
+
+  it("each theme-color is the page background of its theme", () => {
+    expect(meta("light")).toBe(token(light, "bg"));
+    expect(meta("dark")).toBe(token(dark, "bg"));
+    expect(meta("dark")).toBe("#0c0c0d");
+  });
+});
