@@ -9,7 +9,7 @@ As a software engineer landing on the home page, I want the first line to say wh
 for software engineers, and the next line to say what makes it self-improving, so the claim is one I can check.
 
 ## Acceptance criteria (tests/siteHero.test.ts, "leads with self-improving agentic AI ...")
-1. The h1 is "Self-improving agentic AI for software engineers.", the gradient on "for software engineers.".
+1. The h1 is "Self-improving agentic AI for software engineers." (plain, as the theme has no gradient text).
 2. The sub-line says "It learns how you work, with your yes." and that nothing counts as done until the tests pass.
 3. The home page's title and meta description say the same; the footer line and the social image's alt text too.
 4. `docs/messaging.md` holds the headline and the sub-line first (the existing messaging test holds the sub-line).

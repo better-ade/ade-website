@@ -65,7 +65,7 @@ describe("the hero is two columns on a wide screen", () => {
     const flatText = (n: Element | null) => (n?.textContent ?? "").replace(/\s+/g, " ").trim();
     const h1 = hero.querySelector("h1")!;
     expect(flatText(h1)).toBe("Self-improving agentic AI for software engineers.");
-    expect(flatText(h1.querySelector(".grad-text"))).toBe("for software engineers.");
+    expect(h1.querySelector(".grad-text")).toBeNull();   // the theme has no gradient text (W-enterprise-theme)
     const sub = flatText(hero.querySelector("p.hero-sub"));
     expect(sub).toContain("It learns how you work, with your yes.");
     expect(sub).toContain("nothing counts as done until the tests pass");
