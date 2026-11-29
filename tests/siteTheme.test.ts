@@ -113,10 +113,10 @@ describe("one brand colour", () => {
 });
 
 /** The home page, in buyer order (section ids; the hero has none). */
-const ORDER = ["problem", "how-it-works", "trust", "storage", "story", "persona", "scenarios", "computer", "built-with"];
+const ORDER = ["problem", "how-it-works", "trust", "storage", "persona", "scenarios", "computer", "built-with"];
 
 describe("the home page is in buyer order", () => {
-  it("the problem, how it works, trust, its security detail, then the day, the brain, the scenarios, the computer and the close", () => {
+  it("the problem, how it works, trust, its security detail, then the brain, the scenarios, the computer and the close", () => {
     const sections = [...home.querySelectorAll("main > section")];
     expect(sections[0].classList.contains("hero")).toBe(true);
     expect(sections.slice(1).map((s) => s.id)).toEqual(ORDER);
@@ -154,13 +154,13 @@ describe("the home page has the trust section", () => {
     expect(readRepo("method", "rules.md")).toMatch(/reviewer\*\*, never the builder, runs the verification command/);
   });
 
-  it("security: keys at a hidden prompt, out of agents' reach, and the guard; each as ade-brain and ade-skills ship it", () => {
+  it("security: keys at a hidden prompt, out of agents' reach, as ade-brain ships it", () => {
     const el = sec.querySelector('[data-trust="security"]')!;
     const text = flat(el);
     expect(text).toMatch(/hidden prompt/);
-    expect(text).toMatch(/Agents never see/);
-    expect(el.querySelector('[data-truth="plugin"]')?.textContent).toBe("guard");
+    expect(text).toMatch(/agents never see/i);
     expect(readRepo("brain", "bin/keys")).toMatch(/hidden prompt/);
+    // Story W-less-text: the guard is named on Get started now (tests/siteLessText.test.ts, facts_retargeted).
   });
 
   it("open source: every repo it names is a public better-ade repo whose LICENSE on main is MIT", () => {
@@ -183,7 +183,10 @@ describe("the home page has the trust section", () => {
   it("runs locally: on machines you control, and it claims no hosted service, certification or customer count", () => {
     const text = flat(sec.querySelector('[data-trust="local"]'));
     expect(text).toMatch(/Mac/);
-    expect(text).toMatch(/Ubuntu/);
+    expect(text).toMatch(/Linux/);
+    expect(text).toMatch(/ADE Computer/);
+    // Story W-less-text: what an ADE Computer is (one Ubuntu desktop) is said in its own section now.
+    expect(flat(home.querySelector("#computer"))).toMatch(/Ubuntu desktop/);
     expect(flat(sec)).not.toMatch(/SOC ?2|ISO ?27001|HIPAA|GDPR|certified|compliant|trusted by|\d+\s*(teams|companies|customers)/i);
   });
 

@@ -17,10 +17,11 @@ const titles = readdirSync(resolve(REPOS.brain, "personas"))
   .map((f) => /^title:\s*(.+)$/m.exec(readRepo("brain", `personas/${f}`))![1].trim());
 
 describe("a persona grows with the brain (home page)", () => {
-  it("the home page has the persona section after the story, with the owner's headline", () => {
-    const story = home.querySelector("#story")!;
+  it("the home page has the persona section after Secure storage, with the owner's headline", () => {
+    // Story W-less-text removed "A day with ADE", which came between them.
+    const storage = home.querySelector("#storage")!;
     expect(section).toBeTruthy();
-    expect(story.nextElementSibling).toBe(section);
+    expect(storage.nextElementSibling).toBe(section);
     expect(flat(section.querySelector("h2"))).toBe(HEADLINE);
     expect(flat(section.querySelector(".kicker"))).toBe("The brain");
     const link = section.querySelector("a[href*='ade-brain']");
@@ -38,32 +39,15 @@ describe("a persona grows with the brain (home page)", () => {
   it("the persona count is ade-brain's", () => {
     const n = titles.length;
     expect(text()).toContain(`One of ${n} personas`);
-    // Each persona named matches one of ade-brain's titles (by its key words).
-    for (const word of ["staff", "devops", "data engineer", "security", "fractional cto"]) {
-      expect(titles.some((t) => t.toLowerCase().includes(word)), word).toBe(true);
-    }
   });
 
-  it("every command named is real", () => {
-    const readme = readRepo("brain", "README.md");
-    const has = (script: string, needle: string) => {
-      const src = readRepo("brain", `bin/${script}`);
-      expect(src + readme, `${script} ${needle}`).toContain(needle);
-    };
-    for (const cmd of ["bin/init --persona", "bin/new projects/shop --repo", "bin/learn", "bin/brain search"]) {
-      expect(text(), cmd).toContain(cmd);
-    }
-    has("init", "--persona");
-    has("new", "--repo");
-    has("learn", "learn");
-    has("brain", "search");
+  it("names no command or example: the commands are on Get started and in ade-brain's README (story W-less-text)", () => {
+    expect(section.querySelectorAll("code").length).toBe(0);
   });
 
-  it("the learning limit matches the brain", () => {
-    const m = /HUB_LEARN_LINES:-(\d+)/.exec(readRepo("brain", "bin/learn"))!;
-    expect(text()).toContain(`At most ${m[1]} lines load into each session`);
+  it("a learned rule takes effect only after you confirm it, as ade-brain's bin/learn does", () => {
     expect(readRepo("brain", "bin/learn")).toMatch(/bin\/learn confirm[^\n]*\n?[^\n]*own terminal/);
-    expect(text()).toContain("confirm it in your own terminal");
+    expect(text()).toContain("only after you confirm them");
   });
 
   it("messaging.md carries the same five steps", () => {

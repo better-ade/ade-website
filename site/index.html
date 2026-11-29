@@ -29,7 +29,7 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
     <div class="section-head">
       <span class="kicker">The problem</span>
       <h2>AI writes code fast. Trusting it is the hard part.</h2>
-      <p>An agent that grades its own work can say it passes when it does not, and a key pasted into a chat stays in its history. ADE puts a separate reviewer, a key store and a computer you control between the agents and your work.</p>
+      <p>ADE puts a separate reviewer, a key store and a computer you control between the agents and your work.</p>
     </div>
   </div>
 </section>
@@ -59,19 +59,19 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
     <div class="trust-grid">
       <article class="trust-card" data-trust="verification">
         <h3>Verified, not self-reported</h3>
-        <p>The reviewer, never the builder, runs the verification command. Green is Done; red goes back to the builder.</p>
+        <p>The reviewer, never the builder, runs the tests.</p>
       </article>
       <article class="trust-card" data-trust="security">
         <h3>Keys out of the agents&rsquo; reach</h3>
-        <p>A key is typed once, at a hidden prompt, into secure storage. Agents never see the value, and the <code data-truth="plugin">guard</code> refuses commands that print a stored token.</p>
+        <p>Typed once at a hidden prompt; agents never see them.</p>
       </article>
       <article class="trust-card" data-trust="open-source">
         <h3>Open source, under MIT</h3>
-        <p>Read every line: <a href="https://github.com/better-ade/ade-cli">ade-cli</a>, <a href="https://github.com/better-ade/ade-brain">ade-brain</a>, <a href="https://github.com/better-ade/ade-method">ade-method</a>, <a href="https://github.com/better-ade/ade-skills">ade-skills</a> and <a href="https://github.com/better-ade/ade-secrets">ade-secrets</a> are public under the MIT License.</p>
+        <p>Read every line: <a href="https://github.com/better-ade/ade-cli">ade-cli</a>, <a href="https://github.com/better-ade/ade-brain">ade-brain</a>, <a href="https://github.com/better-ade/ade-method">ade-method</a>, <a href="https://github.com/better-ade/ade-skills">ade-skills</a>, <a href="https://github.com/better-ade/ade-secrets">ade-secrets</a>.</p>
       </article>
       <article class="trust-card" data-trust="local">
         <h3>Runs on machines you control</h3>
-        <p>Your Mac or Linux machine, or an ADE Computer: one Ubuntu desktop on a mini PC, a compute instance or your own Docker.</p>
+        <p>Your Mac, Linux, or an ADE Computer.</p>
       </article>
     </div>
   </div>
@@ -82,51 +82,17 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
     <div class="section-head">
       <span class="kicker">Secure storage</span>
       <h2>Keys stay in secure storage.</h2>
-      <p>A key is typed once, at a hidden prompt in your own terminal. Agents never see the value.</p>
+      <p>A key is typed once, at a hidden prompt. Agents never see the value.</p>
     </div>
     <figure class="storage-fig">
       <img class="fig-light" src="/assets/img/paper/keys.svg" alt="Where a key can and cannot go: typed once at a hidden prompt into secure storage; Claude Code receives it at request time; an agent's shell has no path to the value." loading="lazy" width="880" height="300">
       <img class="fig-dark" src="/assets/img/keys-dark.svg" alt="Where a key can and cannot go: typed once at a hidden prompt into secure storage; Claude Code receives it at request time; an agent's shell has no path to the value." loading="lazy" width="880" height="300">
     </figure>
-    <ul class="checks storage-list">
-      <li><strong>Where it lives:</strong> the macOS Keychain. On Linux, pass (encrypted), or private owner-only files, which <code>bin/doctor</code> calls the weaker store.</li>
-      <li><strong>How it goes in:</strong> <code>bin/keys set</code>, at a hidden prompt. Never a chat, a file or a command line.</li>
-      <li><strong>How it is used:</strong> Claude Code asks for it through its key helper when it needs it. The hub's files hold names only.</li>
-      <li><strong>How it is shared:</strong> <code>bin/keys share</code> seals it to one person; <code>bin/keys receive</code> opens it into their own storage.</li>
-      <li><strong>If you paste one by mistake:</strong> the paste guard stops a message to Claude that holds a key, before it is sent, and names the command that stores it instead. It knows the common key shapes (Anthropic, OpenAI, GitHub, GitLab, Slack, AWS, Google, Telegram, private keys).</li>
-    </ul>
-    <p class="storage-more"><a class="more" href="/paper/">How it works, in the paper <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="storage-more"><a class="more" href="/paper/">How it works <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
-<section class="section" id="story">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">A day with ADE</span>
-      <h2>One engineer, four steps.</h2>
-    </div>
-    <div class="orx-cards orx-cards--two">
-      <article class="orx-card" data-story="you">
-        <span class="feat-eyebrow">Step 1 &middot; You</span>
-        <p>Pick your persona; ADE&rsquo;s roles plan, build and review.</p>
-      </article>
-      <article class="orx-card" data-story="context">
-        <span class="feat-eyebrow">Step 2 &middot; Your context, tools and access</span>
-        <p>Sign in once; every change to a tool asks first.</p>
-      </article>
-      <article class="orx-card" data-story="projects">
-        <span class="feat-eyebrow">Step 3 &middot; Projects and customers</span>
-        <p>A focus agent per project or customer, several at once.</p>
-      </article>
-      <article class="orx-card" data-story="control">
-        <span class="feat-eyebrow">Step 4 &middot; Run it from the terminal or Telegram</span>
-        <p><code>ade ui</code> at your desk, your own Telegram bot on your phone.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section tint" id="persona">
+<section class="section" id="persona">
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">The brain</span>
@@ -135,31 +101,31 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
     <div class="orx-cards orx-cards--five">
       <article class="orx-card" data-persona="pick">
         <span class="feat-eyebrow">1. Pick who it is.</span>
-        <p>One of 13 personas (staff engineer, DevOps/SRE, data engineer, security engineer, fractional CTO &hellip;) or your own. <code>bin/init --persona devops-sre --client "a fintech client"</code> makes a private hub: one persona, one client, with its habits, work folders and suggested model.</p>
+        <p>One of 13 personas, or your own.</p>
       </article>
       <article class="orx-card" data-persona="work">
         <span class="feat-eyebrow">2. Give it the work.</span>
-        <p><code>bin/new projects/shop --repo ...</code> brings in each project: its own agent, state and access list; the client&rsquo;s code stays in its own repos.</p>
+        <p>Each project gets its own agent.</p>
       </article>
       <article class="orx-card" data-persona="day">
         <span class="feat-eyebrow">3. It starts each day knowing what is live.</span>
-        <p>A morning briefing: what is open, waiting and stale. Every session reads the folders&rsquo; state and the journal, so no agent starts from zero.</p>
+        <p>A morning briefing: what is open, waiting and stale.</p>
       </article>
       <article class="orx-card" data-persona="learn">
         <span class="feat-eyebrow">4. It learns how you work, with your yes.</span>
-        <p>Correct an agent or repeat a preference and it records the rule in your words; it takes effect only after you confirm it in your own terminal. At most 30 lines load into each session; <code>bin/learn</code> shows, edits or forgets any of them.</p>
+        <p>It records your rules only after you confirm them.</p>
       </article>
       <article class="orx-card" data-persona="remember">
         <span class="feat-eyebrow">5. It remembers everything, locally.</span>
-        <p><code>bin/brain search "what did the client decide about SMS"</code> finds any note, decision or journal entry by keyword and meaning, on your machine; nothing leaves it.</p>
+        <p>Search every note and decision, on your machine.</p>
       </article>
     </div>
-    <p class="persona-close">One hub per client, so clients never mix. Over weeks, the persona knows the client the way a senior engineer does.</p>
+    <p class="persona-close">One hub per client, so clients never mix.</p>
     <p><a class="more" href="{{ site.brain_repo }}">See ade-brain on GitHub <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
-<section class="section" id="scenarios">
+<section class="section tint" id="scenarios">
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Scenarios</span>
@@ -184,69 +150,39 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
       <article class="scn scn-n5" data-scenario="jan">
         <h3>Jan, a new software engineer</h3>
         <div class="scn-stage">{% include scene-jan.html %}</div>
-        <ol class="scenario-steps scn-steps">
-          <li><strong>Hired.</strong> <span class="scn-say">Jan joins a company as a software engineer.</span></li>
-          <li><strong>Sets up a copilot.</strong> <span class="scn-say"><code>ade hub new</code> with the staff software engineer persona: Jan&rsquo;s own hub, private, with the company&rsquo;s projects added by <code>ade project add</code>.</span></li>
-          <li><strong>Uses it daily.</strong> <span class="scn-say">A morning briefing, a focus agent per ticket, the tests as the judge of Done. Over weeks it learns how Jan works, with Jan&rsquo;s yes.</span></li>
-          <li><strong>Runs tasks from the phone.</strong> <span class="scn-say">Away from the desk, Jan sends a task to his own Telegram bot and gets &ldquo;Done&rdquo; back with proof: the tests passed, and a picture of the agent&rsquo;s screen.</span></li>
-          <li><strong>Delivers value.</strong> <span class="scn-say">Tickets ship reviewed and tested, so Jan gives his company and its customers more working software, sooner.</span></li>
-        </ol>
+        <p class="scn-line">A private copilot that learns how Jan works, and ships tickets that are reviewed and tested.</p>
       </article>
       <article class="scn scn-n4" data-scenario="alvin">
         <h3>Alvin, a new hands-on CTO</h3>
         <div class="scn-stage">{% include scene-alvin.html %}</div>
-        <ol class="scenario-steps scn-steps">
-          <li><strong>Takes the job.</strong> <span class="scn-say">Alvin joins a startup as its CTO and still writes code.</span></li>
-          <li><strong>Sets up a hub.</strong> <span class="scn-say"><code>ade hub new</code> with the fractional CTO persona: the company&rsquo;s projects, its architecture decisions and the team&rsquo;s rules in one private hub.</span></li>
-          <li><strong>Leads and builds.</strong> <span class="scn-say">Alvin writes the stories and approves them; <code>ade dispatch</code> sends them to the projects&rsquo; agents, and each change is reviewed by its risk before it counts.</span></li>
-          <li><strong>Stays on top of it.</strong> <span class="scn-say">The morning briefing says what is open, waiting and stale across every project, and <code>bin/brain search</code> finds any past decision in seconds.</span></li>
-        </ol>
+        <p class="scn-line">Writes and approves the stories; agents build them, and each change is reviewed by its risk.</p>
       </article>
       <article class="scn scn-n4" data-scenario="robert">
         <h3>Robert, a one-person software consultancy</h3>
         <div class="scn-stage">{% include scene-robert.html %}</div>
-        <ol class="scenario-steps scn-steps">
-          <li><strong>Works alone.</strong> <span class="scn-say">Robert sells software engineering and consulting to several clients, with no team behind him.</span></li>
-          <li><strong>One hub per client.</strong> <span class="scn-say"><code>ade hub new</code> once per client, so their code, rules and secrets never mix.</span></li>
-          <li><strong>Gets a team&rsquo;s process.</strong> <span class="scn-say">Agents plan, build and review each client&rsquo;s work; nothing counts as done until the tests pass, so Robert ships what a small team would.</span></li>
-          <li><strong>Runs it from anywhere.</strong> <span class="scn-say"><code>ade dispatch</code> sends tasks to every client&rsquo;s projects at once; Robert follows them on Telegram and approves at the terminal.</span></li>
-        </ol>
+        <p class="scn-line">One hub per client, so clients never mix, and a team&rsquo;s process with no team.</p>
       </article>
       <article class="scn scn-n3" data-scenario="sam">
         <h3>Sam, on call for the platform</h3>
         <div class="scn-stage">{% include scene-sam.html %}</div>
-        <ol class="scenario-steps scn-steps">
-          <li><strong>Gets paged.</strong> <span class="scn-say">Something is wrong in production at night.</span></li>
-          <li><strong>Asks in plain words.</strong> <span class="scn-say">From the phone, on Sam&rsquo;s own Telegram bot: &ldquo;check why the API is slow&rdquo;.</span></li>
-          <li><strong>Stays in control.</strong> <span class="scn-say">The DevOps/SRE persona investigates and drafts the fix; nothing touches production without Sam&rsquo;s yes.</span></li>
-        </ol>
+        <p class="scn-line">Asks the bot from the phone at night; nothing touches production without Sam&rsquo;s yes.</p>
       </article>
       <article class="scn scn-n4" data-scenario="team">
         <h3>Ana, Ben and Chris, three engineers sharing one brain</h3>
         <div class="scn-stage">{% include scene-team.html %}</div>
-        <ol class="scenario-steps scn-steps">
-          <li><strong>One hub.</strong> <span class="scn-say">Ana makes the team&rsquo;s hub with <code>ade hub new</code>; Ben and Chris join it with <code>ade hub import &lt;url&gt; --share</code>.</span></li>
-          <li><strong>Shared memory.</strong> <span class="scn-say">The journal, the decisions and each project&rsquo;s state are the same for all three; <code>bin/sync</code> keeps them current, so every session knows what the others did.</span></li>
-          <li><strong>Own agents, own keys.</strong> <span class="scn-say">Each runs their own focus agents on their own tickets and sets their own keys; no key is shared.</span></li>
-          <li><strong>One bar for Done.</strong> <span class="scn-say">The same rules and the same tests for everyone, so nobody&rsquo;s work counts until the tests pass.</span></li>
-        </ol>
+        <p class="scn-line">One shared memory and one bar for Done; each with their own agents and keys.</p>
       </article>
       <article class="scn scn-n4" data-scenario="mentor">
         <h3>Mia teaching Leo, a senior and a junior engineer</h3>
         <div class="scn-stage">{% include scene-mentor.html %}</div>
-        <ol class="scenario-steps scn-steps">
-          <li><strong>Shares the hub.</strong> <span class="scn-say">Mia brings Leo into the team&rsquo;s hub with <code>ade hub import &lt;url&gt; --share</code>.</span></li>
-          <li><strong>Learns from the record.</strong> <span class="scn-say">Leo&rsquo;s agents read the same journal, decisions and project notes Mia&rsquo;s do; <code>bin/brain search</code> finds why something was done.</span></li>
-          <li><strong>Builds with guard rails.</strong> <span class="scn-say">Leo takes his own tickets with his own agents; the tests decide Done, and each change is reviewed by its risk before it counts.</span></li>
-          <li><strong>Reviews what matters.</strong> <span class="scn-say">Mia reads Leo&rsquo;s stories and reviews, not every line, and spends her time on the decisions he can&rsquo;t make yet.</span></li>
-        </ol>
+        <p class="scn-line">Leo builds with guard rails; Mia reviews the decisions, not every line.</p>
       </article>
     </fieldset>
     <p class="scenarios-close">In every scenario, the human runs the connection: the people, the decisions and the yes. AI agents run the execution and the support.</p>
   </div>
 </section>
 
-<section class="section tint" id="computer">
+<section class="section" id="computer">
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">ADE Computer</span>
@@ -257,7 +193,7 @@ description: Your AI delivery team, in a computer you control. A separate Ubuntu
   </div>
 </section>
 
-<section class="section" id="built-with">
+<section class="section tint" id="built-with">
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Used on real work</span>

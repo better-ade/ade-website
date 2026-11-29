@@ -38,18 +38,12 @@ const recipes: Recipe[] = readdirSync(recipeDir)
 const plugins: { name: string }[] = JSON.parse(readRepo("skills", ".claude-plugin/marketplace.json")).plugins;
 
 describe("one engineer's day, across the site", () => {
-  it("the home page tells the four steps in order, then the ADE Computer line", () => {
-    const cards = [...home.querySelectorAll("#story [data-story]")];
-    expect(cards.map((c) => c.getAttribute("data-story"))).toEqual([...STEPS]);
-    for (const [i, c] of cards.entries()) {
-      expect(flat(c.querySelector(".feat-eyebrow")), STEPS[i]).toBe(`Step ${i + 1} · ${NAMES[i]}`);
-      // One line each.
-      expect(c.querySelectorAll("p").length, STEPS[i]).toBe(1);
-      expect(c.querySelectorAll("ul, ol, h3").length, STEPS[i]).toBe(0);
-    }
+  it("the home page no longer tells the four steps (story W-less-text); its ADE Computer line stays", () => {
+    // The day is told on Get started (below) and in the paper's opening; the home page dropped "A day with ADE".
+    expect(home.querySelector("#story")).toBeNull();
+    expect(home.querySelectorAll("[data-story]:not([data-story='computer'])").length).toBe(0);
     const computer = home.querySelector('[data-story="computer"]')!;
     expect(computer).not.toBeNull();
-    expect(before(cards[3], computer)).toBe(true);
     const text = flat(computer);
     for (const phrase of ["ADE Computer", "mini PC", "compute instance", "dedicated work", "several contracts"]) {
       expect(text, phrase).toContain(phrase);
