@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { gzipSync } from "node:zlib";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { parse, readBuilt, readRepo, readSite } from "./paths";
 
 /**
@@ -57,6 +59,20 @@ describe("the hero is two columns on a wide screen", () => {
     expect(copy.querySelector("h1")!.nextElementSibling).toBe(sub);
     expect((copy.querySelector(".hero-install code")!.textContent ?? "").trim()).toMatch(/^curl -fsSL \S+\/install\.sh \| bash$/);
     expect(grid.children[1].querySelector("svg.hx")).not.toBeNull();
+  });
+
+  it("leads with self-improving agentic AI for software engineers, and says what makes it self-improving (story W-self-improving)", () => {
+    const flatText = (n: Element | null) => (n?.textContent ?? "").replace(/\s+/g, " ").trim();
+    const h1 = hero.querySelector("h1")!;
+    expect(flatText(h1)).toBe("Self-improving agentic AI for software engineers.");
+    expect(flatText(h1.querySelector(".grad-text"))).toBe("for software engineers.");
+    const sub = flatText(hero.querySelector("p.hero-sub"));
+    expect(sub).toContain("It learns how you work, with your yes.");
+    expect(sub).toContain("nothing counts as done until the tests pass");
+    expect(flatText(home.querySelector("title"))).toBe("ADE: Self-improving agentic AI for software engineers");
+    expect(home.querySelector('meta[name="description"]')!.getAttribute("content")).toMatch(/^Self-improving agentic AI for software engineers\. It learns how you work, with your yes\./);
+    const messaging = readFileSync(resolve(__dirname, "..", "docs/messaging.md"), "utf8");
+    expect(messaging).toContain('- **Headline.** "Self-improving agentic AI for software engineers."');
   });
 
   it("from 1024px up: two columns, the drawing's the wider, centred against each other, the words left-aligned", () => {

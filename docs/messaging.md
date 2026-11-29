@@ -108,7 +108,9 @@ Alternates:
 
 - **What it is.** An isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools already installed. One
   per project or per task, on your own Docker today. You watch its desktop in your browser, on your own machine only.
-- **Headline.** "Your AI delivery team, in a computer you control." (the gradient is on "in a computer you control.").
+- **Headline.** "Self-improving agentic AI for software engineers." (the gradient is on "for software engineers.").
+  Owner, 2026-11-30 (story `docs/stories/W-self-improving.md`). "Self-improving" means what ADE does today: it learns
+  how you work, with your yes (`bin/learn`). The sub-line says so; the computer you control is in the sub-line too.
   The tagline stays **Verified, not vibed.** The page title and the meta description say the same.
 - **Sub-text, word for word.** "A separate Ubuntu desktop for each project, with your AI agents inside. Watch from your browser or your phone. Work counts as done only when the tests pass."
 - **Early preview.** The image and its launcher are not public yet. The home page's first button is **Ask for an
@@ -200,8 +202,8 @@ Alternates:
 Story W-enterprise-theme. Written for a team lead or CTO: the problem, how ADE works, why it can be trusted. Every
 claim is true on main; no customers, numbers, certifications or compliance claims. Awaiting the owner's approval.
 
-- **Hero sub-line** (under the headline, which is unchanged):
-  AI agents that plan, build and review your software on machines you control. Nothing counts as done until the tests pass.
+- **Hero sub-line** (under the headline):
+  It learns how you work, with your yes. AI agents plan, build and review your software on machines you control; nothing counts as done until the tests pass.
 - **The problem.** Headline: AI writes code fast. Trusting it is the hard part. Paragraph: ADE puts a separate
   reviewer, a key store and a computer you control between the agents and your work.
 - **Trust.** Headline: Built to be checked, not taken on trust. Four points:
