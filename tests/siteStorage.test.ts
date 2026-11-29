@@ -37,53 +37,12 @@ describe("the home page's secure storage section", () => {
     expect([...sec!.querySelectorAll("a")].some((a) => a.getAttribute("href") === "/paper/")).toBe(true);
   });
 
-  it("names each store the hub has, and says plainly which one is weaker", () => {
-    const lib = readRepo("brain", "bin/lib.sh");
-    expect(lib).toMatch(/keychain\|pass\|file/);
-    expect(lib).toMatch(/files 0600/);
-    expect(readRepo("brain", "bin/doctor")).toMatch(/the weaker store/);
-    expect(text).toMatch(/macOS Keychain/);
-    expect(text).toMatch(/pass/);
-    expect(text).toMatch(/weaker/);
-  });
-
-  it("names only commands the hub has: the hidden prompt, the key helper, share and receive", () => {
-    const keys = readRepo("brain", "bin/keys");
-    expect(keys).toMatch(/hidden prompt/);
-    expect(keys).toMatch(/apiKeyHelper/);
-    for (const c of ["bin/keys set", "bin/keys share", "bin/keys receive"]) {
-      expect(text).toContain(c);
-      expect(keys).toContain(c.replace("bin/keys ", "keys "));
-    }
-    expect(text).toMatch(/hidden prompt/);
-  });
-
-  it("paste_line: the list has the paste-guard line, after How it is shared", () => {
-    const items = [...sec!.querySelectorAll("ul.storage-list li")].map((li) => (li.textContent ?? "").replace(/\s+/g, " "));
-    const shared = items.findIndex((t) => t.startsWith("How it is shared:"));
-    const paste = items.findIndex((t) => t.startsWith("If you paste one by mistake:"));
-    expect(shared).toBeGreaterThanOrEqual(0);
-    expect(paste).toBe(shared + 1);
-    expect(items[paste]).toBe(
-      "If you paste one by mistake: the paste guard stops a message to Claude that holds a key, before it is sent, and names the command that stores it instead. It knows the common key shapes (Anthropic, OpenAI, GitHub, GitLab, Slack, AWS, Google, Telegram, private keys).",
-    );
-  });
-
-  it("paste_true: every key kind the line names is in ade-brain's paste-guard KEYS, and no claim that the key never reaches local files", () => {
-    const li = [...sec!.querySelectorAll("ul.storage-list li")].find((l) => (l.textContent ?? "").startsWith("If you paste one by mistake:"));
-    expect(li).toBeDefined();
-    const line = (li!.textContent ?? "").replace(/\s+/g, " ");
-    const kinds = /key shapes \(([^)]*)\)/.exec(line)![1].split(", ");
-    const guard = readRepo("brain", "bin/paste-guard");
-    const keys = guard.slice(guard.indexOf("KEYS = ["), guard.indexOf("]\n", guard.indexOf("KEYS = [")));
-    const entries = [...keys.matchAll(/^\s*\("([^"]+)"/gm)].map((m) => m[1].toLowerCase());
-    expect(kinds.length).toBe(9);
-    for (const k of kinds) {
-      const name = k.toLowerCase().replace(/s$/, "");
-      expect(entries.some((e) => e.includes(name)), k).toBe(true);
-    }
-    expect(guard).toMatch(/UserPromptSubmit/);
-    expect(line).not.toMatch(/never (reach|reaches|written|stored)|not (saved|stored|written)|no local file/i);
+  // Story W-less-text: the section is one line now. The detail it dropped (where a key lives, how it goes in, how it
+  // is shared, the paste guard) is checked where the site still says it: tests/siteLessText.test.ts, facts_retargeted.
+  it("says in one line that a key is typed once, at a hidden prompt, as ade-brain's bin/keys does", () => {
+    expect(readRepo("brain", "bin/keys")).toMatch(/hidden prompt/);
+    expect(text).toContain("A key is typed once, at a hidden prompt. Agents never see the value.");
+    expect(sec!.querySelector("ul")).toBeNull();
   });
 });
 

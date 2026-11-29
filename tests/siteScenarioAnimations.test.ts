@@ -56,10 +56,9 @@ describe("anim_scenes", () => {
       const n = COUNTS[slug(c)];
       expect(frames(c).map((f) => f.tagName.toLowerCase()), slug(c)).toEqual(Array(n).fill("g"));
       expect(frames(c).map((f) => f.classList.contains(`scn-f${frames(c).indexOf(f) + 1}`)), slug(c)).toEqual(Array(n).fill(true));
-      expect(c.querySelectorAll("ol > li").length, slug(c)).toBe(n);
       expect(c.classList.contains(`scn-n${n}`), `${slug(c)} carries scn-n${n}`).toBe(true);
-      // The scene comes between the heading and the titles.
-      expect(svg.compareDocumentPosition(c.querySelector("ol")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      // The scene comes between the heading and the sentence (story W-less-text: one sentence, no steps).
+      expect(svg.compareDocumentPosition(c.querySelector(".scn-line")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(c.querySelector("h3")!.compareDocumentPosition(svg) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
   });
@@ -75,37 +74,30 @@ describe("anim_scenes", () => {
   });
 });
 
-describe("anim_titles", () => {
-  it("each step is its bold title then its full approved sentence, both shown (story W-scenarios-stage)", () => {
+describe("anim_line", () => {
+  it("each card's sentence is one paragraph, shown: never visually hidden (story W-less-text)", () => {
     for (const c of cards()) {
-      for (const li of c.querySelectorAll("ol > li")) {
-        const kids = [...li.children];
-        expect(kids.map((k) => k.tagName.toLowerCase()), flat(li)).toEqual(["strong", "span"]);
-        expect(kids[1].classList.contains("scn-say"), flat(li)).toBe(true);
-        expect(flat(kids[1]).length, flat(li)).toBeGreaterThan(10);
-        // Nothing but the title and the sentence: no loose text outside them.
-        const loose = [...li.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim());
-        expect(loose, flat(li)).toEqual([]);
-      }
+      const ps = [...c.querySelectorAll("p")];
+      expect(ps.length, slug(c)).toBe(1);
+      expect(ps[0].classList.contains("scn-line"), slug(c)).toBe(true);
+      expect(flat(ps[0]).length, slug(c)).toBeGreaterThan(10);
     }
-    // The sentence is no longer visually hidden: no clip, no 1px box, not taken out of the flow.
-    const say = /\.scn-say \{([^}]*)\}/.exec(css)?.[1] ?? "";
-    expect(say).not.toBe("");
-    expect(say).not.toMatch(/position: absolute|width: 1px|clip-path|clip:|overflow: hidden/);
-    expect(say).not.toMatch(/display: none|visibility: hidden/);
-    expect(css).not.toMatch(/\.scn-say[^{]*\{[^}]*(clip-path|display: none|visibility: hidden)/);
+    const line = /\.scn-line \{([^}]*)\}/.exec(css)?.[1] ?? "";
+    expect(line).not.toBe("");
+    expect(line).not.toMatch(/position: absolute|width: 1px|clip-path|clip:|overflow: hidden|display: none|visibility: hidden/);
+    expect(css).not.toMatch(/\.scn-line[^{]*\{[^}]*(clip-path|display: none|visibility: hidden)/);
   });
 
-  it("the current title is marked as its frame plays: the same timing and delay as its frame", () => {
+  it("the frames take turns: each frame's delay puts it on in its own slot of the loop; no step timeline is left", () => {
     const motion = media("prefers-reduced-motion: no-preference", ".scn-f");
     for (const n of [3, 4, 5]) {
-      expect(motion).toMatch(new RegExp(`\\.scn-n${n} li \\{ animation: scn-l${n} ${n * FRAME}s linear infinite; \\}`));
-      expect(keyframes(`scn-l${n}`), `scn-l${n}`).toBe(true);
       for (let i = 2; i <= n; i++) {
         const d = -(n - i + 1) * FRAME;
-        expect(motion, `n${n} step ${i}`).toContain(`.scn-n${n} .scn-f${i}, .scn-n${n} li:nth-child(${i}) { animation-delay: ${d}s; }`);
+        expect(motion, `n${n} frame ${i}`).toContain(`.scn-n${n} .scn-f${i} { animation-delay: ${d}s; }`);
       }
+      expect(keyframes(`scn-l${n}`), `scn-l${n}`).toBe(false);
     }
+    expect(css).not.toMatch(/\.scn-steps|\.scn-say|\.scenario-steps/);
   });
 });
 
@@ -129,7 +121,7 @@ describe("anim_motion", () => {
     // The strip is the base style: the scene at the card's width, every frame visible in its own slot.
     expect(css).toMatch(/\.scn-scene \{[^}]*width: 100%;[^}]*\}/);
     expect(css).not.toMatch(/(^|\n)\.scn-f \{[^}]*opacity: 0/);
-    expect(css).not.toMatch(/(^|\n)\.scn-steps li \{[^}]*opacity/);
+    expect(css).not.toMatch(/(^|\n)\.scn-line \{[^}]*opacity/);
   });
 });
 

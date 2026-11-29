@@ -1186,8 +1186,6 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
 .orx-cards--five .orx-card { grid-column: span 2; }
 .orx-cards--five .orx-card:nth-child(n+4) { grid-column: span 3; }
 .persona-close, .scenarios-close { margin: 24px 0 8px; font-size: 18px; color: var(--text-2); }
-.scenario-steps { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 14.5px; line-height: 1.6; }
-.scenario-steps li + li { margin-top: 8px; }
 
 /* ---------- Scenarios as scenes (story W-scenario-animations) ----------
    Each card's drawing (site/_includes/scene-*.html) is one inline SVG whose frames, one per step, sit side by side
@@ -1195,11 +1193,10 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
    every title. When motion is welcome the SVG is drawn N times as wide inside a clipped stage, every frame is moved
    back into the first slot (a CSS transform overrides the slot's transform attribute; it is translate(0), not none,
    because WebKit keeps the attribute when the CSS value is none, story W-scenario-animations-webkit) and the frames take turns,
-   3 s each, looping; the step of the frame on screen lights up. CSS only: no script and no style attribute.
+   3 s each, looping. CSS only: no script and no style attribute.
    Story W-scenarios-stage: the six scenes are one stage. A radio group of people (fieldset, legend, hidden radios and
-   their labels) picks whose panel shows, by `:checked ~` alone; the panel is the scene, large, with the steps beside it
-   (under it on a phone) as a numbered timeline, every title and full approved sentence shown. The playing step is lit
-   and its stretch of the timeline fills as its frame plays; with reduced motion every step is lit and the line full. */
+   their labels) picks whose panel shows, by `:checked ~` alone; the panel is the scene, large, with its one sentence beside it
+   (under it on a phone, story W-less-text), always shown and never animated. */
 .scn-stage { margin: 6px 0 14px; overflow: hidden; border-radius: 12px; }
 .scn-scene { display: block; width: 100%; height: auto; }
 .scn-scene text { font: 600 15px var(--sans); fill: var(--text-2); text-anchor: middle; }
@@ -1428,10 +1425,10 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
 }
 .scn h3 { grid-column: 1 / -1; margin: 0; font-size: 21px; letter-spacing: -0.015em; }
 .scn .scn-stage { margin: 0; }
-.scn .scn-steps { grid-column: 2; grid-row: 2; }
+.scn .scn-line { grid-column: 2; grid-row: 2; }
 @media (max-width: 900px) {
   .scn { grid-template-columns: minmax(0, 1fr); padding: 22px; }
-  .scn .scn-steps { grid-column: 1; grid-row: auto; }
+  .scn .scn-line { grid-column: 1; grid-row: auto; }
 }
 @media (max-width: 420px) {
   .scn { padding: 16px; gap: 16px; }
@@ -1439,55 +1436,31 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
   .scn-row { gap: 2px; }
   .scn-who { min-width: 90px; padding: 10px 8px 9px; } /* a fourth person peeks in: the row scrolls */
 }
-/* The process, step by step: a numbered timeline, every title and sentence shown; lit is the base look. */
-.scn-steps { display: block; margin: 0; padding: 0; list-style: none; counter-reset: scn; }
-.scn-steps li + li { margin-top: 0; }
-.scn-steps li {
-  counter-increment: scn; position: relative; padding: 0 0 20px 44px;
-  color: var(--text); border-color: var(--orange); font-size: 15px; line-height: 1.55;
-}
-.scn-steps li:last-child { padding-bottom: 0; }
-.scn-steps li::before {
-  content: counter(scn); position: absolute; left: 0; top: -2px; box-sizing: border-box; width: 28px; height: 28px;
-  display: grid; place-items: center; border: 2px solid; border-color: inherit; border-radius: 50%;
-  background: var(--panel); color: inherit; font: 700 13px var(--sans);
-}
-.scn-steps li::after {
-  content: ""; position: absolute; left: 13px; top: 32px; bottom: 4px; width: 2px; border-radius: 2px;
-  background: linear-gradient(var(--orange), var(--orange)) 0 0 / 100% 100% no-repeat, var(--line-2);
-}
-.scn-steps strong { display: block; margin-bottom: 2px; color: inherit; font-size: 15.5px; }
-.scn-say { display: block; color: var(--text-2); }
-.scn-steps code { font-size: 13.5px; overflow-wrap: anywhere; }
+/* The scenario in one sentence (story W-less-text). */
+.scn-line { margin: 0; color: var(--text-2); font-size: 17px; line-height: 1.55; }
 @media (prefers-reduced-motion: no-preference) {
   .scn-f { transform: translate(0); }
   .scn-n3 .scn-scene { width: 300%; }
   .scn-n3 .scn-f { animation: scn-f3 9s linear infinite; }
   .scn-n3 .scn-e { animation: scn-e3 9s linear infinite; animation-delay: inherit; }
   .scn-n3 .scn-l { animation: scn-x3 9s linear infinite; animation-delay: inherit; }
-  .scn-n3 li { animation: scn-l3 9s linear infinite; }
-  .scn-n3 li::after { animation: scn-g3 9s linear infinite; animation-delay: inherit; }
-  .scn-n3 .scn-f2, .scn-n3 li:nth-child(2) { animation-delay: -6s; }
-  .scn-n3 .scn-f3, .scn-n3 li:nth-child(3) { animation-delay: -3s; }
+  .scn-n3 .scn-f2 { animation-delay: -6s; }
+  .scn-n3 .scn-f3 { animation-delay: -3s; }
   .scn-n4 .scn-scene { width: 400%; }
   .scn-n4 .scn-f { animation: scn-f4 12s linear infinite; }
   .scn-n4 .scn-e { animation: scn-e4 12s linear infinite; animation-delay: inherit; }
   .scn-n4 .scn-l { animation: scn-x4 12s linear infinite; animation-delay: inherit; }
-  .scn-n4 li { animation: scn-l4 12s linear infinite; }
-  .scn-n4 li::after { animation: scn-g4 12s linear infinite; animation-delay: inherit; }
-  .scn-n4 .scn-f2, .scn-n4 li:nth-child(2) { animation-delay: -9s; }
-  .scn-n4 .scn-f3, .scn-n4 li:nth-child(3) { animation-delay: -6s; }
-  .scn-n4 .scn-f4, .scn-n4 li:nth-child(4) { animation-delay: -3s; }
+  .scn-n4 .scn-f2 { animation-delay: -9s; }
+  .scn-n4 .scn-f3 { animation-delay: -6s; }
+  .scn-n4 .scn-f4 { animation-delay: -3s; }
   .scn-n5 .scn-scene { width: 500%; }
   .scn-n5 .scn-f { animation: scn-f5 15s linear infinite; }
   .scn-n5 .scn-e { animation: scn-e5 15s linear infinite; animation-delay: inherit; }
   .scn-n5 .scn-l { animation: scn-x5 15s linear infinite; animation-delay: inherit; }
-  .scn-n5 li { animation: scn-l5 15s linear infinite; }
-  .scn-n5 li::after { animation: scn-g5 15s linear infinite; animation-delay: inherit; }
-  .scn-n5 .scn-f2, .scn-n5 li:nth-child(2) { animation-delay: -12s; }
-  .scn-n5 .scn-f3, .scn-n5 li:nth-child(3) { animation-delay: -9s; }
-  .scn-n5 .scn-f4, .scn-n5 li:nth-child(4) { animation-delay: -6s; }
-  .scn-n5 .scn-f5, .scn-n5 li:nth-child(5) { animation-delay: -3s; }
+  .scn-n5 .scn-f2 { animation-delay: -12s; }
+  .scn-n5 .scn-f3 { animation-delay: -9s; }
+  .scn-n5 .scn-f4 { animation-delay: -6s; }
+  .scn-n5 .scn-f5 { animation-delay: -3s; }
   /* Premium (scn-p): each frame eases in (a slide and a scale under the fade) and has one live detail. */
   .scn-n3 .p-in { animation: scn-pin3 9s linear infinite; animation-delay: inherit; }
   .scn-n4 .p-in { animation: scn-pin4 12s linear infinite; animation-delay: inherit; }
@@ -1510,18 +1483,12 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
 @keyframes scn-f3 { 0% { opacity: 0; } 2.67%, 30.67% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
 @keyframes scn-e3 { 0%, 15% { opacity: 1; } 16.67%, 100% { opacity: 0; } }
 @keyframes scn-x3 { 0%, 15% { opacity: 0; } 16.67%, 100% { opacity: 1; } }
-@keyframes scn-l3 { 0%, 32% { color: var(--text); border-color: var(--orange); } 33.33%, 100% { color: var(--text-3); border-color: var(--line-2); } }
-@keyframes scn-g3 { 0% { background-size: 100% 0%; } 33.33% { background-size: 100% 100%; } 33.34%, 100% { background-size: 100% 0%; } }
 @keyframes scn-f4 { 0% { opacity: 0; } 2%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
 @keyframes scn-e4 { 0%, 11.25% { opacity: 1; } 12.5%, 100% { opacity: 0; } }
 @keyframes scn-x4 { 0%, 11.25% { opacity: 0; } 12.5%, 100% { opacity: 1; } }
-@keyframes scn-l4 { 0%, 24% { color: var(--text); border-color: var(--orange); } 25%, 100% { color: var(--text-3); border-color: var(--line-2); } }
-@keyframes scn-g4 { 0% { background-size: 100% 0%; } 25% { background-size: 100% 100%; } 25.01%, 100% { background-size: 100% 0%; } }
 @keyframes scn-f5 { 0% { opacity: 0; } 1.6%, 18.4% { opacity: 1; } 20%, 100% { opacity: 0; } }
 @keyframes scn-e5 { 0%, 9% { opacity: 1; } 10%, 100% { opacity: 0; } }
 @keyframes scn-x5 { 0%, 9% { opacity: 0; } 10%, 100% { opacity: 1; } }
-@keyframes scn-l5 { 0%, 19.2% { color: var(--text); border-color: var(--orange); } 20%, 100% { color: var(--text-3); border-color: var(--line-2); } }
-@keyframes scn-g5 { 0% { background-size: 100% 0%; } 20% { background-size: 100% 100%; } 20.01%, 100% { background-size: 100% 0%; } }
 @keyframes scn-pin3 {
   0% { transform: translate(0, 10px) scale(0.96); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
   8.89%, 100% { transform: translate(0, 0) scale(1); }

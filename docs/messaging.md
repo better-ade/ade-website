@@ -28,86 +28,46 @@ page that introduces ADE tells it in the same four steps, in this order (story `
 
 Then the **ADE Computer**: one machine per engagement (a mini PC, a compute instance, or the container on your own
 Docker), for dedicated work or several contracts. Examples stay generic: "a fintech client", "an agency project".
-On the home page the story is the section right after the hero, one line per step, before the ADE Computer line.
-The detail of each step is on Get started.
+The home page no longer tells it (story `docs/stories/W-less-text.md`, 2026-11-29); the detail of each step is on Get
+started.
 
 ## Build your persona over time (the home page's "The brain" section)
 
-Owner, 2026-11-26. Right after the day's four steps on the home page, headline "Build your persona over time, be great
-at what you do." Five steps, from ade-brain (story `docs/stories/W-persona-over-time.md`):
+Owner, 2026-11-26; cut to one line per step 2026-11-29 (story `docs/stories/W-less-text.md`). After "Secure storage" on
+the home page, headline "Build your persona over time, be great at what you do." Five steps, from ade-brain (story
+`docs/stories/W-persona-over-time.md`), with no commands or examples (those are in ade-brain's README):
 
-1. **Pick who it is.** One of 13 personas (staff engineer, DevOps/SRE, data engineer, security engineer, fractional CTO
-   ...) or your own. `bin/init --persona devops-sre --client "a fintech client"` makes a private hub: one persona, one
-   client, with its habits, work folders and suggested model.
-2. **Give it the work.** `bin/new projects/shop --repo ...` brings in each project: its own agent, state and access
-   list; the client's code stays in its own repos.
-3. **It starts each day knowing what is live.** A morning briefing: what is open, waiting and stale. Every session
-   reads the folders' state and the journal, so no agent starts from zero.
-4. **It learns how you work, with your yes.** Correct an agent or repeat a preference and it records the rule in your
-   words; it takes effect only after you confirm it in your own terminal. At most 30 lines load into each session;
-   `bin/learn` shows, edits or forgets any of them.
-5. **It remembers everything, locally.** `bin/brain search "what did the client decide about SMS"` finds any note,
-   decision or journal entry by keyword and meaning, on your machine; nothing leaves it.
+1. **Pick who it is.** One of 13 personas, or your own.
+2. **Give it the work.** Each project gets its own agent.
+3. **It starts each day knowing what is live.** A morning briefing: what is open, waiting and stale.
+4. **It learns how you work, with your yes.** It records your rules only after you confirm them.
+5. **It remembers everything, locally.** Search every note and decision, on your machine.
 
-Closing line: "One hub per client, so clients never mix. Over weeks, the persona knows the client the way a senior
-engineer does." Then a link to ade-brain.
+Closing line: "One hub per client, so clients never mix." Then a link to ade-brain.
 
 ## Scenarios (the home page's "Scenarios" section)
 
-Owner, 2026-11-28. Right after "The brain" and before the ADE Computer, kicker "Scenarios", headline "How people use
-ADE.", one card per scenario with its numbered steps, then the closing line (stories `docs/stories/W-scenarios.md` and
-`docs/stories/W-scenarios-more.md`):
+Owner, 2026-11-28; cut to one sentence each 2026-11-29 (story `docs/stories/W-less-text.md`). Right after "The
+brain" and before the ADE Computer, kicker "Scenarios", headline "How people use ADE.", one card per scenario with its
+one sentence, then the closing line (stories `docs/stories/W-scenarios.md` and `docs/stories/W-scenarios-more.md`):
 
 **Jan, a new software engineer**
-1. **Hired.** Jan joins a company as a software engineer.
-2. **Sets up a copilot.** `ade hub new` with the staff software engineer persona: Jan's own hub, private, with the
-   company's projects added by `ade project add`.
-3. **Uses it daily.** A morning briefing, a focus agent per ticket, the tests as the judge of Done. Over weeks it learns
-   how Jan works, with Jan's yes.
-4. **Runs tasks from the phone.** Away from the desk, Jan sends a task to his own Telegram bot and gets "Done" back with
-   proof: the tests passed, and a picture of the agent's screen.
-5. **Delivers value.** Tickets ship reviewed and tested, so Jan gives his company and its customers more working
-   software, sooner.
+A private copilot that learns how Jan works, and ships tickets that are reviewed and tested.
 
 **Alvin, a new hands-on CTO**
-1. **Takes the job.** Alvin joins a startup as its CTO and still writes code.
-2. **Sets up a hub.** `ade hub new` with the fractional CTO persona: the company's projects, its architecture decisions
-   and the team's rules in one private hub.
-3. **Leads and builds.** Alvin writes the stories and approves them; `ade dispatch` sends them to the projects' agents,
-   and each change is reviewed by its risk before it counts.
-4. **Stays on top of it.** The morning briefing says what is open, waiting and stale across every project, and
-   `bin/brain search` finds any past decision in seconds.
+Writes and approves the stories; agents build them, and each change is reviewed by its risk.
 
 **Robert, a one-person software consultancy**
-1. **Works alone.** Robert sells software engineering and consulting to several clients, with no team behind him.
-2. **One hub per client.** `ade hub new` once per client, so their code, rules and secrets never mix.
-3. **Gets a team's process.** Agents plan, build and review each client's work; nothing counts as done until the tests
-   pass, so Robert ships what a small team would.
-4. **Runs it from anywhere.** `ade dispatch` sends tasks to every client's projects at once; Robert follows them on
-   Telegram and approves at the terminal.
+One hub per client, so clients never mix, and a team's process with no team.
 
 **Sam, on call for the platform**
-1. **Gets paged.** Something is wrong in production at night.
-2. **Asks in plain words.** From the phone, on Sam's own Telegram bot: "check why the API is slow".
-3. **Stays in control.** The DevOps/SRE persona investigates and drafts the fix; nothing touches production without
-   Sam's yes.
+Asks the bot from the phone at night; nothing touches production without Sam's yes.
 
 **Ana, Ben and Chris, three engineers sharing one brain**
-1. **One hub.** Ana makes the team's hub with `ade hub new`; Ben and Chris join it with `ade hub import <url> --share`.
-2. **Shared memory.** The journal, the decisions and each project's state are the same for all three; `bin/sync` keeps
-   them current, so every session knows what the others did.
-3. **Own agents, own keys.** Each runs their own focus agents on their own tickets and sets their own keys; no key is
-   shared.
-4. **One bar for Done.** The same rules and the same tests for everyone, so nobody's work counts until the tests pass.
+One shared memory and one bar for Done; each with their own agents and keys.
 
 **Mia teaching Leo, a senior and a junior engineer**
-1. **Shares the hub.** Mia brings Leo into the team's hub with `ade hub import <url> --share`.
-2. **Learns from the record.** Leo's agents read the same journal, decisions and project notes Mia's do;
-   `bin/brain search` finds why something was done.
-3. **Builds with guard rails.** Leo takes his own tickets with his own agents; the tests decide Done, and each change is
-   reviewed by its risk before it counts.
-4. **Reviews what matters.** Mia reads Leo's stories and reviews, not every line, and spends her time on the decisions
-   he can't make yet.
+Leo builds with guard rails; Mia reviews the decisions, not every line.
 
 Closing line: "In every scenario, the human runs the connection: the people, the decisions and the yes. AI agents run
 the execution and the support."
@@ -115,9 +75,8 @@ the execution and the support."
 Each scenario plays as a drawing, one frame per step, looping (story `docs/stories/W-scenario-animations.md`). The six
 are one stage (story `docs/stories/W-scenarios-stage.md`): under the legend "Pick who you are", a row of people, each
 a round drawing with the role under it (Jan, engineer; Alvin, CTO; Robert, consultant; Sam, on call; Ana, Ben, Chris,
-three engineers; Mia & Leo, mentor), Jan picked first; the picked person's drawing plays large, and beside it their
-steps as a numbered timeline, each bold title shown with its full sentence (as written above), the current step lit.
-The drawings' labels are short plain words taken from the steps (hired, hub, persona, tests passed, a task, Done,
+three engineers; Mia & Leo, mentor), Jan picked first; the picked person's drawing plays large, one frame at a time,
+and beside it their one sentence (as written above), always shown. The drawings' labels are short plain words (hired, hub, persona, tests passed, a task, Done,
 review, briefing, three clients, alert, your bot, production, yes, journal, own agents, own keys, senior, junior, the
 why, approved), and name no one.
 
@@ -223,8 +182,7 @@ Alternates:
 - The site is three pages: the home page, **Get started** and the **technical paper**.
 - **The home page** is in buyer order, each section plain or tinted in turn: the hero (the headline, one sub-line,
   the install command, the drawing); "The problem" (one headline, one paragraph); "How it works" (the five steps of
-  the loop, one line each); "Trust" (four points); "Secure storage" (the security detail); "A day with ADE" (the four
-  steps); "The brain"; "Scenarios"; "One ADE Computer per engagement" (one line); "Used on real work", with links to
+  the loop, one line each); "Trust" (four points); "Secure storage" (one line and the figure); "The brain"; "Scenarios"; "One ADE Computer per engagement" (one line); "Used on real work", with links to
   Get started and the paper. The new words are in "Home page for buyers" below. Everything else is on Get started.
 - **Get started** is numbered steps, one command each, then the ADE Computer, the verification commands and what
   ships. The guide, the Repos page
@@ -244,18 +202,18 @@ claim is true on main; no customers, numbers, certifications or compliance claim
 
 - **Hero sub-line** (under the headline, which is unchanged):
   AI agents that plan, build and review your software on machines you control. Nothing counts as done until the tests pass.
-- **The problem.** Headline: AI writes code fast. Trusting it is the hard part. Paragraph: An agent that grades its own
-  work can say it passes when it does not, and a key pasted into a chat stays in its history. ADE puts a separate
+- **The problem.** Headline: AI writes code fast. Trusting it is the hard part. Paragraph: ADE puts a separate
   reviewer, a key store and a computer you control between the agents and your work.
 - **Trust.** Headline: Built to be checked, not taken on trust. Four points:
-  - Verified, not self-reported: The reviewer, never the builder, runs the verification command. Green is Done; red
-    goes back to the builder. (ade-method's rules.)
-  - Keys out of the agents’ reach: A key is typed once, at a hidden prompt, into secure storage. Agents never see
-    the value, and the guard refuses commands that print a stored token. (ade-brain's `bin/keys`, ade-skills' guard.)
-  - Open source, under MIT: Read every line: ade-cli, ade-brain, ade-method, ade-skills and ade-secrets are public
-    under the MIT License. (Each repo's LICENSE on main.)
-  - Runs on machines you control: Your Mac or Linux machine, or an ADE Computer: one Ubuntu desktop on a mini PC, a
-    compute instance or your own Docker.
+  - Verified, not self-reported: The reviewer, never the builder, runs the tests. (ade-method's rules.)
+  - Keys out of the agents’ reach: Typed once at a hidden prompt; agents never see them. (ade-brain's `bin/keys`; the
+    guard is named on Get started.)
+  - Open source, under MIT: Read every line: ade-cli, ade-brain, ade-method, ade-skills, ade-secrets. (Each repo's
+    LICENSE on main.)
+  - Runs on machines you control: Your Mac, Linux, or an ADE Computer.
+- **Secure storage.** Headline: Keys stay in secure storage. One line: A key is typed once, at a hidden prompt. Agents
+  never see the value. Then the figure (light and dark) and "How it works →" to the paper. The detail (where a key
+  lives, the paste guard, sharing) is on Get started and in the paper.
 
 ## What works today, in plain words
 

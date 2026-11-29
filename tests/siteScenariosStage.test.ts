@@ -9,8 +9,8 @@ import { BUILT } from "./paths";
 
 /**
  * Story W-scenarios-stage: "How people use ADE" as one stage. A radio group of six people (no script: `:checked`
- * shows the picked person's panel), the picked person's scene large, and beside it their steps as a numbered
- * timeline with every title and full approved sentence shown, the step whose frame plays lit. Both engines.
+ * shows the picked person's panel), the picked person's scene large, and beside it their one sentence (story
+ * W-less-text: the steps became one sentence each), shown in full while the frames take turns. Both engines.
  */
 const SLUGS = ["jan", "alvin", "robert", "sam", "team", "mentor"];
 const PEOPLE = ["Jan", "Alvin", "Robert", "Sam", "Ana, Ben, Chris", "Mia & Leo"];
@@ -104,14 +104,14 @@ const seek = (page: Page, ms: number) =>
     }
   }, ms);
 
-/** Which panels are shown, and for the shown one: its stage, frames and steps as laid out. */
+/** Which panels are shown, and for the shown one: its stage, frames and sentence as laid out. */
 const layout = (page: Page) =>
   page.evaluate(() => {
     const shown = [...document.querySelectorAll("#scenarios [data-scenario]")].filter(
       (el) => (el as HTMLElement).offsetParent !== null && el.getBoundingClientRect().height > 0,
     );
     const panel = shown[0];
-    if (!panel) return { shown: [] as string[], stage: null, frames: [], steps: [] };
+    if (!panel) return { shown: [] as string[], stage: null, frames: [], line: null };
     const r = (el: Element) => {
       const b = el.getBoundingClientRect();
       return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width, height: b.height };
@@ -120,17 +120,11 @@ const layout = (page: Page) =>
       shown: shown.map((el) => el.getAttribute("data-scenario")!),
       stage: r(panel.querySelector(".scn-stage")!),
       frames: [...panel.querySelectorAll(".scn-f")].map(r),
-      steps: [...panel.querySelectorAll("ol > li")].map((li) => {
-        const say = li.querySelector(".scn-say")!;
-        const cs = getComputedStyle(li);
-        return {
-          title: r(li.querySelector("strong")!),
-          say: r(say),
-          sayClip: getComputedStyle(say).clipPath,
-          lit: `${cs.borderTopColor}|${cs.color}`,
-          animation: cs.animationName,
-        };
-      }),
+      line: (() => {
+        const p = panel.querySelector(".scn-line")!;
+        const cs = getComputedStyle(p);
+        return { ...r(p), clip: cs.clipPath, animation: cs.animationName, count: panel.querySelectorAll("p").length };
+      })(),
     };
   });
 
@@ -169,7 +163,8 @@ describe("stage_people: one radio group of six people, Jan first and picked; pic
           expect(await page.locator(`#scn-who-${slug}`).isChecked(), slug).toBe(true);
           const l = await layout(page);
           expect(l.shown, slug).toEqual([slug]);
-          expect(l.steps.length, slug).toBe(COUNTS[slug]);
+          expect(l.frames.length, slug).toBe(COUNTS[slug]);
+          expect(l.line!.count, slug).toBe(1);
           expect(l.stage!.width, slug).toBeGreaterThan(650); // large: the old card scene was at most 520 wide
         }
       } finally {
@@ -179,7 +174,7 @@ describe("stage_people: one radio group of six people, Jan first and picked; pic
   }
 });
 
-describe("stage_steps_shown: every title and full sentence is visible; the lit step follows the playing frame", () => {
+describe("stage_line_shown: the sentence is visible beside the scene while each frame plays in turn", () => {
   for (const browser of Object.keys(ENGINES)) {
     it(browser, async () => {
       const { ctx, page } = await open(browser);
@@ -190,39 +185,24 @@ describe("stage_steps_shown: every title and full sentence is visible; the lit s
           for (let k = 0; k < COUNTS[slug]; k++) {
             await seek(page, FRAME_MS * k + FRAME_MS / 2);
             const l = await layout(page);
-            l.steps.forEach((s, i) => {
-              if (s.title.width < 20 || s.title.height < 10) problems.push(`${slug} step ${i + 1}: the title is not shown`);
-              if (s.say.width < 100 || s.say.height < 13 || s.sayClip !== "none") {
-                problems.push(`${slug} step ${i + 1}: the sentence is hidden (${JSON.stringify(s.say)}, ${s.sayClip})`);
-              }
-            });
-            // The step titled k+1 is lit; the others are not, and look the same.
-            const lit = l.steps[k].lit;
-            const others = l.steps.filter((_, i) => i !== k).map((s) => s.lit);
-            if (others.some((o) => o === lit)) problems.push(`${slug} frame ${k + 1}: step ${k + 1} is not the only lit step`);
-            if (new Set(others).size > 1) problems.push(`${slug} frame ${k + 1}: the unlit steps differ`);
+            const s = l.line!;
+            if (s.width < 100 || s.height < 13 || s.clip !== "none") {
+              problems.push(`${slug} frame ${k + 1}: the sentence is hidden (${JSON.stringify(s)})`);
+            }
             if (!onStage(l.frames[k], l.stage!)) problems.push(`${slug} frame ${k + 1} is not the one on the stage`);
           }
         }
         expect(problems).toEqual([]);
-        // The steps sit beside the scene on a wide screen.
+        // The sentence sits beside the scene on a wide screen.
         await pick(page, "jan");
         const side = await page.evaluate(() => {
           const p = document.querySelector('#scenarios [data-scenario="jan"]')!;
           const st = p.querySelector(".scn-stage")!.getBoundingClientRect();
-          const ol = p.querySelector("ol")!.getBoundingClientRect();
-          return { stageRight: st.right, olLeft: ol.left, olTop: ol.top, stageBottom: st.bottom };
+          const line = p.querySelector(".scn-line")!.getBoundingClientRect();
+          return { stageRight: st.right, lineLeft: line.left, lineTop: line.top, stageBottom: st.bottom };
         });
-        expect(side.olLeft).toBeGreaterThanOrEqual(side.stageRight);
-        expect(side.olTop).toBeLessThan(side.stageBottom);
-        // A progress line runs down the timeline: each step draws one.
-        const line = await page.evaluate(() => {
-          const li = document.querySelector('#scenarios [data-scenario="jan"] ol > li')!;
-          const a = getComputedStyle(li, "::after");
-          return { content: a.content, width: parseFloat(a.width), height: parseFloat(a.height) };
-        });
-        expect(line.content).not.toBe("none");
-        expect(line.height).toBeGreaterThan(line.width);
+        expect(side.lineLeft).toBeGreaterThanOrEqual(side.stageRight);
+        expect(side.lineTop).toBeLessThan(side.stageBottom);
       } finally {
         await ctx.close();
       }
@@ -268,7 +248,8 @@ describe("stage_keyboard: arrow keys move between people, focus shows, the group
 
 describe("stage_csp: no script, no style attribute, the CSP unchanged, each scene under 16 KB", () => {
   const html = readFileSync(join(BUILT, "index.html"), "utf8");
-  const start = html.indexOf('<section class="section" id="scenarios">');
+  // Story W-less-text: the section is tinted now (the sections alternate), so it is found by its id.
+  const start = html.search(/<section class="section( tint)?" id="scenarios">/);
   const section = html.slice(start, html.indexOf("</section>", start));
 
   it("the section has no script, no style attribute or element, no handler and no address but #", () => {
@@ -320,7 +301,7 @@ describe("stage_phone: at 390px the people row scrolls sideways, the page does n
             const panel = document.querySelector(`#scenarios [data-scenario="${s}"]`)!;
             const st = panel.querySelector(".scn-stage")!.getBoundingClientRect();
             const small: string[] = [];
-            const walker = document.createTreeWalker(panel.querySelector("ol")!, NodeFilter.SHOW_TEXT);
+            const walker = document.createTreeWalker(panel.querySelector(".scn-line")!, NodeFilter.SHOW_TEXT);
             for (let n = walker.nextNode(); n; n = walker.nextNode()) {
               if (!n.textContent!.trim()) continue;
               const px = parseFloat(getComputedStyle(n.parentElement!).fontSize);
@@ -356,7 +337,7 @@ describe("stage_phone: at 390px the people row scrolls sideways, the page does n
   }
 });
 
-describe("stage_reduced: with reduced motion each scene is the still strip and every step is shown and lit", () => {
+describe("stage_reduced: with reduced motion each scene is the still strip and the sentence is shown, still", () => {
   for (const browser of Object.keys(ENGINES)) {
     it(browser, async () => {
       const { ctx, page } = await open(browser, { motion: "reduce" });
@@ -372,22 +353,9 @@ describe("stage_reduced: with reduced motion each scene is the still strip and e
             () => document.getAnimations().filter((a) => (a as CSSAnimation).animationName?.startsWith("scn-")).length,
           );
           expect(running, slug).toBe(0);
-          // Every step shown in full and lit alike.
-          expect(new Set(l.steps.map((s) => s.lit)).size, slug).toBe(1);
-          for (const [i, s] of l.steps.entries()) {
-            expect(s.say.width > 100 && s.sayClip === "none", `${slug} step ${i + 1}`).toBe(true);
-            expect(s.animation, `${slug} step ${i + 1}`).toBe("none");
-          }
-        }
-        // The lit look is the lit one (the same as the playing step's in motion), not the dimmed one.
-        const reduced = (await layout(page)).steps[0].lit;
-        const moving = await open(browser);
-        try {
-          await pick(moving.page, "mentor");
-          await seek(moving.page, FRAME_MS / 2);
-          expect((await layout(moving.page)).steps[0].lit).toBe(reduced);
-        } finally {
-          await moving.ctx.close();
+          // The sentence shown in full, not moving.
+          expect(l.line!.width > 100 && l.line!.clip === "none", slug).toBe(true);
+          expect(l.line!.animation, slug).toBe("none");
         }
       } finally {
         await ctx.close();
