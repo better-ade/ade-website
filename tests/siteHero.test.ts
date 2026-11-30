@@ -62,20 +62,23 @@ describe("the hero is two columns on a wide screen", () => {
     expect(grid.children[1].querySelector("svg.hx")).not.toBeNull();
   });
 
-  it("leads with self-improving agentic AI for hands-on CTOs, technical architects and principal software engineers, and says what makes it self-improving (stories W-self-improving, W-audience)", () => {
+  it("leads with self-improving agentic AI for engineering leaders, names them as hands-on CTOs, technical architects and principal software engineers, and says what makes it self-improving (stories W-self-improving, W-audience, W-engineering-leaders)", () => {
     const flatText = (n: Element | null) => (n?.textContent ?? "").replace(/\s+/g, " ").trim();
     const h1 = hero.querySelector("h1")!;
-    expect(flatText(h1)).toBe("Self-improving agentic AI.");
+    expect(flatText(h1)).toBe("Self-improving agentic AI for engineering leaders.");
     expect(flatText(hero.querySelector("p.hero-audience"))).toBe("For hands-on CTOs, technical architects and principal software engineers.");
     expect(h1.querySelector(".grad-text")).toBeNull();   // the theme has no gradient text (W-enterprise-theme)
     const sub = flatText(hero.querySelector("p.hero-sub"));
     expect(sub).toContain("It learns how you work, with your yes.");
     expect(sub).toContain("nothing counts as done until the tests pass");
-    expect(flatText(home.querySelector("title"))).toBe("ADE: Self-improving agentic AI for hands-on CTOs, technical architects and principal software engineers");
-    expect(home.querySelector('meta[name="description"]')!.getAttribute("content")).toMatch(/^Self-improving agentic AI for hands-on CTOs, technical architects and principal software engineers\. It learns how you work, with your yes\./);
+    expect(flatText(home.querySelector("title"))).toBe("ADE: Self-improving agentic AI for engineering leaders");
+    expect(home.querySelector('meta[name="description"]')!.getAttribute("content")).toMatch(/^Self-improving agentic AI for engineering leaders: hands-on CTOs, technical architects and principal software engineers\. It learns how you work, with your yes\./);
     const messaging = readFileSync(resolve(__dirname, "..", "docs/messaging.md"), "utf8");
-    expect(messaging).toContain('- **Headline.** "Self-improving agentic AI."');
+    expect(messaging).toContain('- **Headline.** "Self-improving agentic AI for engineering leaders."');
     expect(messaging).toContain('- **Audience** (the line under it). "For hands-on CTOs, technical architects and principal software engineers."');
+    // The footer and the share-card alt say the same headline (story W-engineering-leaders).
+    expect(flatText(home.querySelector("footer"))).toContain("Self-improving agentic AI for engineering leaders. Verified, not vibed.");
+    expect(home.querySelector('meta[property="og:image:alt"]')!.getAttribute("content")).toBe("ADE: self-improving agentic AI for engineering leaders. Verified, not vibed.");
   });
 
   it("from 1024px up: two columns, the drawing's the wider, centred against each other, the words left-aligned", () => {
