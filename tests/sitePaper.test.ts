@@ -139,22 +139,48 @@ describe("what the paper says is true of the repos", () => {
     expect(named).toEqual(core.map((r) => r.name));
   });
 
-  it("the releases in its table are each repo's VERSION on main, where the repo is public", () => {
+  it("its evidence table keeps the first build's counts and adds the count to 30 November, with each repo's release (story W-paper-nov30)", () => {
+    const table = main.querySelector("[id=\"6-evidence-building-ade-with-ade\"] ~ table")!;
+    expect([...table.querySelectorAll("thead th")].map((th) => (th.textContent ?? "").trim())).toEqual(
+      ["Repository", "Merged, 20 to 23 Nov", "Merged, 20 to 30 Nov", "Latest release"],
+    );
     const rows = Object.fromEntries(
-      [...main.querySelectorAll("[id=\"6-evidence-building-ade-with-ade\"] ~ table tbody tr")].map((tr) => {
+      [...table.querySelectorAll("tbody tr")].map((tr) => {
         const cells = [...tr.querySelectorAll("td")].map((td) => (td.textContent ?? "").trim());
         return [cells[0], cells];
       }),
     );
+    // The releases are each repo's VERSION on main, where the repo is public and checked out here.
     const repos = { "ade-cli": "cli", "ade-brain": "brain", "ade-skills": "skills", "ade-secrets": "secrets", "ade-method": "method", "ade-agent-registry": "registry" } as const;
-    for (const [name, key] of Object.entries(repos)) expect(rows[name][2], name).toBe("v" + readRepo(key, "VERSION").trim());
-    // The count is the sum of the rows, and the numbers carry the date they are of.
-    const merged = Object.entries(rows).filter(([name]) => name !== "Total").map(([, cells]) => Number(cells[1]));
-    expect(merged.length).toBe(8);
-    expect(merged.reduce((a, b) => a + b, 0)).toBe(Number(rows.Total[1]));
+    for (const [name, key] of Object.entries(repos)) expect(rows[name][3], name).toBe("v" + readRepo(key, "VERSION").trim());
+    // ade-terminal (Better Terminal) and ade-drill are counted from 20 November; neither was in the first count.
+    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "26", "v0.28.0"]);
+    expect(rows["ade-drill"].slice(1)).toEqual(["(none)", "11", "v0.1.0"]);
+    // Each column's total is the sum of its rows: the first build's 142 over eight repos, kept as counted, and 320 over ten.
+    const names = Object.keys(rows).filter((name) => name !== "Total");
+    expect(names.length).toBe(10);
+    const sum = (col: number) => names.map((n) => Number(rows[n][col]) || 0).reduce((a, b) => a + b, 0);
+    expect(names.filter((n) => /^\d+$/.test(rows[n][1])).length).toBe(8);
+    expect(sum(1)).toBe(Number(rows.Total[1]));
+    expect(sum(2)).toBe(Number(rows.Total[2]));
     expect(rows.Total[1]).toBe("142");
-    expect(text.match(/as of 23 November 2026/g)!.length).toBe(2);
-    expect(text).toContain("142 pull requests merged across eight repositories");
+    expect(rows.Total[2]).toBe("320");
+    for (const n of names) expect(Number(rows[n][2]), n).toBeGreaterThanOrEqual(Number(rows[n][1]) || 0);
+  });
+
+  it("the abstract and section 6 give the same counts and the same \"as of\" dates, and say what the new count covers", () => {
+    const abstract = text.slice(text.indexOf("Abstract"), text.indexOf("Keywords:"));
+    const sec = text.slice(text.lastIndexOf("6. Evidence"), text.lastIndexOf("7. Related work"));
+    expect(abstract).toContain("142 pull requests merged across eight repositories in the first four days (as of 23 November 2026)");
+    expect(abstract).toContain("320 across ten repositories from 20 to 30 November (as of 30 November 2026)");
+    expect(sec).toContain("The first build took four days (20 to 23 November 2026); its numbers are as of 23 November 2026, 14:10 UTC");
+    expect(sec).toContain("from 20 November to 30 November 2026, 13:03 UTC; its numbers are as of 30 November 2026");
+    expect(sec).toMatch(/ade-terminal \(Better Terminal, built since February 2026, with 121 pull requests merged in all; only those from 20 November are counted\)/);
+    expect(sec).toContain("A count is the pull requests GitHub lists as merged in the window");
+    // The adversarial-review figures are the first build's, not extended: still 17, still dated 21 to 23 November.
+    expect(abstract).toContain("all 17 adversarial reviews with a recorded verdict in the first days");
+    expect(sec).toContain("Between 21 and 23 November the hub’s journal records 17 adversarial reviews with a verdict");
+    expect(sec).toContain("The review figures below are from the first build and were not counted again");
   });
 
   it("the services it says ADE runs today are the ones ade-cli can test live, and the rest are labelled Coming", () => {
@@ -222,6 +248,72 @@ describe("what the paper says is true of the repos", () => {
     expect(sec).toMatch(/never adds the hub.s user to the docker group/);
     expect(doctor).toMatch(/WARN/);
     expect(sec).toMatch(/warn when it is missing and never fail/);
+  });
+
+  it("section 2 and Appendix A carry ade-method's ask-before-installing rule (M3) and its attribution setting", () => {
+    const rules = readRepo("method", "rules.md").replace(/\s+/g, " ");
+    expect(rules).toContain("**Ask before installing.** When a task seems to need a skill, plugin or specialist that isn't installed, the coordinator names it, says why, and asks; it is installed only after the owner says yes.");
+    expect(rules).toContain("follows the project's setting (`HUB_AI_ATTRIBUTION`; off unless the owner turns it on)");
+    expect(readRepo("method", "VERSION").trim()).toBe("2.3.0");
+    const sec = text.slice(text.lastIndexOf("2. The ADE method"), text.lastIndexOf("3. Architecture"));
+    expect(sec).toMatch(/Ask before installing\. When a task seems to need a skill, plugin or specialist that is not installed, the coordinator names it, says why, and asks; it is installed only after the owner says yes/);
+    expect(sec).toContain("(ade-method 2.3.0)");
+    expect(sec).toContain("AI attribution is off unless the owner turns it on");
+    const appendix = text.slice(text.lastIndexOf("Appendix A"), text.lastIndexOf("Appendix B"));
+    expect(appendix).toContain("Ask before installing. A skill, plugin or specialist is installed only after the owner says yes.");
+  });
+
+  it("section 3.1 says what ade-brain's bin/update does (ADR 0008), as the script does it", () => {
+    const sec = text.slice(text.lastIndexOf("3.1 The hub"), text.lastIndexOf("3.2 Roles"));
+    const update = readRepo("brain", "bin/update") + readRepo("brain", "bin/update.py");
+    const adr = readRepo("brain", ".ade/context/decisions/0008-hub-template-updates.md").replace(/\s+/g, " ");
+    expect(sec).toMatch(/`?update`?, `?brain`? and others/);
+    // Release tags, three-way merges, a temporary worktree, and a fast-forward after the gate.
+    expect(adr).toContain("Source: ade-brain's release tags");
+    expect(sec).toContain("fetches ade-brain’s release tags, shows what changes, asks once");
+    expect(update).toContain(`"git", "merge-file"`);
+    expect(sec).toContain("merged three ways");
+    expect(adr).toContain("Any conflict stops the whole update with both sides shown; nothing is half-applied.");
+    expect(sec).toContain("A real clash stops the whole update with both sides shown");
+    expect(adr).toMatch(/new `hub\.conf` keys are appended with their defaults; an existing value is never changed/i);
+    expect(sec).toContain("an existing value is never changed");
+    expect(sec).toContain("moves only by a fast-forward after the gate passes");
+    // Refused in an agent session.
+    expect(update).toMatch(/in_agent_session && refuse "refused in an agent session/);
+    expect(sec).toContain("bin/update is refused in an agent session");
+    expect(readRepo("brain", "CHANGELOG.md")).toMatch(/## 1\.1\.1[\s\S]*A hub from before `bin\/update` can take a release/);
+    expect(sec).toContain("Since 1.1.1 a hub made before bin/update existed can take a release too");
+  });
+
+  it("section 3.9 names Better Terminal and its artifact viewer, and section 8 states the viewer's residual", () => {
+    const sec = text.slice(text.lastIndexOf("3.9 Better Terminal, the desktop app"), text.lastIndexOf("4. The owner"));
+    expect(main.querySelector("[id=\"39-better-terminal-the-desktop-app\"]")).not.toBeNull();
+    expect(sec).toContain("Better Terminal (ade-terminal) is a desktop terminal for macOS and Linux built around Claude Code");
+    expect(sec).toContain("the app writes no method files into a project it opens");
+    expect(sec).toContain("Since v0.28.0 it opens a claude.ai artifact link in a side panel");
+    expect(sec).toContain("no IPC permission names it and the app refuses any command from it");
+    expect(sec).toContain("Only claude.ai and its sign-in pages may be its top frame");
+    // The site already names the repo's job the same way (site/_data/repos.yml).
+    expect(readSite("_data/repos.yml")).toContain("Better Terminal, the desktop app");
+    const limits = text.slice(text.lastIndexOf("8. Limits"), text.lastIndexOf("9. Conclusion"));
+    expect(limits).toContain("The artifact viewer’s residual.");
+    expect(limits).toContain("The owner accepted this on 30 November 2026");
+  });
+
+  it("section 5 says what ade connect does, and section 8 keeps GitHub, ade install, the app's updater and npm under Coming", () => {
+    const changelog = readRepo("cli", "CHANGELOG.md").replace(/\s+/g, " ");
+    expect(changelog).toContain("`ade connect <service>` at a person's terminal installs the guard and the service's plugin in project scope");
+    expect(changelog).toContain("ade never reads, stores or prints a token");
+    expect(text).toContain("ade connect <service> sets one up at the person’s own terminal: it installs the guard and the service’s plugin");
+    expect(text).toContain("ade never reads, stores or prints a token");
+    // GitHub's recipe is held in ade-skills, so ade connect for GitHub stays Coming.
+    expect(JSON.parse(readRepo("skills", "plugins/guard/connectors/github.json")).state).toBe("held");
+    const coming = [...main.querySelectorAll("li")].find((li) => li.querySelector(".coming") && /ade connect for GitHub/.test(li.textContent ?? ""))!;
+    expect(coming).toBeTruthy();
+    const said = (coming.textContent ?? "").replace(/\s+/g, " ");
+    expect(said).toContain("ade install, one command that installs everything ADE needs on a computer, with ade update keeping Better Terminal current and ade on npm.");
+    // Not shipped: ade-cli does not dispatch `install` yet (stories A46, A47, A48); when it does, this line moves.
+    expect(readRepo("cli", "ade")).not.toMatch(/^\s*install\)/m);
   });
 
   it("the connectors and the guard it names are ade-skills plugins, and the specialists are in the registry", () => {
