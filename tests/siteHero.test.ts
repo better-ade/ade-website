@@ -50,29 +50,32 @@ describe("the hero is two columns on a wide screen", () => {
     expect(copy.querySelectorAll("a.btn").length).toBe(2);
     expect(copy.querySelectorAll(".hero-meta").length).toBe(1);
     expect(copy.querySelector(".hero-kicker")).not.toBeNull();
-    // The headline, one sub-line saying what ADE does (story W-enterprise-theme: a buyer reads what it does before the
+    // The headline, the audience line under it (story W-audience), one sub-line saying what ADE does (story W-enterprise-theme: a buyer reads what it does before the
     // install command), then the install command; nothing more in words but the download count, when the build has
     // one (tests/siteDownloads.test.ts).
-    expect(copy.querySelectorAll("p:not(.hero-kicker):not(.hero-meta):not(.downloads)").length).toBe(1);
+    expect(copy.querySelectorAll("p:not(.hero-kicker):not(.hero-meta):not(.downloads):not(.hero-audience)").length).toBe(1);
     const sub = copy.querySelector("p.hero-sub")!;
     expect(sub).not.toBeNull();
-    expect(copy.querySelector("h1")!.nextElementSibling).toBe(sub);
+    expect(copy.querySelector("h1")!.nextElementSibling).toBe(copy.querySelector("p.hero-audience"));
+    expect(copy.querySelector("p.hero-audience")!.nextElementSibling).toBe(sub);
     expect((copy.querySelector(".hero-install code")!.textContent ?? "").trim()).toMatch(/^curl -fsSL \S+\/install\.sh \| bash$/);
     expect(grid.children[1].querySelector("svg.hx")).not.toBeNull();
   });
 
-  it("leads with self-improving agentic AI for software engineers, and says what makes it self-improving (story W-self-improving)", () => {
+  it("leads with self-improving agentic AI for hands-on CTOs, technical architects and principal software engineers, and says what makes it self-improving (stories W-self-improving, W-audience)", () => {
     const flatText = (n: Element | null) => (n?.textContent ?? "").replace(/\s+/g, " ").trim();
     const h1 = hero.querySelector("h1")!;
-    expect(flatText(h1)).toBe("Self-improving agentic AI for software engineers.");
+    expect(flatText(h1)).toBe("Self-improving agentic AI.");
+    expect(flatText(hero.querySelector("p.hero-audience"))).toBe("For hands-on CTOs, technical architects and principal software engineers.");
     expect(h1.querySelector(".grad-text")).toBeNull();   // the theme has no gradient text (W-enterprise-theme)
     const sub = flatText(hero.querySelector("p.hero-sub"));
     expect(sub).toContain("It learns how you work, with your yes.");
     expect(sub).toContain("nothing counts as done until the tests pass");
-    expect(flatText(home.querySelector("title"))).toBe("ADE: Self-improving agentic AI for software engineers");
-    expect(home.querySelector('meta[name="description"]')!.getAttribute("content")).toMatch(/^Self-improving agentic AI for software engineers\. It learns how you work, with your yes\./);
+    expect(flatText(home.querySelector("title"))).toBe("ADE: Self-improving agentic AI for hands-on CTOs, technical architects and principal software engineers");
+    expect(home.querySelector('meta[name="description"]')!.getAttribute("content")).toMatch(/^Self-improving agentic AI for hands-on CTOs, technical architects and principal software engineers\. It learns how you work, with your yes\./);
     const messaging = readFileSync(resolve(__dirname, "..", "docs/messaging.md"), "utf8");
-    expect(messaging).toContain('- **Headline.** "Self-improving agentic AI for software engineers."');
+    expect(messaging).toContain('- **Headline.** "Self-improving agentic AI."');
+    expect(messaging).toContain('- **Audience** (the line under it). "For hands-on CTOs, technical architects and principal software engineers."');
   });
 
   it("from 1024px up: two columns, the drawing's the wider, centred against each other, the words left-aligned", () => {

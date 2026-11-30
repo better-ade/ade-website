@@ -216,6 +216,7 @@ code { font-size: .9em; }
   margin: 26px 0 18px; font-size: clamp(38px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700;
   text-wrap: balance;
 }
+.hero-audience { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.45; font-weight: 600; color: var(--text); margin: -6px auto 14px; max-width: 620px; text-wrap: balance; }
 .hero-sub { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; color: var(--text-2); margin: 0 auto 28px; max-width: 620px; text-wrap: pretty; }
 .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .hero-cta .btn { height: 48px; padding: 0 24px; font-size: 15.5px; }
@@ -1035,6 +1036,7 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
   .hero-grid .hero-mark img { width: 48px; height: 48px; border-radius: 12px; }
   .hero-grid .hero-kicker { margin-top: 0; }
   .hero-grid h1 { font-size: clamp(44px, 3.4vw, 48px); margin: 18px 0 20px; }
+  .hero-grid .hero-audience { margin: -6px 0 14px; }
   .hero-grid .hero-sub { margin: 0 0 26px; }
   .hero-grid .hero-cta, .hero-grid .hero-meta { justify-content: flex-start; }
   .hero-grid .hero-computer { margin: 0; max-width: none; }
