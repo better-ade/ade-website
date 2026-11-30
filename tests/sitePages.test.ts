@@ -32,8 +32,8 @@ const OLDER = [
 const SHIPS = "/get-started/#what-ships-with-ade";
 
 describe("every page", () => {
-  it("the site is three pages: the home page, Get started and the technical paper", () => {
-    expect(CONTENT.map((p) => urlOf(p.path)).sort()).toEqual(["/", "/get-started/", "/paper/"]);
+  it("the site is four pages: the home page, Get started, Shipped and the technical paper", () => {
+    expect(CONTENT.map((p) => urlOf(p.path)).sort()).toEqual(["/", "/get-started/", "/paper/", "/shipped/"]);
   });
 
   it("the guide, the Repos page and the ADE app page are gone, and each of their addresses redirects to the home page (Repos to Get started's list of what ships)", () => {
@@ -66,7 +66,7 @@ describe("every page", () => {
   it("the header's menu has no item for a removed page", () => {
     for (const { path, doc } of PAGES) {
       const items = [...doc.querySelectorAll("#site-nav a")].map((a) => (a.textContent ?? "").trim());
-      expect(items, path).toEqual(["How it works", "Paper", "Projects", "GitHub", "Get started"]);
+      expect(items, path).toEqual(["How it works", "Paper", "Projects", "Shipped", "GitHub", "Get started"]);
       expect(doc.querySelector(".brand small"), path).toBeNull();
     }
   });
