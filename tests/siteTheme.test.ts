@@ -113,7 +113,7 @@ describe("one brand colour", () => {
 });
 
 /** The home page, in buyer order (section ids; the hero has none). */
-const ORDER = ["problem", "how-it-works", "trust", "storage", "persona", "scenarios", "computer", "built-with"];
+const ORDER = ["problem", "how-it-works", "trust", "storage", "persona", "scenarios", "computer", "shipped"];
 
 describe("the home page is in buyer order", () => {
   it("the problem, how it works, trust, its security detail, then the brain, the scenarios, the computer and the close", () => {

@@ -225,7 +225,9 @@ describe("what the pages never say", () => {
 
   it("GitHub links go only to the better-ade organisation or BMAD, never to a personal account", () => {
     for (const { path, doc } of PAGES) {
-      for (const a of doc.querySelectorAll('a[href*="github.com"]')) {
+      // The product cards (story W-built-with) link to the owner's products, wherever they live: this check is about
+      // how the site describes ADE itself.
+      for (const a of doc.querySelectorAll('a[href*="github.com"]:not(.built-card)')) {
         const href = a.getAttribute("href")!;
         expect(href, path).toMatch(/^https:\/\/(github\.com|raw\.githubusercontent\.com)\/(better-ade|bmad-code-org)(\/|$)/);
       }

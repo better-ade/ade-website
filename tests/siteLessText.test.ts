@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parse, readBuilt, readRepo } from "./paths";
 
-/** Story W-less-text: the home page says what ADE is in about 450 words, not 1,400. */
+/** Story W-less-text: the home page says what ADE is in about 450 words, not 1,400. Story W-built-with raised the cap to 540 for the 19 product names of the "Shipped with ADE" grid (owner, 2026-11-30). */
 const home = parse(readBuilt("index.html"));
 const start = parse(readBuilt("get-started/index.html"));
 const paper = parse(readBuilt("paper/index.html"));
@@ -24,8 +24,8 @@ function visibleWords(doc: Document): number {
 }
 
 describe("home_word_count", () => {
-  it("the visible home page text is 500 words or fewer", () => {
-    expect(visibleWords(home)).toBeLessThanOrEqual(500);
+  it("the visible home page text is 540 words or fewer", () => {
+    expect(visibleWords(home)).toBeLessThanOrEqual(540);
   });
 });
 

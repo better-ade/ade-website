@@ -185,7 +185,7 @@ Alternates:
 - The site is three pages: the home page, **Get started** and the **technical paper**.
 - **The home page** is in buyer order, each section plain or tinted in turn: the hero (the headline, one sub-line,
   the install command, the drawing); "The problem" (one headline, one paragraph); "How it works" (the five steps of
-  the loop, one line each); "Trust" (four points); "Secure storage" (one line and the figure); "The brain"; "Scenarios"; "One ADE Computer per engagement" (one line); "Used on real work", with links to
+  the loop, one line each); "Trust" (four points); "Secure storage" (one line and the figure); "The brain"; "Scenarios"; "One ADE Computer per engagement" (one line); "Used on real work: Shipped with ADE" (the 19 products as screenshot cards, and a link to /shipped/, where each has its blurb), with links to
   Get started and the paper. The new words are in "Home page for buyers" below. Everything else is on Get started.
 - **Get started** is numbered steps, one command each, then the ADE Computer, the verification commands and what
   ships. The guide, the Repos page

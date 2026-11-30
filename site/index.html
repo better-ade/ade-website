@@ -195,13 +195,22 @@ description: Self-improving agentic AI for hands-on CTOs, technical architects a
   </div>
 </section>
 
-<section class="section tint" id="built-with">
+<section class="section tint" id="shipped">
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Used on real work</span>
-      <h2>The tool its author ships with.</h2>
-      <p>Built in ADE: <a href="{{ site.ardata_url }}">ardata</a>&rsquo;s client projects, <a href="https://caiden.tech">CAIDen</a>&rsquo;s agents, <a href="{{ site.aracademy_url }}">ardata academy</a>&rsquo;s AI training.</p>
+      <h2>Shipped with ADE.</h2>
+      <p>In production, built by the people who build ADE: <a href="{{ site.ardata_url }}">ardata</a>&rsquo;s client projects, <a href="https://caiden.tech">CAIDen</a>&rsquo;s agents and <a href="{{ site.aracademy_url }}">ardata academy</a>&rsquo;s AI training.</p>
     </div>
+    <div class="built-grid">
+      {% for p in site.data.built_with %}
+      <a class="built-card" href="{{ p.url }}" target="_blank" rel="noopener">
+        <div class="built-shot"><img src="{{ img }}built/{{ p.slug }}.jpg" alt="{{ p.name }}" loading="lazy" width="760" height="400"></div>
+        <div class="built-body"><h3>{{ p.name }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="built-foot"><a class="more" href="{{ '/shipped/' | relative_url }}">See all on /shipped/</a></p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="{{ '/get-started/' | relative_url }}">Get started</a>
       <a class="btn btn-ghost" href="{{ '/paper/' | relative_url }}">Read the technical paper</a>

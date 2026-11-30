@@ -20,7 +20,7 @@ describe("the home page's secure storage section", () => {
     const ids = [...home.querySelectorAll("main section[id]")].map((s) => s.id);
     expect(ids.indexOf("trust")).toBe(ids.indexOf("how-it-works") + 1);
     expect(ids.indexOf("storage")).toBe(ids.indexOf("trust") + 1);
-    expect(ids[ids.length - 1]).toBe("built-with");
+    expect(ids[ids.length - 1]).toBe("shipped");
   });
 
   it("keeps the sections alternating plain and tinted", () => {
