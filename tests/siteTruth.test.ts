@@ -287,6 +287,7 @@ describe("what comes later is one quiet line, not a list of labels", () => {
     for (const { path, doc } of PAGES) {
       for (const el of doc.querySelectorAll(BLOCKS)) {
         if (el.querySelector("p, li, td")) continue;
+        if (el.closest(".built-card")) continue;   // a product's own blurb (story W-built-with), not ADE's description
         const text = el.textContent ?? "";
         if (re.test(text) && !inLater(el)) elsewhere.push(`${path}: "${text.trim().slice(0, 90)}"`);
       }
