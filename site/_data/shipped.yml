@@ -1,0 +1,19 @@
+# The projects built and shipped with ADE, in the order /shipped/ lists them. Every name is a public better-ade repo
+# in repos.yml. The jobs are the same lines as Get started's "What ships with ADE". No version numbers: the releases
+# link shows the latest, so nothing here goes stale.
+- name: ade-terminal
+  job: "Better Terminal, the desktop app: agent status in each tab, a command guard, and <code>ade open</code>."
+- name: ade-cli
+  job: "The <code>ade</code> command: set-up, the workspace of tabs, updates, screenshots as proof."
+- name: ade-brain
+  job: "The hub template: memory, journal, Telegram, crash recovery and the scripts behind them."
+- name: ade-method
+  job: "The rules every agent works by and the four core roles."
+- name: ade-skills
+  job: "Plugins for Claude Code: the trackers, the guard, notes and the engagement documents."
+- name: ade-agent-registry
+  job: "The specialists, each loaded only when a task needs one."
+- name: ade-secrets
+  job: "A local key store and terminal vault that refuses to run inside an agent session."
+- name: ade-website
+  job: "This site."
