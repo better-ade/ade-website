@@ -12,7 +12,8 @@ never a guess:
 - each figure becomes a <figure> with the site's address for the image, its caption as the alt text and shown under
   it; figures 4 and 5 are indented into the list items they follow, so the numbered list they sit in keeps counting;
 - the references become a numbered list, each address a link; the citation numbers in the text stay plain text;
-- the abstract's numbers are labelled "as of 23 November 2026" (section 6 says so itself);
+- the paragraph after the abstract that gives one engineer's four steps gets `data-story="paper"`
+  (tests/siteNarrative.test.ts finds it by that);
 - mentions of work that is not merged and is next get the site's Coming label, and the last item of section 8 is
   split as the site splits it: what is next (labelled Coming), and one "Later:" line for the rest, with no label.
   tests/siteTruth.test.ts requires both.
@@ -51,23 +52,25 @@ HEAD = """# Fast and verified: delivering software with a team of AI agents
 FIGURES = ["arch", "lifecycle", "dataflow", "keys", "sharing"]
 
 CHANGES = [
-    # ade-cli's 0.2.8 (ade shot and ade project) was released after the paper's table was made; the table shows the
-    # release on main, which tests/sitePaper.test.ts holds to the repo's VERSION.
-    ("| ade-cli | 56 | v0.2.7 |", "| ade-cli | 56 | v0.2.8 |"),
-    ("142 pull requests merged across eight repositories in four days; all 17",
-     "142 pull requests merged across eight repositories in four days (as of 23 November 2026); all 17"),
-    ("Muse waiting on their\nlive test.",
-     'Muse waiting on their\nlive test <span class="coming">Coming</span>.'),
+    ("owner on the phone. One ADE Computer, a mini PC, a compute instance or a container, can hold one engagement or several.\n",
+     "owner on the phone. One ADE Computer, a mini PC, a compute instance or a container, can hold one engagement or several.\n"
+     '{: data-story="paper"}\n'),
+    ("Kimi and Qwen waiting on their\nlive test.",
+     'Kimi and Qwen waiting on their\nlive test <span class="coming">Coming</span>.'),
+    ("in the owner's own hubs\nonly, is next.",
+     'in the owner\'s own hubs\nonly, is next <span class="coming">Coming</span>.'),
     ("as buttons on the phone, Coming)",
      'as buttons on the phone <span class="coming">Coming</span>)'),
     # Section 8's last item, as the site says it: what is next carries the Coming label; the rest is one "Later:" line.
     ("- **Coming:** approval buttons and progress commands on Telegram for every focus agent; pairing without slash commands;\n"
-     "  per-hub keys (`ade key`, `ade vault`); `ade connect` for GitHub; ADE Computer in the cloud; Kimi and ChatGPT as\n"
-     "  services; a code-security plugin.",
+     "  per-hub keys (`ade key`, `ade vault`); `ade connect` for GitHub; `ade install`, one command that installs everything\n"
+     "  ADE needs on a computer, with `ade update` keeping Better Terminal current and ade on npm; ADE Computer in the cloud;\n"
+     "  ChatGPT as a service; a code-security plugin.",
      '- <span class="coming">Coming</span> Approval buttons on Telegram for every focus agent; pairing without slash commands;\n'
-     "  `ade connect` for GitHub.\n"
+     "  `ade connect` for GitHub; `ade install`, one command that installs everything ADE needs on a computer, with\n"
+     "  `ade update` keeping Better Terminal current and ade on npm.\n"
      "- {:.later}Later: progress commands on Telegram; per-hub keys (`ade key`, `ade vault`); ADE Computer in the cloud;\n"
-     "  Kimi and ChatGPT as services; a code-security plugin."),
+     "  ChatGPT as a service; a code-security plugin."),
 ]
 
 
