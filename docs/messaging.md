@@ -108,7 +108,8 @@ Alternates:
 
 - **What it is.** An isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools already installed. One
   per project or per task, on your own Docker today. You watch its desktop in your browser, on your own machine only.
-- **Headline.** "Self-improving agentic AI for software engineers." (plain text: the theme has no gradient text).
+- **Headline.** "Self-improving agentic AI."
+- **Audience** (the line under it). "For hands-on CTOs, technical architects and principal software engineers." (plain text: the theme has no gradient text).
   Owner, 2026-11-30 (story `docs/stories/W-self-improving.md`). "Self-improving" means what ADE does today: it learns
   how you work, with your yes (`bin/learn`). The sub-line says so; the computer you control is in the sub-line too.
   The tagline stays **Verified, not vibed.** The page title and the meta description say the same.
