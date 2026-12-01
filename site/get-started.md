@@ -52,7 +52,7 @@ ade connect clickup
   ([ade-skills' README]({{ site.skills_repo }}#readme)).</span> The <code data-truth="plugin">guard</code> plugin
   refuses commands that print a stored token.
 - Keys: a key goes in only at your own terminal, at a hidden prompt, in `ade setup` or `bin/keys set <name>`.
-  Agents never see a value. Never in a chat, a file or a command line. `ade-secrets vault` refuses to run inside an
+  Agents never need a value. Never in a chat, a file or a command line. `ade-secrets vault` refuses to run inside an
   agent session. If you paste a key into a prompt by mistake, the paste guard stops it and names the command that
   stores it.
 - `ade keys`: sets missing keys at hidden prompts.
