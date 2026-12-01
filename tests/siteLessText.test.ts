@@ -44,7 +44,7 @@ describe("trust_lines", () => {
   it("each of the four cards says its one line", () => {
     const lines: [string, string, string][] = [
       ["verification", "Verified, not self-reported", "The reviewer, never the builder, runs the tests."],
-      ["security", "Keys out of the agents' reach", "Typed once at a hidden prompt; agents never see them."],
+      ["security", "Keys out of the agents' reach", "Typed once at a hidden prompt; agents never need them."],
       ["open-source", "Open source, under MIT", "Read every line: ade-cli, ade-brain, ade-method, ade-skills, ade-secrets."],
       ["local", "Runs on machines you control", "Your Mac, Linux, or an ADE Computer."],
     ];
