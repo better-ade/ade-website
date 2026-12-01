@@ -41,7 +41,7 @@ describe("the home page's secure storage section", () => {
   // is shared, the paste guard) is checked where the site still says it: tests/siteLessText.test.ts, facts_retargeted.
   it("says in one line that a key is typed once, at a hidden prompt, as ade-brain's bin/keys does", () => {
     expect(readRepo("brain", "bin/keys")).toMatch(/hidden prompt/);
-    expect(text).toContain("A key is typed once, at a hidden prompt. Agents never see the value.");
+    expect(text).toContain("A key is typed once, at a hidden prompt. Agents never need the value.");
     expect(sec!.querySelector("ul")).toBeNull();
   });
 });

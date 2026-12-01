@@ -68,7 +68,7 @@ describe("keys_one_line", () => {
     expect(flat(sec.querySelector("h2"))).toBe("Keys stay in secure storage.");
     expect([...sec.querySelectorAll("figure img")].map((i) => i.className)).toEqual(["fig-light", "fig-dark"]);
     expect([...sec.querySelectorAll(".section-head p")].map(flat)).toEqual([
-      "A key is typed once, at a hidden prompt. Agents never see the value.",
+      "A key is typed once, at a hidden prompt. Agents never need the value.",
     ]);
     const link = [...sec.querySelectorAll("a")].find((a) => a.getAttribute("href") === "/paper/")!;
     expect(flat(link)).toBe("How it works →");
