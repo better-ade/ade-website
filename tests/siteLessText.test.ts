@@ -44,7 +44,7 @@ describe("trust_lines", () => {
   it("each of the four cards says its one line", () => {
     const lines: [string, string, string][] = [
       ["verification", "Verified, not self-reported", "The reviewer, never the builder, runs the tests."],
-      ["security", "Keys out of the agents' reach", "Typed once at a hidden prompt; agents never see them."],
+      ["security", "Keys out of the agents' reach", "Typed once at a hidden prompt; agents never need them."],
       ["open-source", "Open source, under MIT", "Read every line: ade-cli, ade-brain, ade-method, ade-skills, ade-secrets."],
       ["local", "Runs on machines you control", "Your Mac, Linux, or an ADE Computer."],
     ];
@@ -68,7 +68,7 @@ describe("keys_one_line", () => {
     expect(flat(sec.querySelector("h2"))).toBe("Keys stay in secure storage.");
     expect([...sec.querySelectorAll("figure img")].map((i) => i.className)).toEqual(["fig-light", "fig-dark"]);
     expect([...sec.querySelectorAll(".section-head p")].map(flat)).toEqual([
-      "A key is typed once, at a hidden prompt. Agents never see the value.",
+      "A key is typed once, at a hidden prompt. Agents never need the value.",
     ]);
     const link = [...sec.querySelectorAll("a")].find((a) => a.getAttribute("href") === "/paper/")!;
     expect(flat(link)).toBe("How it works →");

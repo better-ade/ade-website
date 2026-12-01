@@ -158,7 +158,7 @@ describe("the home page has the trust section", () => {
     const el = sec.querySelector('[data-trust="security"]')!;
     const text = flat(el);
     expect(text).toMatch(/hidden prompt/);
-    expect(text).toMatch(/agents never see/i);
+    expect(text).toMatch(/agents never need/i);
     expect(readRepo("brain", "bin/keys")).toMatch(/hidden prompt/);
     // Story W-less-text: the guard is named on Get started now (tests/siteLessText.test.ts, facts_retargeted).
   });

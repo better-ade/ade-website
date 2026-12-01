@@ -197,7 +197,7 @@ describe("keys", () => {
     const codes = [...card.querySelectorAll("code")].map((c) => c.textContent ?? "");
     for (const c of ["ade setup", "bin/keys set <name>"]) expect(codes, c).toContain(c);
     const text = (card.textContent ?? "").replace(/\s+/g, " ");
-    for (const phrase of ["hidden prompt", "only at your own terminal", "Agents never see a value", "Never in a chat, a file or a command line"]) {
+    for (const phrase of ["hidden prompt", "only at your own terminal", "Agents never need a value", "Never in a chat, a file or a command line"]) {
       expect(text, phrase).toContain(phrase);
     }
   });
