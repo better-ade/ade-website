@@ -108,7 +108,7 @@ Alternates:
 
 - **What it is.** An isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools already installed. One
   per project or per task, on your own Docker today. You watch its desktop in your browser, on your own machine only.
-- **Headline.** "Self-improving agentic AI for engineering leaders."
+- **Headline.** "Self-improving agentic AI for Product Engineering Leaders."
 - **Audience** (the line under it). "For hands-on CTOs, technical architects and principal software engineers." (plain text: the theme has no gradient text).
   Owner, 2026-11-30 (story `docs/stories/W-self-improving.md`). "Self-improving" means what ADE does today: it learns
   how you work, with your yes (`bin/learn`). The sub-line says so; the computer you control is in the sub-line too.
@@ -204,7 +204,7 @@ Story W-enterprise-theme. Written for a team lead or CTO: the problem, how ADE w
 claim is true on main; no customers, numbers, certifications or compliance claims. Awaiting the owner's approval.
 
 - **Hero sub-line** (under the headline):
-  It learns how you work, with your yes. AI agents plan, build and review software on machines you control; nothing counts as done until the tests pass.
+  It learns how you work, with your yes. Agents plan, build and review software on machines you control; nothing counts as done until the tests pass.
 - **The problem.** Headline: AI writes code fast. Trusting it is the hard part. Paragraph: ADE puts a separate
   reviewer, a key store and a computer you control between the agents and your work.
 - **Trust.** Headline: Built to be checked, not taken on trust. Four points:
