@@ -285,7 +285,7 @@ GitHub lists as merged in the window; a release is the repository's latest on 30
 
 | Repository | Merged, 20 to 23 Nov | Merged, 20 to 30 Nov | Latest release |
 |---|---|---|---|
-| ade-cli | 56 | 102 | v0.2.18 |
+| ade-cli | 56 | 102 | v0.2.21 |
 | ade-brain | 46 | 87 | v1.1.1 |
 | ade-skills | 19 | 24 | v0.12.1 |
 | ade-website | 8 | 48 | (site) |
