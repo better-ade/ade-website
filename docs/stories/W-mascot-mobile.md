@@ -23,3 +23,6 @@ under the hero text. Nothing else in the hero moves.
 
 ## Out of scope
 The mascot's look, animation and words; its dark-mode outline; anything outside the hero.
+
+## Verification
+Reviewer, 2026-12-06, on 6863672: `npm ci`, `bundle install`, `scripts/fetch-installers.sh site`, `bundle exec jekyll build -s site -d _site --strict_front_matter`, `npm test` -> "Test Files 19 passed (19)", "Tests 215 passed (215)", exit 0. vc_mascot_place passes in chromium and webkit; vc_mascot passes. Extra check (not in the suite): chromium and webkit at 640, 600, 400 and 360 px, light and dark, reduced motion and not: the mascot's bubble and body overlap nothing in the hero, are not cut off at the top or sides, and the page does not scroll sideways. Screenshot: /private/tmp/claude-504/s/658063329555/scratchpad/shots/mascot400.png.
