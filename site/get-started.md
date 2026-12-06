@@ -107,7 +107,7 @@ ade ui
   rights: give it nothing you would not give them. The container is in early preview:
   [ask by email]({{ site.preview_url }}){: data-preview-mail=""} or [open a GitHub issue]({{ site.preview_url }}),
   which is public: put nothing private in it.
-- **Hand off a ticket:** [ade-cli's README]({{ site.cli_repo }}#readme), and [How it works]({{ '/#how-it-works' | relative_url }}).
+- **Hand off a ticket:** [ade-cli's README]({{ site.cli_repo }}#readme), and [How it works]({{ '/#how' | relative_url }}).
 - **Check it yourself:** CI runs each repo's verification command on every pull request: `bash tests/run.sh` in
   ade-cli, ade-brain, ade-skills and ade-secrets, `node scripts/validate.mjs` in ade-method and ade-agent-registry.
 

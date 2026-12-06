@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ADE: AI delivery for small dev teams</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F2}
+a{color:#0F0F10}a:hover{color:#B43A0C}
+code{font-family:'JetBrains Mono',ui-monospace,monospace}
+.nl{text-decoration:none;color:#55534D;background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s ease,color .2s ease;padding-bottom:2px}
+.nl:hover{color:#0F0F10;background-size:100% 1.5px}
+.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(15,15,16,.55)}
+.btn-ink:hover{background:#2A2A2D !important;color:#FFFFFF !important}
+.btn-line:hover{border-color:#0F0F10 !important;background:#FFFFFF !important}
+.lift{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(15,15,16,.45);border-color:#C9C6BC !important}
+.tile{transition:border-color .25s ease,background-color .25s ease}
+.tile:hover{border-color:#5A5955 !important;background:#18181A !important}
+.pill{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.pill:hover{border-color:#0F0F10 !important}
+.grid-bg{background-image:radial-gradient(rgba(15,15,16,.11) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 30% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 30% 40%,#000 30%,transparent 75%)}
+.up{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.caret{display:inline-block;width:8px;height:16px;background:#FF7A45;vertical-align:-3px;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+.live{animation:live 2s ease-out infinite}
+.s1{animation:s1 10s ease infinite}.s2{animation:s2 10s ease infinite}.s3{animation:s3 10s ease infinite}.s4{animation:s4 10s ease infinite}
+.bar{animation:bar 10s ease infinite}.res{animation:res 10s ease infinite}.done{animation:done 10s cubic-bezier(.2,.7,.2,1) infinite}
+.mqw:hover .mq{animation-play-state:paused}
+.mq{animation:mq 48s linear infinite}
+.chip{animation:chip 6s ease infinite}
+.run{animation:run 6s linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(255,122,69,.6)}70%,100%{box-shadow:0 0 0 7px rgba(255,122,69,0)}}
+@keyframes s1{0%,4%{opacity:0;transform:translateY(6px)}9%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes s2{0%,14%{opacity:0;transform:translateY(6px)}19%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes s3{0%,24%{opacity:0;transform:translateY(6px)}29%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes s4{0%,34%{opacity:0;transform:translateY(6px)}39%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes bar{0%,39%{width:0}52%,90%{width:100%}95%,100%{width:0}}
+@keyframes res{0%,52%{opacity:0}55%,90%{opacity:1}95%,100%{opacity:0}}
+@keyframes done{0%,57%{opacity:0;transform:translateY(12px) scale(.97)}63%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes chip{0%,4%{border-color:#E3E1DA;box-shadow:0 0 0 0 rgba(255,90,31,0)}9%,17%{border-color:#0F0F10;box-shadow:0 0 0 4px rgba(255,90,31,.16)}24%,100%{border-color:#E3E1DA;box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+@keyframes run{from{left:0}to{left:calc(100% - 56px)}}
+@keyframes stepA{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes stepB{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+.flow{stroke-dasharray:5 5;animation:flow 1s linear infinite}
+.glow{animation:glow 3s ease-in-out infinite}
+.blip{animation:blip 2.4s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-10}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:.85}}
+@keyframes blip{0%,100%{opacity:.3}50%{opacity:1}}
+
+
+.t1{animation:t1 9s linear infinite}.t2{animation:t2 9s linear infinite}.t3{animation:t3 9s linear infinite}.t4{animation:t4 9s linear infinite}.t5{animation:t5 9s linear infinite}.t6{animation:t6 9s linear infinite}
+@keyframes t1{0%{opacity:0}3%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes t2{0%,12%{opacity:0}15%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes t3{0%,26%{opacity:0}29%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes t4{0%,38%{opacity:0}41%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes t5{0%,52%{opacity:0}55%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes t6{0%,64%{opacity:0}67%,92%{opacity:1}97%,100%{opacity:0}}
+.fy{animation:fy 6s ease-in-out infinite}
+@keyframes fy{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.spin{animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb{animation:spin 60s linear infinite}
+.orb2{animation:spin 44s linear infinite reverse}
+.toast{animation:toast 10s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes toast{0%,64%{opacity:0;transform:translateY(10px)}70%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+.pk{opacity:0}
+.pa{animation:pa 11s linear infinite}
+.pb{animation:pb 11s linear infinite}
+.pc{animation:pc 11s linear infinite}
+.pop{opacity:0;animation:pop 11s ease infinite}
+.dl{opacity:0;animation:dl 11s ease infinite}
+.you{animation:you 11s ease infinite}
+.cu{animation:cu 11s ease infinite}
+.chn{animation:chn 11s ease infinite}
+.th{animation:th 11s ease infinite}
+.m1{animation:m1 11s ease infinite}.m2{animation:m2 11s ease infinite}.m3{animation:m3 11s ease infinite}
+.c1{stroke-dasharray:5 5;animation:flow 1s linear infinite,c1 11s ease infinite}
+.c2{stroke-dasharray:5 5;animation:flow 1s linear infinite,c2 11s ease infinite}
+.c3{stroke-dasharray:5 5;animation:flow 1s linear infinite,c3 11s ease infinite}
+.c4{stroke-dasharray:5 5;animation:flow 1s linear infinite,c4 11s ease infinite}
+.st{opacity:0;animation:st 11s linear infinite}
+@keyframes pa{0%{transform:translate(150px,320px);opacity:0}1.6%{transform:translate(150px,320px);opacity:1}16.4%{transform:translate(494px,320px);opacity:1}18.8%,100%{transform:translate(494px,320px);opacity:0}}
+@keyframes pb{0%,49.1%{transform:translate(973px,540px);opacity:0}51.2%{transform:translate(973px,652px);opacity:1}68.5%{transform:translate(85px,652px);opacity:1}73.6%{transform:translate(85px,384px);opacity:1}76.1%,100%{transform:translate(85px,384px);opacity:0}}
+@keyframes pc{0%,78.2%{transform:translate(132px,264px);opacity:0}79.5%{transform:translate(132px,252px);opacity:1}85.5%{transform:translate(132px,174px);opacity:1}87.3%,100%{transform:translate(132px,174px);opacity:0}}
+@keyframes pop{0%,72.8%{opacity:0;transform:translateY(6px)}75.3%,80.2%{opacity:1;transform:none}82%,100%{opacity:0}}
+@keyframes dl{0%,85.5%{opacity:0;transform:translateY(6px)}88%,97%{opacity:1;transform:none}99.5%,100%{opacity:0}}
+@keyframes you{0%,72.8%{stroke:#E3E1DA}75.3%,79.4%{stroke:#E04A12}81.8%,100%{stroke:#E3E1DA}}
+@keyframes cu{0%,85%{stroke:#E3E1DA}87.5%,96%{stroke:#E04A12}99%,100%{stroke:#E3E1DA}}
+@keyframes chn{0%,4.9%{stroke:#E3E1DA}7.4%,12.3%{stroke:#E04A12}15.5%,100%{stroke:#E3E1DA}}
+@keyframes th{0%,16.4%{stroke:#2E2E32}18.8%,46.6%{stroke:#FF7A45}49.1%,100%{stroke:#2E2E32}}
+@keyframes m1{0%,23.7%{stroke:#E3E1DA}26.2%,31.1%{stroke:#E04A12}33.5%,100%{stroke:#E3E1DA}}
+@keyframes m2{0%,31.9%{stroke:#E3E1DA}34.4%,39.3%{stroke:#E04A12}41.7%,100%{stroke:#E3E1DA}}
+@keyframes m3{0%,40.1%{stroke:#E3E1DA}42.5%,49.1%{stroke:#E04A12}51.5%,100%{stroke:#E3E1DA}}
+@keyframes c1{0%,23.7%{stroke:#8C8A84}26.2%,31.1%{stroke:#E04A12}33.5%,100%{stroke:#8C8A84}}
+@keyframes c2{0%,31.9%{stroke:#8C8A84}34.4%,39.3%{stroke:#E04A12}41.7%,100%{stroke:#8C8A84}}
+@keyframes c3{0%,40.1%{stroke:#8C8A84}42.5%,49.1%{stroke:#E04A12}51.5%,100%{stroke:#8C8A84}}
+@keyframes c4{0%,77.5%{stroke:#8C8A84}79.5%,87%{stroke:#E04A12}90%,100%{stroke:#8C8A84}}
+@keyframes st{0%{opacity:0}0.8%,7.4%{opacity:1}8.2%,100%{opacity:0}}
+.mbody{animation:mbob 3.2s ease-in-out infinite}
+@keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.msh{transform-origin:60px 121px;animation:msh 3.2s ease-in-out infinite}
+@keyframes msh{0%,100%{transform:scaleX(1);opacity:.12}50%{transform:scaleX(.8);opacity:.06}}
+.mlook{animation:mlook 9s ease-in-out infinite}
+@keyframes mlook{0%,30%,74%,100%{transform:translateX(0)}36%,48%{transform:translateX(-3px)}56%,68%{transform:translateX(3px)}}
+.meyes{transform-origin:60px 50.5px;animation:mblink 4.6s infinite}
+.meyes2{transform-origin:528px 184px;animation:mblink 5.2s infinite 1.3s}
+@keyframes mblink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.mcur{animation:blink 1.1s step-end infinite}
+.mn{transform-box:fill-box;transform-origin:center;animation:mnode 2.4s ease-in-out infinite}
+.mn2{animation-delay:.8s}.mn3{animation-delay:1.6s}
+@keyframes mnode{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.35)}}
+.mring{transform-box:fill-box;transform-origin:center;animation:mring 2.4s ease-out infinite}
+@keyframes mring{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(2.4);opacity:0}}
+.mw{position:absolute;left:12px;top:8px;opacity:0}
+.mw1{animation:mw1 9s infinite}.mw2{animation:mw2 9s infinite}.mw3{animation:mw3 9s infinite}
+@keyframes mw1{0%,30%{opacity:1;transform:none}33%,96%{opacity:0;transform:translateY(-6px)}97%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes mw2{0%,30%{opacity:0;transform:translateY(6px)}33%,63%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes mw3{0%,63%{opacity:0;transform:translateY(6px)}66%,97%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+@media (max-width:640px){.mascot{display:none !important}.hero-row{row-gap:48px !important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+@media (prefers-reduced-motion: reduce){.mqw{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mq ul[aria-hidden]{display:none}.pop,.dl,.stl,.mw3{opacity:1}.mring{opacity:0}}
+.mqw:focus-within .mq,.mq.paused{animation-play-state:paused}
+section[id]{scroll-margin-top:96px}
+@media (max-width:640px){header{position:static}h1{font-size:clamp(36px,9vw,58px) !important}h2{font-size:clamp(30px,8vw,44px) !important}}
+@media (max-width:560px){.fy,.toast{position:static !important;width:auto !important;margin-top:8px}.seal{width:100px !important}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</helmet>
+<div style="background: #F7F6F2; color: #0F0F10; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55; min-height: 100vh">
+
+<!-- Announcement -->
+<div style="background: #0F0F10; color: #F4F3EE; font-size: 14px">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px">
+<span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF7A45" class="live"></span>
+<span>The ADE Computer early preview is open.</span>
+<a href="#preview-mail" style="color: #FF9A6B; font-weight: 500">Ask for one</a>
+</div>
+</div>
+
+<!-- Header -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(247,246,242,0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #E3E1DA">
+<div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">
+<img src="/_blob/33f82602e935263f4bd31ab909b7735c" width="32" height="32" alt="" style="display: block; border-radius: 8px; box-shadow: 0 0 0 1px #E3E1DA">ADE</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px">
+<a href="#computer" class="nl">Product</a>
+<a href="#how" class="nl">How it works</a>
+<a href="#apps" class="nl">Apps</a>
+<a href="#security" class="nl">Security</a>
+<a href="#channels" class="nl">Channels</a>
+<a href="https://github.com/better-ade" class="nl">GitHub</a>
+<a href="#preview-mail" class="btn btn-ink" style="text-decoration: none; padding: 10px 16px; border-radius: 8px; background: #0F0F10; color: #F7F6F2; font-weight: 600">Ask for a preview</a>
+</nav>
+</div>
+</header>
+
+<!-- Hero -->
+<section id="top" style="position: relative; overflow: hidden">
+<div class="grid-bg" aria-hidden="true" style="position: absolute; inset: 0"></div>
+<div class="hero-row" style="position: relative; max-width: 1180px; margin: 0 auto; padding: 80px 24px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 170px 48px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p class="up" style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #E3E1DA; border-radius: 999px; background: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #B43A0C">ADE Computer · early preview</p>
+<h1 class="up" style="margin: 0; font-size: 58px; line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; animation-delay: 80ms">People lead.<br>Agents do the work.<br><span style="color: #E04A12">Every result is verified.</span></h1>
+<p class="up" style="margin: 0; font-size: 19px; color: #55534D; max-width: 520px; animation-delay: 160ms">Your AI delivery team, in a computer you control. Done only when the tests pass.</p>
+<div class="up" style="display: flex; flex-wrap: wrap; gap: 12px; animation-delay: 320ms">
+<a href="#preview-mail" class="btn btn-ink" style="text-decoration: none; padding: 14px 22px; border-radius: 10px; background: #0F0F10; color: #F7F6F2; font-weight: 600">Ask for an early preview</a>
+<a href="#how" class="btn btn-line" style="text-decoration: none; padding: 14px 22px; border-radius: 10px; border: 1px solid #C9C6BC; color: #0F0F10; font-weight: 500">See how it works</a>
+</div>
+<ul class="up" style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #55534D; animation-delay: 400ms">
+<li style="display: flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg>Runs on machines you control</li>
+<li style="display: flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg>Open source tools, MIT</li>
+<li style="display: flex; align-items: center; gap: 7px"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg>macOS and Ubuntu</li>
+</ul>
+<div class="up" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; animation-delay: 480ms"><img src="/_blob/8c86421fb6f02dc583d446ad403dc4e3" width="174" height="55" alt="Certified Services Partner, Claude Partner Network" style="display: block; border-radius: 6px"><span style="font-size: 13.5px; line-height: 1.4; color: #55534D; max-width: 220px">Through AR Data Intelligence Solutions Inc.</span></div>
+</div>
+
+<!-- Live ADE Computer -->
+<div class="up" style="flex: 1 1 480px; min-width: 0; position: relative; padding: 34px 26px 72px; animation-delay: 220ms">
+<!-- The ADE agent: the logo as a mascot -->
+<div class="mascot" aria-hidden="true" style="position: absolute; right: 0; top: -150px; z-index: 2; display: flex; align-items: flex-start; gap: 6px; pointer-events: none">
+<div style="position: relative; margin-top: 4px; width: 132px; height: 18px; padding: 8px 12px; border-radius: 12px 12px 4px 12px; background: #FFFFFF; border: 1px solid #E3E1DA; box-shadow: 0 12px 26px -16px rgba(15, 15, 16, 0.4); font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 18px; color: #0F0F10; white-space: nowrap; overflow: hidden"><span class="mw mw1">Planning…</span><span class="mw mw2">Building…</span><span class="mw mw3" style="color: #B43A0C">Tests passed ✓</span></div>
+<svg width="150" height="160" viewBox="0 0 120 128" style="display: block; overflow: visible">
+<ellipse class="msh" cx="60" cy="121" rx="30" ry="5" fill="#0F0F10" opacity="0.12"></ellipse>
+<g class="mbody">
+<path d="M60 18 L98.1 40 V84 L60 106 L21.9 84 V40 Z" fill="#FFFFFF" stroke="#0F0F10" stroke-width="5" stroke-linejoin="round"></path>
+<circle class="mring" cx="60" cy="18" r="6" fill="none" stroke="#FF5A1F" stroke-width="2"></circle>
+<circle class="mn" cx="60" cy="18" r="6" fill="#0F0F10"></circle>
+<circle class="mn mn2" cx="98.1" cy="84" r="6" fill="#0F0F10"></circle>
+<circle class="mn mn3" cx="21.9" cy="84" r="6" fill="#FF5A1F"></circle>
+<g class="mlook"><g class="meyes"><rect x="43" y="44" width="8" height="13" rx="4" fill="#0F0F10"></rect><rect x="69" y="44" width="8" height="13" rx="4" fill="#0F0F10"></rect></g></g>
+<path d="M47 66 L56 73 L47 80" fill="none" stroke="#0F0F10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect class="mcur" x="59.5" y="76" width="14" height="5" rx="2.5" fill="#FF5A1F"></rect>
+</g>
+</svg>
+</div>
+<svg aria-hidden="true" viewBox="0 0 600 600" width="600" height="600" style="position: absolute; left: 50%; top: 50%; margin: -300px 0 0 -300px; z-index: 0; pointer-events: none"><circle cx="300" cy="300" r="270" fill="none" stroke="#DCD9CF" stroke-width="1" stroke-dasharray="3 7"></circle><circle cx="300" cy="300" r="205" fill="none" stroke="#E3E1DA" stroke-width="1"></circle><g class="orb" style="transform-origin: 300px 300px"><circle cx="300" cy="30" r="5" fill="#FF7A45"></circle><circle cx="570" cy="300" r="3.5" fill="#C9C6BC"></circle></g><g class="orb2" style="transform-origin: 300px 300px"><circle cx="95" cy="300" r="4" fill="#0F0F10"></circle><circle cx="300" cy="505" r="3" fill="#E04A12"></circle></g></svg>
+<div style="position: relative; z-index: 1; background: #0F0F10; color: #F4F3EE; border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(15,15,16,0.55), 0 0 0 1px #0F0F10">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #26262A; font-size: 13px; color: #A8A69F">
+<span style="display: flex; align-items: center; gap: 10px"><img src="/_blob/33f82602e935263f4bd31ab909b7735c" width="18" height="18" alt="" style="display: block; border-radius: 4px"><span style="font-family: 'JetBrains Mono', monospace">ADE Computer · ade web</span></span>
+<span style="display: flex; align-items: center; gap: 7px; font-size: 12px"><span class="live" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF7A45"></span>live</span>
+</div>
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 150px; padding: 16px; border-right: 1px solid #26262A; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<p style="margin: 0 0 4px; font-size: 11px; color: #8C8A84; text-transform: uppercase; letter-spacing: 0.08em">Shop client · projects</p>
+<div style="padding: 9px 10px; border-radius: 8px; background: #1E1E21; display: flex; flex-direction: column; gap: 2px"><span>web</span><span style="color: #FF9A6B; font-size: 12px">2 agents working</span></div>
+<div style="padding: 9px 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 2px"><span>api</span><span style="color: #D8D6CF; font-size: 12px">1 waits on you</span></div>
+<div style="padding: 9px 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 2px"><span>mobile</span><span style="color: #8C8A84; font-size: 12px">idle</span></div>
+</div>
+<div style="flex: 3 1 260px; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; min-height: 290px">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A8A69F">Ticket 42 · refund rounds wrong · risk medium</p>
+<div class="s1" style="display: flex; gap: 10px; align-items: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linecap="round"></path></svg>Failing test written</div>
+<div class="s2" style="display: flex; gap: 10px; align-items: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linecap="round"></path></svg>Fix built</div>
+<div class="s3" style="display: flex; gap: 10px; align-items: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linecap="round"></path></svg>Reviewed by another agent</div>
+<div class="s4" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linecap="round"></path></svg>Reviewer runs the tests <code class="res" style="font-size: 12px; color: #FF9A6B">62 ok, exit 0</code></div>
+<div style="height: 4px; border-radius: 4px; background: #26262A; overflow: hidden; margin-left: 26px"><div class="bar" style="height: 100%; width: 100%; background: #FF7A45; border-radius: 4px"></div></div>
+</div>
+<div class="done" style="margin-top: auto; padding: 14px 16px; border-radius: 12px; background: #F7F6F2; color: #0F0F10; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<strong style="font-size: 22px; letter-spacing: -0.02em">Done</strong>
+<span style="font-size: 13px; color: #55534D">Sent to your Telegram, with proof.</span>
+</div>
+</div>
+</div>
+</div>
+<div class="fy" style="position: absolute; left: -6px; top: -8px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 999px; box-shadow: 0 18px 36px -18px rgba(15,15,16,0.45)"><span style="width: 32px; height: 32px; border-radius: 50%; background: #0F0F10; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F6F2" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"></path></svg></span><span style="display: flex; flex-direction: column; line-height: 1.25"><strong style="font-size: 13.5px">You lead</strong><span style="font-size: 12px; color: #55534D">Plan approved</span></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg></div>
+<div class="fy" style="position: absolute; right: 64px; top: -6px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 999px; box-shadow: 0 18px 36px -18px rgba(15,15,16,0.45); animation-delay: -2s"><span style="display: flex"><span style="width: 30px; height: 30px; border-radius: 50%; background: #0F0F10; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #0F0F10; margin-left: 0px; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" stroke="#FF7A45"></path></svg></span><span style="width: 30px; height: 30px; border-radius: 50%; background: #FFF1EA; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #F3C9B4; margin-left: -9px; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z" stroke="#B43A0C"></path><circle cx="12" cy="12" r="2.6" stroke="#B43A0C"></circle></svg></span><span style="width: 30px; height: 30px; border-radius: 50%; background: #F7F6F2; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #E3E1DA; margin-left: -9px; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M10.5 3v6l-5.2 8.7A2 2 0 0 0 7 21h10a2 2 0 0 0 1.7-3.3L13.5 9V3" stroke="#0F0F10"></path></svg></span></span><span style="display: flex; flex-direction: column; line-height: 1.25"><strong style="font-size: 13.5px">Agents do the work</strong><span style="font-size: 12px; color: #55534D">builder · reviewer · QA</span></span></div>
+<div class="fy seal" style="position: absolute; left: -18px; bottom: 30px; z-index: 2; width: 100px; height: 100px; border-radius: 50%; background: #FFFFFF; border: 1px solid #E3E1DA; box-shadow: 0 18px 36px -18px rgba(15,15,16,0.45); animation-delay: -4s"><svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" style="display: block"><defs><path id="sealP" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"></path></defs><g class="spin" style="transform-origin: 50px 50px"><text font-size="9.2" font-weight="700" letter-spacing="1.5" fill="#0F0F10" font-family="JetBrains Mono, monospace"><textPath href="#sealP">VERIFIED · TESTS DECIDE DONE · </textPath></text></g><circle cx="50" cy="50" r="21" fill="#0F0F10"></circle><path d="M50 38l9 3.4v6.4c0 5.6-3.8 9.6-9 11.2-5.2-1.6-9-5.6-9-11.2v-6.4z" fill="none" stroke="#FF7A45" stroke-width="1.8" stroke-linejoin="round"></path><path d="M45.8 49.2l3 3 5.6-5.8" fill="none" stroke="#F7F6F2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div class="toast" style="position: absolute; left: 96px; bottom: 2px; z-index: 2; width: 292px; display: flex; gap: 11px; align-items: center; padding: 10px 12px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; box-shadow: 0 18px 36px -18px rgba(15,15,16,0.45)"><span style="flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px; background: #0F0F10; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FF7A45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 2.5 2.5 7z"></path><path d="M21 3L10 13"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.3"><span style="display: flex; justify-content: space-between; font-size: 11.5px; color: #6B6962"><span>Telegram · your bot</span><span>now</span></span><strong style="font-size: 13.5px">Ticket 42 is Done</strong><span style="font-size: 12.5px; color: #55534D">62 ok, exit 0, with proof</span></span></div>
+</div>
+</div>
+<div class="up" style="position: relative; max-width: 1180px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 12px; animation-delay: 480ms"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6962">Runs on</span><ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px"><li class="lift" style="position: relative; border: 1px solid #E3E1DA; background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><span style="width: 54px; height: 54px; border-radius: 12px; background: #F7F6F2; border: 1px solid #EDEBE4; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="10" rx="2.5"></rect><path d="M7 12h6"></path><circle cx="16.5" cy="12" r="1.2" fill="#E04A12" stroke="#E04A12"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; letter-spacing: -0.01em">Mini PCs</strong><span style="font-size: 13.5px; color: #55534D">An always-on ADE Computer</span></span><span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%; background: #E04A12; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></li><li class="lift" style="position: relative; border: 1px solid #E3E1DA; background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><span style="width: 54px; height: 54px; border-radius: 12px; background: #F7F6F2; border: 1px solid #EDEBE4; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M6 8h.01M8.5 8h.01M11 8h.01M13.5 8h.01M16 8h.01M18 8h.01" stroke-width="2.2"></path><rect x="9" y="11" width="6" height="5" rx="1" stroke="#E04A12"></rect></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; letter-spacing: -0.01em">Raspberry Pi</strong><span style="font-size: 13.5px; color: #55534D">Small, quiet, low power</span></span><span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%; background: #E04A12; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></li><li class="lift" style="position: relative; border: 1px solid #E3E1DA; background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><span style="width: 54px; height: 54px; border-radius: 12px; background: #F7F6F2; border: 1px solid #EDEBE4; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"></rect><path d="M2.5 18.5h19"></path><path d="M9 10h4" stroke="#E04A12"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; letter-spacing: -0.01em">Laptops</strong><span style="font-size: 13.5px; color: #55534D">macOS or Ubuntu</span></span><span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%; background: #E04A12; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></li><li class="lift" style="position: relative; border: 1px solid #E3E1DA; background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><span style="width: 54px; height: 54px; border-radius: 12px; background: #F7F6F2; border: 1px solid #EDEBE4; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M9 20h6M12 16v4"></path><path d="M7 10h6" stroke="#E04A12"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; letter-spacing: -0.01em">Desktop computers</strong><span style="font-size: 13.5px; color: #55534D">The machine at your desk</span></span><span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%; background: #E04A12; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></li><li class="lift" style="position: relative; border: 1px dashed #C9C6BC; background: #FBFAF7; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px"><span style="width: 54px; height: 54px; border-radius: 12px; background: #F7F6F2; border: 1px solid #EDEBE4; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.7 4.7 0 0 0 7 18.5z"></path><path d="M9.5 14.5h5" stroke="#E04A12"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; letter-spacing: -0.01em">ADE Computer cloud</strong><span style="font-size: 13.5px; color: #55534D">Your ADE Computer, hosted</span></span><span style="position: absolute; top: 14px; right: 14px; padding: 3px 9px; border-radius: 999px; background: #FFF1EA; border: 1px solid #F3C9B4; font-size: 12px; font-weight: 600; color: #B43A0C">Soon</span></li></ul></div>
+</section>
+
+<!-- Works with -->
+<section aria-label="Works with" style="border-top: 1px solid #E3E1DA; border-bottom: 1px solid #E3E1DA; background: #FFFFFF">
+<div style="max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 24px">
+<p style="margin: 0; flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6962">Works with</p>
+<button type="button" class="btn" aria-pressed="{{ mqPaused }}" onClick="{{ toggleMarquee }}" style="min-height: 32px; padding: 4px 10px; border-radius: 6px; border: 1px solid #C9C6BC; background: #FFFFFF; color: #0F0F10; font: 500 13px Inter, sans-serif; cursor: pointer">Pause</button>
+<div class="mqw" style="flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)">
+<div class="{{ mqClass }}" style="display: flex; width: max-content">
+<ul style="margin: 0; padding: 0 28px 0 0; list-style: none; display: flex; gap: 44px; font-weight: 600; font-size: 17px; color: #3A3935; white-space: nowrap">
+<li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M18.5 16v4M16.5 18h4"></path></svg>Claude</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M18.5 16v4M16.5 18h4"></path></svg>DeepSeek</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M18.5 16v4M16.5 18h4"></path></svg>Gemini</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M12 8h8M4 15l2 2 3-3M12 16h8"></path></svg>ClickUp</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M12 8h8M4 15l2 2 3-3M12 16h8"></path></svg>Jira</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M12 8h8M4 15l2 2 3-3M12 16h8"></path></svg>Linear</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5L2.5 11l7 2.5 2.5 7z"></path><path d="M21.5 3.5L9.5 13.5"></path></svg>Telegram</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></svg>Docker</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"></path></svg>macOS</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"></path></svg>Ubuntu</li>
+</ul>
+<ul aria-hidden="true" style="margin: 0; padding: 0 28px 0 16px; list-style: none; display: flex; gap: 44px; font-weight: 600; font-size: 17px; color: #3A3935; white-space: nowrap">
+<li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M18.5 16v4M16.5 18h4"></path></svg>Claude</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M18.5 16v4M16.5 18h4"></path></svg>DeepSeek</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M18.5 16v4M16.5 18h4"></path></svg>Gemini</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M12 8h8M4 15l2 2 3-3M12 16h8"></path></svg>ClickUp</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M12 8h8M4 15l2 2 3-3M12 16h8"></path></svg>Jira</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l2 2 3-3M12 8h8M4 15l2 2 3-3M12 16h8"></path></svg>Linear</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5L2.5 11l7 2.5 2.5 7z"></path><path d="M21.5 3.5L9.5 13.5"></path></svg>Telegram</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></svg>Docker</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"></path></svg>macOS</li><li style="display: flex; align-items: center; gap: 9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55534D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"></path></svg>Ubuntu</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Numbers -->
+<section id="product">
+<div class="rv" style="max-width: 1180px; margin: 0 auto; padding: 56px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0">
+<div style="padding: 8px 24px 8px 0; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 44px; letter-spacing: -0.03em; line-height: 1.1; color: #E04A12">30+</strong><span style="color: #55534D; font-size: 15px">projects delivered with ADE</span></div>
+<div style="padding: 8px 24px; border-left: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 44px; letter-spacing: -0.03em; line-height: 1.1">13</strong><span style="color: #55534D; font-size: 15px">personas, ready to use</span></div>
+<div style="padding: 8px 24px; border-left: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 44px; letter-spacing: -0.03em; line-height: 1.1">3</strong><span style="color: #55534D; font-size: 15px">AI providers, chosen per role</span></div>
+<div style="padding: 8px 24px; border-left: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 44px; letter-spacing: -0.03em; line-height: 1.1">3</strong><span style="color: #55534D; font-size: 15px">trackers: ClickUp, Jira, Linear</span></div>
+<div style="padding: 8px 0 8px 24px; border-left: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 44px; letter-spacing: -0.03em; line-height: 1.1">0</strong><span style="color: #55534D; font-size: 15px">keys typed into a chat</span></div>
+</div>
+</section>
+
+<!-- Inside the copilot -->
+<section id="copilot" style="border-top: 1px solid #E3E1DA">
+<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B43A0C">Inside ADE</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">One lead agent, everything it needs.</h2>
+<p style="margin: 0; color: #55534D; font-size: 18px">It remembers, plans, builds and reports back, inside a method that accepts only passing tests.</p>
+</div>
+<figure class="rv" style="margin: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 20px; padding: 28px 24px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="overflow-x: auto"><svg viewBox="0 0 1120 680" role="img" aria-label="You lead through a channel. Your lead agent works from its brain, with its skills, capabilities and tasks, inside the ADE method, and brings back Done with proof. You deliver it to your client." font-family="Inter, system-ui, sans-serif" style="display: block; width: 100%; min-width: 880px; height: auto">
+<defs>
+<marker id="cpA" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#8C8A84"></path></marker>
+<marker id="cpO" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#E04A12"></path></marker>
+</defs>
+<rect x="470" y="14" width="636" height="600" rx="28" fill="#FBFAF7" stroke="#0F0F10" stroke-width="1.2" stroke-dasharray="5 6"></rect>
+<text x="498" y="46" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.4" fill="#B43A0C">THE ADE METHOD</text>
+<text x="498" y="68" font-size="13" fill="#55534D">Plan → build, test first → verify. Done only when the tests pass.</text>
+<rect class="you" x="20" y="262" width="130" height="116" rx="16" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.5"></rect>
+<circle cx="44" cy="292" r="8" fill="none" stroke="#0F0F10" stroke-width="1.8"></circle>
+<path d="M31 316c2-8 7-11 13-11s11 3 13 11" fill="none" stroke="#0F0F10" stroke-width="1.8" stroke-linecap="round"></path>
+<text x="66" y="300" font-size="17" font-weight="700" fill="#0F0F10">You</text>
+<text x="34" y="342" font-size="13" fill="#55534D">the engineer</text>
+<text x="34" y="362" font-size="13" fill="#55534D">leads, decides</text>
+<g class="pop"><rect x="26" y="222" width="86" height="28" rx="14" fill="#0F0F10"></rect><path d="M38 236l4 4 8-8" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><text x="56" y="241" font-size="13" font-weight="700" fill="#F4F3EE">Done</text></g>
+<rect class="cu" x="20" y="84" width="130" height="86" rx="16" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.5"></rect>
+<rect x="34" y="100" width="18" height="20" rx="2" fill="none" stroke="#0F0F10" stroke-width="1.6"></rect>
+<path d="M38 106h3M45 106h3M38 112h3M45 112h3M41 120v-4h4v4" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round"></path>
+<text x="60" y="116" font-size="16" font-weight="700" fill="#0F0F10">Customer</text>
+<text x="34" y="150" font-size="13" fill="#55534D">your client</text>
+<line class="c4" x1="132" y1="262" x2="132" y2="173" stroke="#8C8A84" stroke-width="1.5" marker-end="url(#cpA)"></line>
+<text x="140" y="222" font-size="12" font-weight="600" fill="#B43A0C">delivery</text>
+<g class="dl"><rect x="26" y="44" width="118" height="28" rx="14" fill="#0F0F10"></rect><path d="M40 58l4 4 8-8" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><text x="58" y="63" font-size="13" font-weight="700" fill="#F4F3EE">Delivered</text></g>
+<line class="flow" x1="150" y1="320" x2="228" y2="320" stroke="#8C8A84" stroke-width="1.5" marker-end="url(#cpA)"></line>
+<text x="189" y="310" font-size="12" text-anchor="middle" fill="#55534D">asks</text>
+<text x="189" y="338" font-size="12" text-anchor="middle" fill="#55534D">approves</text>
+<rect class="chn" x="230" y="222" width="190" height="196" rx="16" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.5"></rect>
+<text x="250" y="254" font-size="16" font-weight="700" fill="#0F0F10">Channels</text>
+<path d="M250 279l4 4 8-8" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><text x="270" y="284" font-size="14" fill="#0F0F10">Terminal</text>
+<path d="M250 305l4 4 8-8" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><text x="270" y="310" font-size="14" fill="#0F0F10">Telegram</text>
+<line x1="250" y1="334" x2="400" y2="334" stroke="#EDEBE4"></line>
+<text x="250" y="358" font-size="13" fill="#6B6962">Slack · Discord · Teams</text>
+<text x="250" y="380" font-size="12" fill="#B43A0C">Planned</text>
+<line class="flow" x1="420" y1="320" x2="498" y2="320" stroke="#8C8A84" stroke-width="1.5" marker-start="url(#cpA)" marker-end="url(#cpA)"></line>
+<text x="445" y="310" font-size="12" text-anchor="middle" fill="#55534D">relays</text>
+<rect class="glow" x="494" y="144" width="292" height="332" rx="26" fill="none" stroke="#FF7A45" stroke-width="2"></rect>
+<rect x="500" y="150" width="280" height="320" rx="22" fill="#0F0F10"></rect>
+<polygon points="528,172 540.1,179 540.1,193 528,200 515.9,193 515.9,179" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linejoin="round"></polygon>
+<g class="meyes2"><rect x="522.5" y="180" width="3.4" height="7" rx="1.7" fill="#F4F3EE"></rect><rect x="530.1" y="180" width="3.4" height="7" rx="1.7" fill="#F4F3EE"></rect></g><rect class="mcur" x="526" y="190.5" width="6" height="2.4" rx="1.2" fill="#FF7A45"></rect>
+<text x="552" y="184" font-size="18" font-weight="700" fill="#F4F3EE">Your lead agent</text>
+<text x="552" y="203" font-size="12.5" fill="#A8A69F">a persona you pick</text>
+<rect class="th" x="518" y="224" width="244" height="150" rx="14" fill="#1C1C1F" stroke="#2E2E32" stroke-width="1.5"></rect>
+<text x="536" y="250" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.4" fill="#FF9A6B">BRAIN</text>
+<circle class="blip" cx="541" cy="273.5" r="3" fill="#FF7A45" style="animation-delay: 0.0s"></circle><text x="554" y="278" font-size="13.5" fill="#E4E2DB">Journal of every session</text><circle class="blip" cx="541" cy="297.5" r="3" fill="#FF7A45" style="animation-delay: 0.6s"></circle><text x="554" y="302" font-size="13.5" fill="#E4E2DB">Decisions and project state</text><circle class="blip" cx="541" cy="321.5" r="3" fill="#FF7A45" style="animation-delay: 1.2s"></circle><text x="554" y="326" font-size="13.5" fill="#E4E2DB">Rules from your corrections</text><circle class="blip" cx="541" cy="345.5" r="3" fill="#FF7A45" style="animation-delay: 1.8s"></circle><text x="554" y="350" font-size="13.5" fill="#E4E2DB">A morning briefing</text>
+<circle cx="523" cy="405" r="3" fill="none" stroke="#FF7A45" stroke-width="1.5"></circle>
+<text x="534" y="410" font-size="13" fill="#C9C7C0">A focus agent per project</text>
+<circle cx="523" cy="431" r="3" fill="none" stroke="#FF7A45" stroke-width="1.5"></circle>
+<text x="534" y="436" font-size="13" fill="#C9C7C0">A second opinion, read-only</text>
+<text class="st" x="518" y="458" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#FF9A6B" style="animation-delay: 1.8s">› reading the brain</text><text class="st" x="518" y="458" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#FF9A6B" style="animation-delay: 2.7s">› planning with its skills</text><text class="st" x="518" y="458" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#FF9A6B" style="animation-delay: 3.6s">› building with its tools</text><text class="st stl" x="518" y="458" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#FF9A6B" style="animation-delay: 4.5s">› reviewer ran the tests: green</text>
+<path class="c1" d="M780 200 H820 V165 H856" fill="none" stroke="#8C8A84" stroke-width="1.5" marker-end="url(#cpA)"></path>
+<text x="838" y="157" font-size="12" text-anchor="middle" fill="#55534D">uses</text>
+<line class="c2" x1="780" y1="320" x2="856" y2="320" stroke="#8C8A84" stroke-width="1.5" marker-end="url(#cpA)"></line>
+<text x="818" y="310" font-size="12" text-anchor="middle" fill="#55534D">acts with</text>
+<path class="c3" d="M780 440 H820 V475 H856" fill="none" stroke="#8C8A84" stroke-width="1.5" marker-end="url(#cpA)"></path>
+<text x="838" y="467" font-size="12" text-anchor="middle" fill="#55534D">works</text>
+<rect class="m1" x="860" y="100" width="226" height="130" rx="16" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.5"></rect><text x="878" y="132" font-size="16" font-weight="700" fill="#0F0F10">Skills</text><text x="878" y="158" font-size="13" fill="#55534D">Plan, stories, build, review</text><text x="878" y="180" font-size="13" fill="#55534D">13 personas, or your own</text>
+<rect class="m2" x="860" y="255" width="226" height="130" rx="16" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.5"></rect><text x="878" y="287" font-size="16" font-weight="700" fill="#0F0F10">Capabilities</text><text x="878" y="313" font-size="13" fill="#55534D">Repos, trackers, a browser</text><text x="878" y="335" font-size="13" fill="#55534D">Claude, DeepSeek or Gemini</text><text x="878" y="357" font-size="13" fill="#55534D">Keys from secure storage</text>
+<rect class="m3" x="860" y="410" width="226" height="130" rx="16" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.5"></rect><text x="878" y="442" font-size="16" font-weight="700" fill="#0F0F10">Tasks</text><text x="878" y="468" font-size="13" fill="#55534D">Tickets with a risk level</text><text x="878" y="490" font-size="13" fill="#55534D">One agent per ticket</text><text x="878" y="512" font-size="13" fill="#55534D">High risk waits for your yes</text>
+<path class="flow" d="M973 540 V652 H85 V384" fill="none" stroke="#E04A12" stroke-width="1.8" marker-end="url(#cpO)"></path>
+<text x="540" y="643" font-size="13" font-weight="700" text-anchor="middle" fill="#B43A0C">Done, with proof</text>
+<g class="pk pa"><circle r="13" fill="#FF5A1F" opacity="0.18"></circle><circle r="6" fill="#FF5A1F"></circle></g>
+<g class="pk pb"><circle r="13" fill="#FF5A1F" opacity="0.18"></circle><circle r="6" fill="#FF5A1F"></circle></g>
+<g class="pk pc"><circle r="13" fill="#FF5A1F" opacity="0.18"></circle><circle r="6" fill="#FF5A1F"></circle></g>
+</svg></div>
+</figure>
+</div>
+</section>
+
+<!-- Act 1 -->
+<section id="how" style="background: #FFFFFF; border-top: 1px solid #E3E1DA; border-bottom: 1px solid #E3E1DA">
+<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B43A0C">01 · People lead</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">You own the judgment.</h2>
+<p style="margin: 0; color: #55534D; font-size: 18px">Set it up once per customer. Then lead from anywhere.</p>
+</div>
+<ol class="rv" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<li class="lift" style="background: #F7F6F2; border: 1px solid #E3E1DA; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #B43A0C; font-size: 13px">01</span><h3 style="margin: 0; font-size: 19px; letter-spacing: -0.01em">Pick a persona</h3><p style="margin: 0; color: #55534D; font-size: 15px">Tech lead, staff engineer, fractional CTO and 10 more, or your own.</p></li>
+<li class="lift" style="background: #F7F6F2; border: 1px solid #E3E1DA; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #B43A0C; font-size: 13px">02</span><h3 style="margin: 0; font-size: 19px; letter-spacing: -0.01em">Give it access</h3><p style="margin: 0; color: #55534D; font-size: 15px">Your repos, trackers and AI services, per hub.</p></li>
+<li class="lift" style="background: #F7F6F2; border: 1px solid #E3E1DA; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #B43A0C; font-size: 13px">03</span><h3 style="margin: 0; font-size: 19px; letter-spacing: -0.01em">One hub per customer</h3><p style="margin: 0; color: #55534D; font-size: 15px">A focus agent per project. Customers never mix.</p></li>
+<li class="lift" style="background: #F7F6F2; border: 1px solid #E3E1DA; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #B43A0C; font-size: 13px">04</span><h3 style="margin: 0; font-size: 19px; letter-spacing: -0.01em">Run it anywhere</h3><p style="margin: 0; color: #55534D; font-size: 15px">Your terminal at the desk, a chat app on the phone.</p></li>
+</ol>
+<div class="rv" style="border: 1px solid #E3E1DA; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 22px; background: #FBFAF7">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; letter-spacing: -0.02em">Pick your role</h3>
+<span style="font-size: 14px; color: #6B6962">Same tool, four ways to work.</span>
+</div>
+<div role="group" aria-label="Who you are" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ people }}" as="p" hint-placeholder-count="4">
+<button type="button" class="pill" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="{{ p.style }}">{{ p.label }}</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div style="{{ s.style }}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B43A0C">{{ s.n }}</span>
+<strong style="font-size: 16px">{{ s.t }}</strong>
+<span style="color: #55534D; font-size: 15px">{{ s.d }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Act 2 -->
+<section id="computer">
+<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B43A0C">02 · Agents do the work</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">One ADE Computer per engagement.</h2>
+<p style="margin: 0; color: #55534D; font-size: 18px">An Ubuntu desktop with ADE inside: a mini PC, your own cloud VM, or a container on your Docker. Hosted: soon.</p>
+</div>
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">A clear prompt</h3><p style="margin: 0; color: #55534D; font-size: 15px">Say exactly what you want. The project's agent does it and reports back.</p></div>
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">Deep work</h3><p style="margin: 0; color: #55534D; font-size: 15px">A focus agent in its own tab, in the project's code.</p></div>
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px"><code style="font-size: 17px">ade dispatch</code></h3><p style="margin: 0; color: #55534D; font-size: 15px">One agent per ready ticket. High risk waits for your yes.</p></div>
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px">A second opinion</h3><p style="margin: 0; color: #55534D; font-size: 15px">Another AI model reads and reports. It never edits.</p></div>
+</div>
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="border-top: 1px solid #0F0F10; padding-top: 18px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 18px">Every hub, one page</h3><span style="font-size: 12px; color: #B43A0C; border: 1px solid #EBC2AE; border-radius: 6px; padding: 2px 8px">Soon</span></div><p style="margin: 0; color: #55534D; font-size: 15px"><code style="font-size: 14px">ade web</code> shows each hub's agents and what waits on you.</p></div>
+<div style="border-top: 1px solid #0F0F10; padding-top: 18px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 18px">Watch the agent's browser</h3><span style="font-size: 12px; color: #B43A0C; border: 1px solid #EBC2AE; border-radius: 6px; padding: 2px 8px">Soon</span></div><p style="margin: 0; color: #55534D; font-size: 15px">It opens on the desktop. Take over any time.</p></div>
+<div style="border-top: 1px solid #0F0F10; padding-top: 18px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px">It learns how you work</h3><p style="margin: 0; color: #55534D; font-size: 15px">Your corrections become rules, only with your yes.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Act 3 -->
+<section style="background: #FFFFFF; border-top: 1px solid #E3E1DA; border-bottom: 1px solid #E3E1DA">
+<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B43A0C">03 · Every result is verified</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">Done means the tests passed.</h2>
+<p style="margin: 0; color: #55534D; font-size: 18px">A reviewer runs them, never the builder.</p>
+</div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="position: relative; height: 4px; border-radius: 4px; background: #EDEBE4; overflow: hidden"><div class="run" style="position: absolute; top: 0; left: 0; width: 56px; height: 100%; border-radius: 4px; background: #FF5A1F"></div></div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<li class="chip" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B6962">1</span><strong>Ticket</strong><span style="color: #55534D; font-size: 14px">Small, with a risk level.</span></li>
+<li class="chip" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px; animation-delay: 1.2s"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B6962">2</span><strong>Build</strong><span style="color: #55534D; font-size: 14px">Failing test first.</span></li>
+<li class="chip" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px; animation-delay: 2.4s"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B6962">3</span><strong>Review</strong><span style="color: #55534D; font-size: 14px">As deep as the risk.</span></li>
+<li class="chip" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px; animation-delay: 3.6s"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B6962">4</span><strong>Verified</strong><span style="color: #55534D; font-size: 14px">The reviewer runs the tests.</span></li>
+<li style="background: #0F0F10; color: #F4F3EE; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A8A69F">5</span><strong style="color: #FF9A6B">Done</strong><span style="color: #C9C7C0; font-size: 14px">Green only.</span></li>
+</ol>
+</div>
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<div class="lift" style="background: #F7F6F2; border: 1px solid #E3E1DA; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px">Available now</h3>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: #55534D; font-size: 15px">
+<li>Guided setup, each step checked.</li>
+<li>A model per role. Client hubs: Claude, or Gemini with the client's yes.</li>
+<li>ClickUp, Jira, Linear.</li>
+<li>Your own Telegram bot, locked to you.</li>
+</ul>
+</div>
+<div class="lift" style="background: #F7F6F2; border: 1px solid #E3E1DA; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 20px">Every change leaves a record</h3>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: #55534D; font-size: 15px">
+<li>A journal of each session.</li>
+<li>Decisions kept where every agent reads them.</li>
+<li>Commits that carry the real test output.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- The apps -->
+<section id="apps" style="border-bottom: 1px solid #E3E1DA">
+<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B43A0C">The apps</p><h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">The app and the command.</h2><p style="margin: 0; color: #55534D; font-size: 18px">Run your agents in the ADE desktop app, or bring ADE to any terminal with <code style="font-size: 17px; color: #0F0F10">ade</code>. Use one, or both.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 20px">
+<article class="lift rv" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0"><div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 11px; background: #F7F6F2; border: 1px solid #EDEBE4; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"></rect><path d="M2.5 8.5h19M12 8.5V20"></path><path d="M5.5 12.5l2 1.5-2 1.5" stroke="#E04A12"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #B43A0C">Desktop app</span><h3 style="margin: 0; font-size: 24px; letter-spacing: -0.02em">ADE terminal</h3></span></div><p style="margin: 0; color: #55534D; font-size: 16px">A fast desktop terminal built around Claude Code. See every agent at once.</p><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="/_blob/fce76ae4d046c4223d74185f00b88308" width="1440" height="900" loading="lazy" alt="The ADE terminal: tabs api, web and claude; two split panes running git log and npm test; a live Markdown preview of the plan; and the Thoughts scratchpad below, with Send to Terminal." style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #2E2E32; box-shadow: 0 18px 40px -24px rgba(15, 15, 16, 0.45)"><figcaption style="font-size: 13px; color: #6B6962">The app itself: split panes, a live preview, and the scratchpad below.</figcaption></figure><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 15px; color: #33322E"><li style="display: flex; gap: 9px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg><span>Claude Code, Codex or any CLI agent, in tabs and split panes</span></li><li style="display: flex; gap: 9px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg><span>A fleet view with each agent’s real cost</span></li><li style="display: flex; gap: 9px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg><span>A prompt scratchpad that survives a crash</span></li><li style="display: flex; gap: 9px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg><span>Keys in your OS keychain, never synced</span></li></ul><div style="display: flex; align-items: center; gap: 10px; background: #0F0F10; border-radius: 10px; padding: 8px 8px 8px 14px"><span style="color: #FF7A45; font-family: 'JetBrains Mono', monospace">$</span><code style="flex: 1; min-width: 0; overflow-x: auto; font-size: 12.5px; white-space: nowrap; color: #F4F3EE">curl -fsSL https://ade.ardata.tech/install.sh | bash</code><button type="button" onClick="{{ copyApp }}" class="btn" style="min-height: 36px; padding: 6px 12px; border-radius: 7px; border: 1px solid #3A3A3D; background: #1C1C1F; color: #F4F3EE; font: 500 13px Inter, sans-serif; cursor: pointer">{{ appLabel }}</button></div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; color: #6B6962"><span>macOS and Linux · free, no account, no telemetry</span><span style="display: flex; gap: 16px"><a href="https://github.com/better-ade/ade-terminal/releases/latest" class="nl" style="color: #0F0F10; font-weight: 500">Download</a><a href="https://github.com/better-ade/ade-terminal" class="nl" style="color: #0F0F10; font-weight: 500">Source</a></span></div></article>
+<article class="lift rv" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0"><div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 11px; background: #F7F6F2; border: 1px solid #EDEBE4; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"></rect><path d="M6.5 9.5l3 2.5-3 2.5" stroke="#E04A12"></path><path d="M12 15h5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #B43A0C">Command line</span><h3 style="margin: 0; font-size: 24px; letter-spacing: -0.02em">ade</h3></span></div><p style="margin: 0; color: #55534D; font-size: 16px">One command for ADE in any terminal, with or without the app.</p><div aria-hidden="true" style="background: #0F0F10; border: 1px solid #2E2E32; border-radius: 12px; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: 12.5px"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #2E2E32"><span style="display: flex; gap: 6px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3D"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3D"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3D"></span></span><span style="color: #8C8A84">any terminal</span></div><div style="padding: 14px; display: flex; flex-direction: column; gap: 7px; min-height: 168px"><div class="t1" style="color: #F4F3EE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="color: #FF7A45">$</span> ade setup</div><div class="t2" style="color: #FF9A6B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">All set: your hub shop is ready (~/hubs/shop).</div><div class="t3" style="color: #F4F3EE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="color: #FF7A45">$</span> ade work projects/api</div><div class="t4" style="color: #C9C7C0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ade: projects/api is a tab in ade-shop-3f9a1c; ade ui shows it</div><div class="t5" style="color: #F4F3EE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="color: #FF7A45">$</span> ade web</div><div class="t6" style="color: #C9C7C0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ade web: the dashboard of the hub shop is open in your browser (read-only).<span class="caret"></span></div></div></div><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 15px; color: #33322E"><li style="display: flex; gap: 9px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg><span><code style="font-size: 14px">ade setup</code>: a guided first run, each step checked</span></li><li style="display: flex; gap: 9px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg><span><code style="font-size: 14px">ade work</code>: start or resume a session</span></li><li style="display: flex; gap: 9px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg><span><code style="font-size: 14px">ade web</code>: watch your agents from a browser</span></li><li style="display: flex; gap: 9px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: 0 0 auto; margin-top: 3px"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#E04A12" stroke-width="2" stroke-linecap="round"></path></svg><span><code style="font-size: 14px">ade init</code>: the method in any repo</span></li></ul><div style="display: flex; align-items: center; gap: 10px; background: #0F0F10; border-radius: 10px; padding: 8px 8px 8px 14px"><span style="color: #FF7A45; font-family: 'JetBrains Mono', monospace">$</span><code style="flex: 1; min-width: 0; overflow-x: auto; font-size: 12.5px; white-space: nowrap; color: #F4F3EE">curl -fsSL https://raw.githubusercontent.com/better-ade/ade-cli/main/install.sh | bash</code><button type="button" onClick="{{ copyCli }}" class="btn" style="min-height: 36px; padding: 6px 12px; border-radius: 7px; border: 1px solid #3A3A3D; background: #1C1C1F; color: #F4F3EE; font: 500 13px Inter, sans-serif; cursor: pointer">{{ cliLabel }}</button></div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; color: #6B6962"><span>macOS and Ubuntu · open source</span><span style="display: flex; gap: 16px"><a href="https://github.com/better-ade/ade-cli" class="nl" style="color: #0F0F10; font-weight: 500">Source</a></span></div></article>
+</div>
+<span aria-live="polite" class="sr-only">{{ copiedMsg }}</span>
+</div>
+</section>
+
+<!-- Channels -->
+<section id="channels">
+<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div class="rv" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B43A0C">Channels</p>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em">Talk to it where you are.</h2>
+<p style="margin: 0; color: #55534D; font-size: 18px">Send a task, get Done with proof, say yes. Only you can answer.</p>
+</div>
+<div class="rv" style="flex: 1 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px">Telegram</strong><span style="font-size: 13px; color: #55534D; display: flex; align-items: center; gap: 7px"><span class="live" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF7A45"></span>Works today</span></div>
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px">Terminal</strong><span style="font-size: 13px; color: #55534D; display: flex; align-items: center; gap: 7px"><span class="live" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF7A45"></span>Works today</span></div>
+<div style="border: 1px dashed #C9C6BC; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px">Slack</strong><span style="font-size: 13px; color: #B43A0C">Planned</span></div>
+<div style="border: 1px dashed #C9C6BC; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px">Discord</strong><span style="font-size: 13px; color: #B43A0C">Planned</span></div>
+<div style="border: 1px dashed #C9C6BC; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px">Teams</strong><span style="font-size: 13px; color: #B43A0C">Planned</span></div>
+</div>
+</div>
+</section>
+
+<!-- Security and governance -->
+<section id="security" style="background: #0F0F10; color: #F4F3EE">
+<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #FF9A6B">Security and governance</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">Control by default.</h2>
+<p style="margin: 0; color: #A8A69F; font-size: 18px">Built for client work, where trust is the product.</p>
+</div>
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px">
+<div class="tile" style="border: 1px solid #2E2E32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><h3 style="margin: 0; font-size: 17px">Machines you control</h3><p style="margin: 0; color: #A8A69F; font-size: 14px">A mini PC, a Raspberry Pi, a laptop or desktop, your own cloud VM, or your own Docker.</p></div>
+<div class="tile" style="border: 1px solid #2E2E32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3"></path></svg><h3 style="margin: 0; font-size: 17px">Keys in secure storage</h3><p style="margin: 0; color: #A8A69F; font-size: 14px">Keychain, pass, or a file only you can read. Agents never see them. A paste guard catches a pasted key.</p></div>
+<div class="tile" style="border: 1px solid #2E2E32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="13" width="8" height="8" rx="1.5"></rect></svg><h3 style="margin: 0; font-size: 17px">Clients stay apart</h3><p style="margin: 0; color: #A8A69F; font-size: 14px">One hub per client: code, rules and keys kept apart.</p></div>
+<div class="tile" style="border: 1px solid #2E2E32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><h3 style="margin: 0; font-size: 17px">Your yes on risk</h3><p style="margin: 0; color: #A8A69F; font-size: 14px">High-risk work waits for your yes, production included.</p></div>
+<div class="tile" style="border: 1px solid #2E2E32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 11h7M9 15h7"></path></svg><h3 style="margin: 0; font-size: 17px">A record of every change</h3><p style="margin: 0; color: #A8A69F; font-size: 14px">Journal, decisions, and commits with the test output.</p></div>
+<div class="tile" style="border: 1px solid #2E2E32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg><h3 style="margin: 0; font-size: 17px">Client data, client terms</h3><p style="margin: 0; color: #A8A69F; font-size: 14px">Client hubs run on Claude. Gemini only with your client's yes.</p></div>
+<div class="tile" style="border: 1px solid #2E2E32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M9 10.5l2 2 4-4"></path></svg><h3 style="margin: 0; font-size: 17px">Guarded chat</h3><p style="margin: 0; color: #A8A69F; font-size: 14px">Only you can answer.</p></div>
+<div class="tile" style="border: 1px solid #2E2E32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"></path></svg><h3 style="margin: 0; font-size: 17px">Open source</h3><p style="margin: 0; color: #A8A69F; font-size: 14px">The command, hub and app: MIT. Read every line.</p></div>
+</div>
+<p class="rv" style="margin: 0; padding-top: 24px; border-top: 1px solid #2E2E32; font-size: 15px; color: #A8A69F">Used on real work: ardata's client projects, CAIDen's agents, ardata academy.</p>
+</div>
+</section>
+
+<!-- What it takes -->
+<section id="cost" style="border-top: 1px solid #E3E1DA">
+<div class="rv" style="max-width: 1180px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div><h3 style="margin: 0 0 6px; font-size: 18px">Cost</h3><p style="margin: 0; color: #55534D; font-size: 15px">The tools are free and MIT. You pay your AI provider. Free during the preview.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">Setup</h3><p style="margin: 0; color: #55534D; font-size: 15px"><code style="font-size: 14px">ade setup</code>: 7 checked steps to a working hub, 2 of them optional.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">Your team</h3><p style="margin: 0; color: #55534D; font-size: 15px">One shared hub per client. Each developer keeps their own sign-ins.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 18px">Client data</h3><p style="margin: 0; color: #55534D; font-size: 15px">Client hubs run on Claude. DeepSeek never; Gemini only with your client's yes.</p></div>
+</div>
+</section>
+
+<!-- Close -->
+<section id="start">
+<div class="rv" style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<img src="/_blob/33f82602e935263f4bd31ab909b7735c" width="64" height="64" alt="" style="display: block; border-radius: 15px; box-shadow: 0 0 0 1px #E3E1DA, 0 18px 40px -20px rgba(15,15,16,0.4)">
+<h2 style="margin: 0; font-size: 48px; line-height: 1.08; letter-spacing: -0.035em">Lead the work.<br><span style="color: #E04A12">Ship it verified.</span></h2>
+<p style="margin: 0; color: #55534D; font-size: 18px">Tell us about your team. We set up your first ADE Computer with you.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<a id="preview" href="#preview-mail" class="btn btn-ink" style="text-decoration: none; padding: 14px 22px; border-radius: 10px; background: #0F0F10; color: #F7F6F2; font-weight: 600">Ask for an early preview</a>
+<a href="#how" class="btn btn-line" style="text-decoration: none; padding: 14px 22px; border-radius: 10px; border: 1px solid #C9C6BC; color: #0F0F10; font-weight: 500">See how it works</a>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #FFFFFF; border-top: 1px solid #E3E1DA">
+<div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 12px; grid-column: span 1">
+<span style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px"><img src="/_blob/33f82602e935263f4bd31ab909b7735c" width="28" height="28" alt="" style="display: block; border-radius: 7px; box-shadow: 0 0 0 1px #E3E1DA">ADE</span>
+<span style="color: #55534D">People lead. Agents do the work. Every result is verified.</span>
+<img src="/_blob/8c86421fb6f02dc583d446ad403dc4e3" width="150" height="47" alt="Certified Services Partner, Claude Partner Network" style="display: block; border-radius: 5px; margin-top: 6px"><span style="color: #6B6962; font-size: 13px">A Certified Services Partner in the Claude Partner Network, through AR Data Intelligence Solutions Inc.</span>
+</div>
+<nav aria-label="Product" style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 13px; color: #0F0F10">Product</strong><a href="#computer" class="nl" style="align-self: flex-start">ADE Computer</a><a href="#how" class="nl" style="align-self: flex-start">How it works</a><a href="#channels" class="nl" style="align-self: flex-start">Channels</a></nav>
+<nav aria-label="Trust" style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 13px; color: #0F0F10">Trust</strong><a href="#security" class="nl" style="align-self: flex-start">Security</a><a href="https://github.com/better-ade" class="nl" style="align-self: flex-start">Source on GitHub</a></nav>
+<nav aria-label="Start" style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 13px; color: #0F0F10">Start</strong><a href="#top" class="nl" style="align-self: flex-start">Install</a><a href="#preview-mail" class="nl" style="align-self: flex-start">Ask for a preview</a></nav>
+</div>
+<div style="max-width: 1180px; margin: 0 auto; padding: 18px 24px 36px; border-top: 1px solid #E3E1DA; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #6B6962">
+<span>ADE · open source tools, MIT</span><span>macOS and Ubuntu</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":7800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { who: 0, n: 0, copied: '', mq: false }; }
+  componentWillUnmount() { clearTimeout(this.copyTimer); }
+  renderVals() {
+    const data = [
+      { label: 'Small agency', steps: [
+        ['One hub per client', 'Code, rules and keys kept apart.'],
+        ['Tickets to agents', 'ade dispatch starts low and medium risk; high risk waits for you.'],
+        ['Reviews by risk', 'Deep review only where it matters.'],
+        ['Delivers with proof', 'Each change carries its test output.']] },
+      { label: 'Solo consultancy', steps: [
+        ['One hub per client', 'Code, rules and keys never mix.'],
+        ['Gets a team’s process', 'Agents plan, build and review.'],
+        ['Works from anywhere', 'Follows on Telegram, approves at the terminal.'],
+        ['Ships like a team', 'Nothing counts until the tests pass.']] },
+      { label: 'On call', steps: [
+        ['Gets paged', 'Something is wrong at night.'],
+        ['Asks from the phone', '“check why the API is slow”'],
+        ['The SRE agent digs in', 'It finds the cause and drafts the fix.'],
+        ['Stays in control', 'Nothing touches production without a yes.']] },
+      { label: 'A team of three', steps: [
+        ['One shared hub', 'Joined with ade hub import --share.'],
+        ['Shared memory', 'Same journal, decisions and state.'],
+        ['Own agents, own keys', 'Each person uses their own keys.'],
+        ['One bar for Done', 'Same rules and tests for all.']] }
+    ];
+    const who = this.state.who;
+    const anim = this.state.n % 2 ? 'stepA' : 'stepB';
+    const base = 'min-height: 44px; padding: 10px 16px; border-radius: 999px; font: 500 15px Inter, sans-serif; cursor: pointer; ';
+    const cmd = 'curl -fsSL https://raw.githubusercontent.com/better-ade/ade-cli/main/install.sh | bash';
+    const cp = (k, text) => () => {
+      const show = (v) => { this.setState({ copied: v }); clearTimeout(this.copyTimer);
+        this.copyTimer = setTimeout(() => this.setState({ copied: '' }), 1600); };
+      if (!navigator.clipboard) return show('fail-' + k);
+      navigator.clipboard.writeText(text).then(() => show(k), () => show('fail-' + k));
+    };
+    return {
+      appLabel: this.state.copied === 'app' ? 'Copied' : this.state.copied === 'fail-app' ? 'Select and copy' : 'Copy',
+      cliLabel: this.state.copied === 'cli' ? 'Copied' : this.state.copied === 'fail-cli' ? 'Select and copy' : 'Copy',
+      copiedMsg: this.state.copied === 'app' || this.state.copied === 'cli' ? 'Copied to the clipboard' : '',
+      mqPaused: this.state.mq ? 'true' : 'false',
+      mqClass: this.state.mq ? 'mq paused' : 'mq',
+      toggleMarquee: () => this.setState({ mq: !this.state.mq }),
+      copyApp: cp('app', 'curl -fsSL https://ade.ardata.tech/install.sh | bash'),
+      copyCli: cp('cli', cmd),
+      people: data.map((d, i) => ({
+        label: d.label,
+        on: i === who ? 'true' : 'false',
+        style: base + (i === who ? 'background: #0F0F10; color: #F7F6F2; border: 1px solid #0F0F10' : 'background: #FFFFFF; color: #0F0F10; border: 1px solid #C9C6BC'),
+        pick: () => this.setState({ who: i, n: this.state.n + 1 })
+      })),
+      steps: data[who].steps.map((s, i) => ({
+        n: 'Step ' + (i + 1),
+        t: s[0],
+        d: s[1],
+        style: 'background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px; animation: ' + anim + ' 460ms cubic-bezier(.2,.7,.2,1) ' + (i * 80) + 'ms backwards'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

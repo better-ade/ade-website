@@ -28,16 +28,14 @@ describe("the technical paper's page", () => {
     expect(sitemap).toMatch(/<loc>https:\/\/[^/<]+\/paper\/<\/loc>/);
   });
 
-  it("is in the menu of every page, where Guide was, and linked from the home page", () => {
-    for (const page of builtPages()) {
+  // Story W-version-c: the home page has the mockup's own menu, which does not name the paper.
+  it("is in the menu of every page but the home page, where Guide was", () => {
+    for (const page of builtPages().filter((p) => p !== "index.html")) {
       const items = [...parse(readBuilt(page)).querySelectorAll("#site-nav a")];
       expect(items[1].textContent, page).toBe("Paper");
       expect(items[1].getAttribute("href"), page).toBe("/paper/");
     }
     expect(paper.querySelector('#site-nav a[aria-current="page"]')!.textContent).toBe("Paper");
-    const home = parse(readBuilt("index.html"));
-    const link = [...home.querySelectorAll('main a[href="/paper/"]')].find((a) => /^Read the technical paper/.test((a.textContent ?? "").trim()));
-    expect(link).toBeTruthy();
   });
 
   it("has a table of contents that lists every section, each linked to its heading", () => {
@@ -154,7 +152,9 @@ describe("what the paper says is true of the repos", () => {
     const repos = { "ade-cli": "cli", "ade-brain": "brain", "ade-skills": "skills", "ade-secrets": "secrets", "ade-method": "method", "ade-agent-registry": "registry" } as const;
     for (const [name, key] of Object.entries(repos)) expect(rows[name][3], name).toBe("v" + readRepo(key, "VERSION").trim());
     // ade-terminal (Better Terminal) and ade-drill are counted from 20 November; neither was in the first count.
-    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "26", "v0.28.0"]);
+    // The release column is each repo's latest on the date the paper names (gh release view, 6 December 2026).
+    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "26", "v0.32.0"]);
+    expect(text).toContain("a release is the repository’s latest on 6 December 2026");
     expect(rows["ade-drill"].slice(1)).toEqual(["(none)", "11", "v0.1.0"]);
     // Each column's total is the sum of its rows: the first build's 142 over eight repos, kept as counted, and 320 over ten.
     const names = Object.keys(rows).filter((name) => name !== "Total");

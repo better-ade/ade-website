@@ -3,17 +3,17 @@ import { parse, readBuilt } from "./paths";
 
 /** Story W-shipped: a page of the products shipped with ADE (its cards are tested in siteBuiltWith.test.ts, story W-built-with). */
 const page = parse(readBuilt("shipped/index.html"));
-const home = parse(readBuilt("index.html"));
 const start = parse(readBuilt("get-started/index.html"));
 
 describe("shipped_linked", () => {
+  // Story W-version-c: the home page has the mockup's own menu and footer, which do not name /shipped/.
   it("the header and the footer link to /shipped/, and the page marks itself current in the header", () => {
-    for (const doc of [home, start, page]) {
+    for (const doc of [start, page]) {
       expect(doc.querySelector('#site-nav a[href="/shipped/"]'), "header").not.toBeNull();
       expect(doc.querySelector('footer a[href="/shipped/"]'), "footer").not.toBeNull();
     }
     expect(page.querySelector('#site-nav a[href="/shipped/"]')!.getAttribute("aria-current")).toBe("page");
-    expect(home.querySelector('#site-nav a[href="/shipped/"]')!.getAttribute("aria-current")).toBeNull();
+    expect(start.querySelector('#site-nav a[href="/shipped/"]')!.getAttribute("aria-current")).toBeNull();
   });
 });
 
