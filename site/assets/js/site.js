@@ -114,3 +114,46 @@
         });
       });
     })();
+
+// The Version C home page (story W-version-c): the role picker, the marquee's Pause and the copy buttons.
+(function () {
+  var pick = document.querySelector(".vc-pick");
+  if (pick) {
+    var buttons = pick.querySelectorAll("button");
+    var panels = document.querySelectorAll(".vc-steps");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var who = b.getAttribute("data-who");
+        buttons.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        panels.forEach(function (p) {
+          var on = p.getAttribute("data-who") === who;
+          p.hidden = !on;
+          if (on) p.classList.toggle("vc-alt");
+        });
+      });
+    });
+  }
+  var pause = document.querySelector(".vc-pause");
+  var mq = document.querySelector(".vc .mq");
+  if (pause && mq) pause.addEventListener("click", function () {
+    var on = mq.classList.toggle("paused");
+    pause.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var live = document.querySelector(".vc-copied");
+  document.querySelectorAll("[data-vc-copy]").forEach(function (btn) {
+    var src = document.getElementById(btn.getAttribute("data-vc-copy"));
+    var timer;
+    function show(label, msg) {
+      btn.textContent = label;
+      if (live) live.textContent = msg;
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = "Copy"; if (live) live.textContent = ""; }, 1600);
+    }
+    btn.addEventListener("click", function () {
+      if (!src) return;
+      var text = src.textContent.trim();
+      if (!navigator.clipboard) return show("Select and copy", "");
+      navigator.clipboard.writeText(text).then(function () { show("Copied", "Copied to the clipboard"); }, function () { show("Select and copy", ""); });
+    });
+  });
+})();

@@ -38,16 +38,13 @@ const recipes: Recipe[] = readdirSync(recipeDir)
 const plugins: { name: string }[] = JSON.parse(readRepo("skills", ".claude-plugin/marketplace.json")).plugins;
 
 describe("one engineer's day, across the site", () => {
-  it("the home page no longer tells the four steps (story W-less-text); its ADE Computer line stays", () => {
+  it("the home page no longer tells the four steps (story W-less-text); its ADE Computer section says what it is", () => {
     // The day is told on Get started (below) and in the paper's opening; the home page dropped "A day with ADE".
+    // Story W-version-c: the ADE Computer is the mockup's #computer section.
     expect(home.querySelector("#story")).toBeNull();
-    expect(home.querySelectorAll("[data-story]:not([data-story='computer'])").length).toBe(0);
-    const computer = home.querySelector('[data-story="computer"]')!;
-    expect(computer).not.toBeNull();
-    const text = flat(computer);
-    for (const phrase of ["ADE Computer", "mini PC", "compute instance", "dedicated work", "several contracts"]) {
-      expect(text, phrase).toContain(phrase);
-    }
+    expect(home.querySelectorAll("[data-story]").length).toBe(0);
+    const text = flat(home.querySelector("#computer"));
+    for (const phrase of ["ADE Computer", "mini PC", "cloud VM", "per engagement"]) expect(text, phrase).toContain(phrase);
   });
 
   it("Get started's step 1 names the hub's personas and ADE's roles as they are", () => {

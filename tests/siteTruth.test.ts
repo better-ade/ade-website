@@ -228,6 +228,12 @@ const NOT_MERGED: [string, RegExp][] = [
   ["the connectors beyond ClickUp, Jira and Linear (held recipes in ade-skills)", /\b(GitHub|Gmail|Slack|Outlook|Teams|Discord) connectors?\b|\b(Gmail|Slack|Outlook|Discord)\b|\bade connect\b[^.]*\bGitHub\b/i],
   ["Telegram pairing without typing commands", /pair(ing|ed)?\b[^.]*without (typing|slash)/i],
   ["approval buttons for focus agents", /approval buttons/i],
+  // ade-cli story M4: ade web serves one hub today; one page for every hub is not merged.
+  ["ade web for every hub (ade-cli story M4)", /\bEvery hub, one page\b|\beach hub's agents\b/i],
+  // ade-brain story V6: the agent's browser on the ADE Computer's desktop is not merged.
+  ["the agent's browser on the desktop (ade-brain story V6)", /\bagent's browser\b|\bopens on the desktop\b/i],
+  // The hosted ADE Computer. The home page names it with a Coming label; elsewhere ADE Computer in the cloud stays Later.
+  ["the hosted ADE Computer (ADE Computer in the cloud)", /\bADE Computer cloud\b|\bhosted\b/i],
 ];
 /** What the site keeps under Coming: each is named on the home page, with its label. */
 const NEXT = ["approval buttons for focus agents", "Telegram pairing without typing commands", "the connectors beyond ClickUp, Jira and Linear (held recipes in ade-skills)"];

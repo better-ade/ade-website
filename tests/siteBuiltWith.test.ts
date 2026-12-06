@@ -3,7 +3,6 @@ import { existsSync } from "node:fs";
 import { parse, readBuilt, readSite, site } from "./paths";
 
 /** Story W-built-with: the products shipped with ADE, from one data file. */
-const home = parse(readBuilt("index.html"));
 const page = parse(readBuilt("shipped/index.html"));
 const flat = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 
@@ -39,35 +38,6 @@ describe("built_with_data", () => {
   });
 });
 
-describe("home_built_with", () => {
-  const sec = home.querySelector("#shipped")!;
-  const cards = () => [...sec.querySelectorAll("a.built-card")];
-  it("the #shipped section has 19 cards in the data's order, each a new-tab link with a lazy, sized image", () => {
-    expect(sec).not.toBeNull();
-    expect(flat(sec.querySelector(".kicker"))).toBe("Used on real work");
-    expect(flat(sec.querySelector("h2"))).toBe("Shipped with ADE.");
-    expect(cards().length).toBe(19);
-    cards().forEach((a, i) => {
-      const p = data[i];
-      expect(a.getAttribute("href"), p.slug).toBe(p.url);
-      expect(a.getAttribute("target"), p.slug).toBe("_blank");
-      expect(a.getAttribute("rel"), p.slug).toBe("noopener");
-      const img = a.querySelector("img")!;
-      expect(img.getAttribute("alt"), p.slug).toBe(p.name);
-      expect(img.getAttribute("src"), p.slug).toContain(`/assets/img/built/${p.slug}.jpg`);
-      expect(Number(img.getAttribute("width")), p.slug).toBeGreaterThan(0);
-      expect(Number(img.getAttribute("height")), p.slug).toBeGreaterThan(0);
-      expect(img.getAttribute("loading"), p.slug).toBe("lazy");
-      expect(flat(a), p.slug).toBe(p.name);   // a name, no blurb, on the home page
-    });
-  });
-  it("keeps the three links of the intro line, and links to /shipped/", () => {
-    expect(flat(sec.querySelector(".section-head p"))).toMatch(/^In production, built by the people who build ADE: ardata.s client projects, CAIDen.s agents and ardata academy.s AI training\.$/);
-    expect([...sec.querySelectorAll(".section-head a")].map(flat)).toEqual(["ardata", "CAIDen", "ardata academy"]);
-    expect(sec.querySelector('a[href="/shipped/"]')).not.toBeNull();
-  });
-});
-
 describe("shipped_page_cards", () => {
   it("/shipped/ shows the 19 cards with their blurbs, in order", () => {
     const cards = [...page.querySelectorAll(".page-body a.built-card")];
@@ -82,8 +52,8 @@ describe("shipped_page_cards", () => {
 });
 
 describe("built_with_one_source", () => {
-  it("the home page and /shipped/ both render site.data.built_with, and the old repo list is gone", () => {
-    expect(readSite("index.html")).toContain("site.data.built_with");
+  // The home page's #shipped section went with story W-version-c; /shipped/ is the one place the products are shown.
+  it("/shipped/ renders site.data.built_with, and the old repo list is gone", () => {
     expect(readSite("shipped.md")).toContain("site.data.built_with");
     expect(existsSync(site("_data/shipped.yml"))).toBe(false);
   });

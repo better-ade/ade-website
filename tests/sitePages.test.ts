@@ -9,6 +9,8 @@ import { BUILT, builtPages, isRedirect, parse, readBuilt, readSite } from "./pat
  */
 const PAGES = builtPages().map((path) => ({ path, doc: parse(readBuilt(path)) }));
 const CONTENT = PAGES.filter((p) => !isRedirect(p.doc));
+/** The pages with the shared header and footer. The home page has the mockup's own (story W-version-c, siteVersionC). */
+const SHARED = PAGES.filter((p) => p.path !== "index.html");
 const urlOf = (path: string) => "/" + path.replace(/index\.html$/, "");
 
 /** The file a site-relative URL resolves to, or null. */
@@ -64,7 +66,7 @@ describe("every page", () => {
   });
 
   it("the header's menu has no item for a removed page", () => {
-    for (const { path, doc } of PAGES) {
+    for (const { path, doc } of SHARED) {
       const items = [...doc.querySelectorAll("#site-nav a")].map((a) => (a.textContent ?? "").trim());
       expect(items, path).toEqual(["How it works", "Paper", "Projects", "Shipped", "GitHub", "Get started"]);
       expect(doc.querySelector(".brand small"), path).toBeNull();
@@ -150,7 +152,7 @@ describe("the home page leads with ADE Computer", () => {
     expect(text).toContain("ADE Computer");
     // The hero stays one line; the ADE Computer section says what it is in one more.
     const computer = (home.querySelector("#computer")!.textContent ?? "").replace(/\s+/g, " ");
-    for (const word of ["Ubuntu desktop", "your own Docker"]) expect(computer, word).toContain(word);
+    for (const word of ["Ubuntu desktop", "your Docker"]) expect(computer, word).toContain(word);
     // What is inside it is on Get started.
     const start = CONTENT.find((p) => p.path === "get-started/index.html")!.doc;
     const inside = [...start.querySelectorAll("main li")].map((li) => (li.textContent ?? "").replace(/\s+/g, " ")).find((t) => /ADE Computer/.test(t))!;
@@ -279,7 +281,7 @@ describe("the footer note is only the licence line (story W-no-today)", () => {
   });
 
   it("from_ardata: the footer has exactly the sentence From the Engineering Practices at AR Data Intelligence Solutions Inc.", () => {
-    for (const { path, doc } of PAGES) {
+    for (const { path, doc } of SHARED) {
       const el = doc.querySelector("footer .built-on");
       expect(el?.textContent, path).toBe("From the Engineering Practices at AR Data Intelligence Solutions Inc.");
     }
@@ -291,7 +293,7 @@ describe("the footer note is only the licence line (story W-no-today)", () => {
       if (!foot) continue;
       expect(foot.textContent ?? "", path).not.toMatch(/not merged yet/);
       expect(foot.querySelector(".coming"), path).toBeNull();
-      expect(foot.querySelector(".footer-note")?.textContent ?? "", path).toContain("open source, MIT licensed");
+      if (path !== "index.html") expect(foot.querySelector(".footer-note")?.textContent ?? "", path).toContain("open source, MIT licensed");
     }
   });
 });

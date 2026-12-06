@@ -1,16 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
-import { resolve } from "node:path";
-import { REPOS, parse, readBuilt, readRepo, readSite } from "./paths";
+import { parse, readBuilt, readSite } from "./paths";
 
 /**
  * Story W-enterprise-theme: a calm, enterprise-grade look (light first, warm neutral greys, the logo's orange as the
- * one brand colour, no glows, no gradient text, no decorative gradients) and a home page in buyer order with a trust
- * section whose every claim is true on main.
+ * one brand colour, no glows, no gradient text, no decorative gradients). Its home page tests went with story
+ * W-version-c.
  */
 const css = readSite("assets/css/site.css");
 const home = parse(readBuilt("index.html"));
-const flat = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 
 /** Every `name(...)` call in the stylesheet, with balanced brackets. */
 function calls(name: string): string[] {
@@ -112,99 +109,8 @@ describe("one brand colour", () => {
   });
 });
 
-/** The home page, in buyer order (section ids; the hero has none). */
-const ORDER = ["problem", "how-it-works", "trust", "storage", "persona", "scenarios", "computer", "shipped"];
-
-describe("the home page is in buyer order", () => {
-  it("the problem, how it works, trust, its security detail, then the brain, the scenarios, the computer and the close", () => {
-    const sections = [...home.querySelectorAll("main > section")];
-    expect(sections[0].classList.contains("hero")).toBe(true);
-    expect(sections.slice(1).map((s) => s.id)).toEqual(ORDER);
-  });
-
-  it("the problem section says it in a headline and one short paragraph", () => {
-    const sec = home.querySelector("#problem")!;
-    expect(flat(sec.querySelector(".kicker"))).toBe("The problem");
-    expect(sec.querySelectorAll("h2").length).toBe(1);
-    expect(sec.querySelectorAll("p").length).toBe(1);
-  });
-});
-
-/** The four trust points, in order. */
-const TRUST = ["verification", "security", "open-source", "local"];
-
-describe("the home page has the trust section", () => {
-  const sec = home.querySelector("#trust")!;
-  const points = () => [...sec.querySelectorAll("[data-trust]")];
-
-  it("has a kicker, one heading and four points, in order, each a title and one line", () => {
-    expect(sec).not.toBeNull();
-    expect(flat(sec.querySelector(".kicker"))).toBe("Trust");
-    expect(sec.querySelectorAll("h2").length).toBe(1);
-    expect(points().map((p) => p.getAttribute("data-trust"))).toEqual(TRUST);
-    for (const p of points()) {
-      expect(p.querySelectorAll("h3").length, p.getAttribute("data-trust")!).toBe(1);
-      expect(p.querySelectorAll("p").length, p.getAttribute("data-trust")!).toBe(1);
-    }
-  });
-
-  it("verification: the reviewer, never the builder, runs the verification command, as ade-method's rules say", () => {
-    const text = flat(sec.querySelector('[data-trust="verification"]'));
-    expect(text).toMatch(/reviewer, never the builder/);
-    expect(readRepo("method", "rules.md")).toMatch(/reviewer\*\*, never the builder, runs the verification command/);
-  });
-
-  it("security: keys at a hidden prompt, out of agents' reach, as ade-brain ships it", () => {
-    const el = sec.querySelector('[data-trust="security"]')!;
-    const text = flat(el);
-    expect(text).toMatch(/hidden prompt/);
-    expect(text).toMatch(/agents never need/i);
-    expect(readRepo("brain", "bin/keys")).toMatch(/hidden prompt/);
-    // Story W-less-text: the guard is named on Get started now (tests/siteLessText.test.ts, facts_retargeted).
-  });
-
-  it("open source: every repo it names is a public better-ade repo whose LICENSE on main is MIT", () => {
-    const el = sec.querySelector('[data-trust="open-source"]')!;
-    expect(flat(el)).toMatch(/MIT/);
-    const named = [...el.querySelectorAll("a[href^='https://github.com/better-ade/']")].map((a) => a.getAttribute("href")!.split("/")[4]);
-    expect(named.length).toBeGreaterThan(2);
-    const dirs: Record<string, string> = {
-      "ade-cli": REPOS.cli, "ade-brain": REPOS.brain, "ade-method": REPOS.method,
-      "ade-agent-registry": REPOS.registry, "ade-skills": REPOS.skills, "ade-secrets": REPOS.secrets,
-    };
-    for (const n of named) {
-      expect(dirs[n], `${n} is a checkout the tests read`).toBeTruthy();
-      const lic = readdirSync(dirs[n]).find((f) => /^LICEN[CS]E/i.test(f))!;
-      expect(lic, n).toBeTruthy();
-      expect(readRepo(Object.keys(REPOS).find((k) => REPOS[k as keyof typeof REPOS] === dirs[n]) as keyof typeof REPOS, lic), n).toMatch(/^MIT License/);
-    }
-  });
-
-  it("runs locally: on machines you control, and it claims no hosted service, certification or customer count", () => {
-    const text = flat(sec.querySelector('[data-trust="local"]'));
-    expect(text).toMatch(/Mac/);
-    expect(text).toMatch(/Linux/);
-    expect(text).toMatch(/ADE Computer/);
-    // Story W-less-text: what an ADE Computer is (one Ubuntu desktop) is said in its own section now.
-    expect(flat(home.querySelector("#computer"))).toMatch(/Ubuntu desktop/);
-    expect(flat(sec)).not.toMatch(/SOC ?2|ISO ?27001|HIPAA|GDPR|certified|compliant|trusted by|\d+\s*(teams|companies|customers)/i);
-  });
-
-  it("the copy is in docs/messaging.md, the source of truth for every word on the site", () => {
-    const messaging = readFileSyncSafe("docs/messaging.md");
-    const part = messaging.slice(messaging.indexOf("## Home page for buyers"));
-    expect(part.length).toBeGreaterThan(100);
-    expect(part).toContain(flat(sec.querySelector("h2")));
-    for (const p of points()) expect(part, p.getAttribute("data-trust")!).toContain(flat(p.querySelector("h3")));
-    const problem = home.querySelector("#problem")!;
-    expect(part).toContain(flat(problem.querySelector("h2")));
-    expect(part).toContain(flat(home.querySelector(".hero-sub")));
-  });
-});
-
-function readFileSyncSafe(path: string): string {
-  return readFileSync(resolve(__dirname, "..", path), "utf8");
-}
+// Story W-version-c retired "the home page is in buyer order" and "the home page has the trust section": the home page
+// is the Version C mockup now, held section by section in tests/siteVersionC.test.ts.
 
 describe("the browser's colour bar follows the new theme", () => {
   /** The value of `--<name>` in a block of the stylesheet. */

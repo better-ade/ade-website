@@ -27,7 +27,7 @@ in. This repo is the site that describes them.
   - `sitePages`: the site is its three pages; every page has a title, a description
     and one `h1`; every internal link, image and `#anchor` resolves; every removed and
     older address redirects to the home page (or Get started) and nothing links to
-    one; the header's menu; the sitemap is complete; `/install.sh` and `/install.ps1`
+    one; the header's menu (the home page has its own); the sitemap is complete; `/install.sh` and `/install.ps1`
     are built; no pricing, no AI attribution, no GitHub link outside the better-ade
     organisation and none to a repo that is not in `_data/repos.yml` (a private repo is
     never linked); no command that installs an ADE Computer. The home page leads with
@@ -44,26 +44,19 @@ in. This repo is the site that describes them.
     ade-skills plugins that ask before a change; role, specialist and version numbers
     (`site/_data/releases.yml`) match; each repo's verification command, as the home
     page gives it, matches its CI; and anything not merged yet carries a **Coming**
-    label (the `NOT_MERGED` list), and the home page's Coming list names every item
-    on it.
-  - `siteHero`: the home page hero. Two columns from 1024px up (the words, then the
-    drawing in the wider column), the headline still the largest text. The drawing
-    (`site/_includes/hero-computer.html`, one inline SVG moved by CSS keyframes) is a
-    phone beside an ADE Computer window. It has an accessible name and comes after the
-    headline and buttons; no text in it is under 13px in the column, and it fits a
-    1280x800 first screen; the five roles (the orchestrator and ade-method's core
-    roles) go once round a central terminal with hand-off lines between them, each
-    with the same agent face and the service it runs on; the phone names Telegram in
-    plain words and never touches the window; the terminal always shows a prompt and
-    a line of output; no ticket card, specialist or list of services is in it; it
-    stands still on its last frame under reduced motion; its text is readable in both
-    themes; it uses no script, image or address, and stays a few KB as served.
+    label (the `NOT_MERGED` list).
+  - `siteVersionC`: the Version C home page (story W-version-c, design `docs/design/version-c.dc.html`). Its
+    sections in the mockup's order with the mockup's words, each heading in `docs/messaging.md`; the preview links;
+    the terminal's lines and commands against ade-cli; the Coming labels; the local images; the ADE agent mascot
+    (inline SVG, no script). Through Playwright in Chromium and WebKit: every animation is CSS, and under reduced
+    motion nothing moves and each element shows its last frame; at 1280 and 390px, light and dark, nothing
+    overflows, no text is under 13px and contrast is at least 4.5:1. The old hero, persona and scenario parts are gone.
   - `siteServices`: "Mix AI services per role", the section under the hero. A card for
     each role with its service, two ade-agent-registry specialists "loaded when
     needed", and the services: one is listed as available only when ade-cli runs it
     today, and each of the rest carries its own Coming label.
   - `sitePaper`: the technical paper's page. One `h1`, in the sitemap and the menu,
-    linked from the home page; its table of contents, tables, figures (the site's own
+    on every page but the home page; its table of contents, tables, figures (the site's own
     files, caption as alt text), references and PDF link; and its roles, releases,
     services and plugins against the repos.
   - `siteCsp`, `siteThemeContrast`, `fetchInstallers`: the content security policy on
@@ -72,15 +65,10 @@ in. This repo is the site that describes them.
   - `siteDownloads`: the download count. The script against a fake API (two pages, an error, an empty list), and
     the home page and Get started built from a copy of the site with each data file: the line rounded down to the
     hundred, or left out; the policy unchanged; the wording as `docs/messaging.md` gives it.
-  - `siteScenarioWebkit`: the scenario scenes in real browsers, WebKit (Safari) and Chromium, through
-    Playwright: desktop and phone width, light and dark, and reduced motion. Each card shows once scrolled to, and
-    each scene paints the frame that is playing, at two times in the loop.
   - `siteTheme`, `siteThemeLayout`: the calm look (story W-enterprise-theme). No gradient text, glow, blur or
-    two-colour gradient; the logo's orange the one brand colour; the home page in buyer order with its Trust section,
-    each claim checked against the repos; and no page wider than the window at 375 and 1440px, light and dark.
-  - `siteThemeVisual`: the calm look as Chromium draws it, through Playwright: the hero headline two or three lines
-    from 1024 to 1920px and at most three at 375px; the secure storage figure dark in the dark theme (not a white
-    box) and the paper's own on white in the light one, whether the system or the toggle picks the theme.
+    two-colour gradient; the logo's orange the one brand colour; and no page wider than the window at 375 and 1440px, light and dark.
+  - `siteThemeVisual`: the calm look as Chromium draws it, through Playwright: the hero headline three or four
+    lines from 1024 to 1920px and at most four at 375px.
 - `scripts/paper-page.py <folder>`: makes `site/paper.md` from the paper's source
   (`ade-technical-paper.md`), and copies its four figures and its PDF
   (`ade-whitepaper.pdf`) into `site/assets/`. The text is copied as it is; the few
