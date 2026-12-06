@@ -56,3 +56,6 @@ the numbers list).
 
 ## Out of scope
 The mascot's dark-mode outline, `og:image:alt`, `theme-color`, and the Get started and Shipped links.
+
+## Verification
+Reviewer, 2026-12-06, on 73a8041: `npm ci`, `bundle install`, `scripts/fetch-installers.sh site`, `bundle exec jekyll build -s site -d _site --strict_front_matter`, `npm test` -> "Test Files 19 passed (19)", "Tests 215 passed (215)", exit 0. Numbers row screenshots at 1280 and 400 show four counts plus Self-improving, no overflow.

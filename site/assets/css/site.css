@@ -1309,7 +1309,7 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-num:first-child { padding-left: 0; border-left: 0; }
 .vc-num:last-child { padding-right: 0; }
 .vc-num strong { font-size: 44px; letter-spacing: -0.03em; line-height: 1.1; }
-.vc-num span { color: var(--vc-ink-2); font-size: 15px; }
+.vc-num span { color: var(--vc-ink-2); font-size: 15px; text-wrap: balance; }
 
 /* Sections */
 .vc-sec .vc-col { padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px; }
