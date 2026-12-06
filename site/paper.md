@@ -281,7 +281,7 @@ longer window, from 20 November to 30 November 2026, 13:03 UTC; its numbers are 
 repositories with pull requests merged in that window that the first count did not include: ade-terminal
 (Better Terminal, built since February 2026, with 121 pull requests merged in all; only those from 20 November are
 counted) and ade-drill (the nightly tests across the repositories, from 24 November). A count is the pull requests
-GitHub lists as merged in the window; a release is the repository's latest on 30 November 2026.
+GitHub lists as merged in the window; a release is the repository's latest on 6 December 2026.
 
 | Repository | Merged, 20 to 23 Nov | Merged, 20 to 30 Nov | Latest release |
 |---|---|---|---|
@@ -293,7 +293,7 @@ GitHub lists as merged in the window; a release is the repository's latest on 30
 | ade-method | 3 | 9 | v2.3.0 |
 | ade-agent-registry | 3 | 4 | v1.1.0 |
 | ADE Computer | 3 | 4 | v0.1.0 |
-| ade-terminal | (not counted) | 26 | v0.28.0 |
+| ade-terminal | (not counted) | 26 | v0.32.0 |
 | ade-drill | (none) | 11 | v0.1.0 |
 | **Total** | **142** | **320** | |
 

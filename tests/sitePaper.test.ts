@@ -152,7 +152,9 @@ describe("what the paper says is true of the repos", () => {
     const repos = { "ade-cli": "cli", "ade-brain": "brain", "ade-skills": "skills", "ade-secrets": "secrets", "ade-method": "method", "ade-agent-registry": "registry" } as const;
     for (const [name, key] of Object.entries(repos)) expect(rows[name][3], name).toBe("v" + readRepo(key, "VERSION").trim());
     // ade-terminal (Better Terminal) and ade-drill are counted from 20 November; neither was in the first count.
-    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "26", "v0.28.0"]);
+    // The release column is each repo's latest on the date the paper names (gh release view, 6 December 2026).
+    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "26", "v0.32.0"]);
+    expect(text).toContain("a release is the repository’s latest on 6 December 2026");
     expect(rows["ade-drill"].slice(1)).toEqual(["(none)", "11", "v0.1.0"]);
     // Each column's total is the sum of its rows: the first build's 142 over eight repos, kept as counted, and 320 over ten.
     const names = Object.keys(rows).filter((name) => name !== "Total");
