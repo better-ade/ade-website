@@ -16,10 +16,12 @@ const flat = (el: Element | null) => plain(el?.textContent ?? "");
 /**
  * The words a visitor sees on the home page: the text of <main>, without scripts, styles and drawings (inline SVG,
  * whose labels are pictures, not copy), and of the role picker only the picked role's steps (the others are hidden).
+ * The Inside ADE diagram's stacked version (.vc-ds, story W-version-c-fit) is that drawing again in HTML, shown in the
+ * SVG's place on narrow screens, so it counts as the drawing does.
  */
 function visibleWords(doc: Document): number {
   const main = doc.querySelector("main")!.cloneNode(true) as Element;
-  for (const e of main.querySelectorAll("script, style, template, svg, [hidden]")) e.remove();
+  for (const e of main.querySelectorAll("script, style, template, svg, .vc-ds, [hidden]")) e.remove();
   return (main.textContent ?? "").match(/\S+/g)?.length ?? 0;
 }
 
