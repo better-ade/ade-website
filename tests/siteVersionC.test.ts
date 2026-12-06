@@ -249,11 +249,12 @@ describe("vc_mascot", () => {
     expect(flat).toContain("@keyframesmw1{0%,30%{opacity:1;transform:none}33%,96%{opacity:0;transform:translateY(-6px)}97%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}");
     expect(flat).toContain("@keyframesmw2{0%,30%{opacity:0;transform:translateY(6px)}33%,63%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}");
     expect(flat).toContain("@keyframesmw3{0%,63%{opacity:0;transform:translateY(6px)}66%,97%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}");
-    expect(flat).toMatch(/@media\(max-width:640px\)\{\.mascot\{display:none(!important)?\}/);
+    // Phones keep it (story W-mascot-mobile): smaller, with room under the hero text.
+    expect(flat).not.toMatch(/\.mascot\{display:none/);
+    expect(flat).toContain("@media(max-width:640px){.mascot{top:-104px}.vc-msvg{width:100px;height:107px}.vc-hero-grid{row-gap:112px}}");
     // Above the window's top-right corner, as the design places it, with room above the window when the columns stack.
     expect(flat).toMatch(/\.mascot\{position:absolute;right:0;top:-150px;z-index:2;/);
     expect(flat).toMatch(/\.vc-hero-grid\{[^}]*gap:170px48px;/);
-    expect(flat).toMatch(/@media\(max-width:640px\)\{\.mascot\{display:none(!important)?\}\.vc-hero-grid\{row-gap:48px\}/);
   });
 });
 
@@ -508,8 +509,8 @@ describe("vc_layout", () => {
 
 describe("vc_mascot_place", () => {
   for (const engine of ENGINES) {
-    it(`${engine}: at 1280, 1060 and 900 the mascot covers nothing in the hero and is not cut off; at 600 it is hidden`, async () => {
-      for (const width of [1280, 1060, 900]) {
+    it(`${engine}: at 1280, 1060, 900, 600, 400 and 360 the mascot is shown, covers nothing in the hero and is not cut off`, async () => {
+      for (const width of [1280, 1060, 900, 600, 400, 360]) {
         const page = await open(engine, { width, scheme: "light", reduce: true });
         const r = await page.evaluate(() => {
           const box = (e: Element) => e.getBoundingClientRect();
@@ -528,13 +529,14 @@ describe("vc_mascot_place", () => {
         expect(r, `${width}px`).toEqual({ hits: [], clipped: false, shown: true });
         await page.context().close();
       }
-      const narrow = await open(engine, { width: 600, scheme: "light", reduce: true });
-      expect(await narrow.evaluate(() => [
-        getComputedStyle(document.querySelector(".mascot")!).display,
-        getComputedStyle(document.querySelector(".vc-hero-grid")!).rowGap,
-      ])).toEqual(["none", "48px"]);
+      // Phones (story W-mascot-mobile): drawn smaller, with room under the hero text.
+      const narrow = await open(engine, { width: 400, scheme: "light", reduce: true });
+      expect(await narrow.evaluate(() => {
+        const svg = document.querySelector(".mascot .vc-msvg")!.getBoundingClientRect();
+        return [Math.round(svg.width), Math.round(svg.height), getComputedStyle(document.querySelector(".vc-hero-grid")!).rowGap];
+      })).toEqual([100, 107, "112px"]);
       await narrow.context().close();
-    }, 90_000);
+    }, 120_000);
   }
 });
 

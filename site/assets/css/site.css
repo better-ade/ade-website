@@ -1256,7 +1256,8 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 @keyframes mw1{0%,30%{opacity:1;transform:none}33%,96%{opacity:0;transform:translateY(-6px)}97%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 @keyframes mw2{0%,30%{opacity:0;transform:translateY(6px)}33%,63%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes mw3{0%,63%{opacity:0;transform:translateY(6px)}66%,97%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
-@media (max-width: 640px) { .mascot{display:none !important} .vc-hero-grid{row-gap:48px} }
+/* Phones: the same place, drawn smaller, with room under the hero text (story W-mascot-mobile). */
+@media (max-width: 640px) { .mascot{top:-104px} .vc-msvg{width:100px;height:107px} .vc-hero-grid{row-gap:112px} }
 
 /* Runs on */
 .vc-runs-wrap { position: relative; padding-bottom: 72px; display: flex; flex-direction: column; gap: 12px; }
