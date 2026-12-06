@@ -1137,7 +1137,7 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 
 /* Hero */
 .vc-hero { position: relative; overflow: hidden; }
-.vc-hero-grid { position: relative; padding-top: 80px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+.vc-hero-grid { position: relative; padding-top: 80px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 170px 48px; }
 .vc .vc-hcopy { flex: 1 1 460px; min-width: 0; max-width: none; margin: 0; text-align: left; display: flex; flex-direction: column; gap: 22px; }
 .vc-pill-label {
   display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--vc-line);
@@ -1222,9 +1222,10 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-toast-t strong { font-size: 13.5px; }
 .vc-toast-t > span:last-child { font-size: 13px; color: var(--vc-ink-2); }
 
-/* The ADE agent: the logo as a mascot, in the window's bottom-right corner. */
+/* The ADE agent: the logo as a mascot, above the window's top-right corner. The hero's 170px row-gap leaves it room
+   when the columns stack. */
 .mascot {
-  position: absolute; right: 0; bottom: 4px; z-index: 2; display: flex; align-items: flex-start; gap: 6px; pointer-events: none;
+  position: absolute; right: 0; top: -150px; z-index: 2; display: flex; align-items: flex-start; gap: 6px; pointer-events: none;
 }
 .vc-bubble {
   position: relative; box-sizing: content-box; margin-top: 4px; width: 132px; height: 18px; padding: 8px 12px; border-radius: 12px 12px 4px 12px;
@@ -1257,7 +1258,7 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 @keyframes mw1{0%,30%{opacity:1;transform:none}33%,96%{opacity:0;transform:translateY(-6px)}97%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 @keyframes mw2{0%,30%{opacity:0;transform:translateY(6px)}33%,63%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes mw3{0%,63%{opacity:0;transform:translateY(6px)}66%,97%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
-@media (max-width: 640px) { .mascot{display:none !important} }
+@media (max-width: 640px) { .mascot{display:none !important} .vc-hero-grid{row-gap:48px} }
 
 /* Runs on */
 .vc-runs-wrap { position: relative; padding-bottom: 72px; display: flex; flex-direction: column; gap: 12px; }

@@ -129,7 +129,7 @@ code{font-family:'JetBrains Mono',ui-monospace,monospace}
 @keyframes mw1{0%,30%{opacity:1;transform:none}33%,96%{opacity:0;transform:translateY(-6px)}97%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 @keyframes mw2{0%,30%{opacity:0;transform:translateY(6px)}33%,63%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes mw3{0%,63%{opacity:0;transform:translateY(6px)}66%,97%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
-@media (max-width:640px){.mascot{display:none !important}}
+@media (max-width:640px){.mascot{display:none !important}.hero-row{row-gap:48px !important}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 @media (prefers-reduced-motion: reduce){.mqw{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mq ul[aria-hidden]{display:none}.pop,.dl,.stl,.mw3{opacity:1}.mring{opacity:0}}
 .mqw:focus-within .mq,.mq.paused{animation-play-state:paused}
@@ -170,7 +170,7 @@ section[id]{scroll-margin-top:96px}
 <!-- Hero -->
 <section id="top" style="position: relative; overflow: hidden">
 <div class="grid-bg" aria-hidden="true" style="position: absolute; inset: 0"></div>
-<div style="position: relative; max-width: 1180px; margin: 0 auto; padding: 80px 24px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div class="hero-row" style="position: relative; max-width: 1180px; margin: 0 auto; padding: 80px 24px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 170px 48px">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <p class="up" style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #E3E1DA; border-radius: 999px; background: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #B43A0C">ADE Computer · early preview</p>
 <h1 class="up" style="margin: 0; font-size: 58px; line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; animation-delay: 80ms">People lead.<br>Agents do the work.<br><span style="color: #E04A12">Every result is verified.</span></h1>
@@ -190,7 +190,7 @@ section[id]{scroll-margin-top:96px}
 <!-- Live ADE Computer -->
 <div class="up" style="flex: 1 1 480px; min-width: 0; position: relative; padding: 34px 26px 72px; animation-delay: 220ms">
 <!-- The ADE agent: the logo as a mascot -->
-<div class="mascot" aria-hidden="true" style="position: absolute; right: 0; bottom: 4px; z-index: 2; display: flex; align-items: flex-start; gap: 6px; pointer-events: none">
+<div class="mascot" aria-hidden="true" style="position: absolute; right: 0; top: -150px; z-index: 2; display: flex; align-items: flex-start; gap: 6px; pointer-events: none">
 <div style="position: relative; margin-top: 4px; width: 132px; height: 18px; padding: 8px 12px; border-radius: 12px 12px 4px 12px; background: #FFFFFF; border: 1px solid #E3E1DA; box-shadow: 0 12px 26px -16px rgba(15, 15, 16, 0.4); font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 18px; color: #0F0F10; white-space: nowrap; overflow: hidden"><span class="mw mw1">Planning…</span><span class="mw mw2">Building…</span><span class="mw mw3" style="color: #B43A0C">Tests passed ✓</span></div>
 <svg width="150" height="160" viewBox="0 0 120 128" style="display: block; overflow: visible">
 <ellipse class="msh" cx="60" cy="121" rx="30" ry="5" fill="#0F0F10" opacity="0.12"></ellipse>

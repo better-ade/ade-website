@@ -257,8 +257,10 @@ describe("vc_mascot", () => {
     expect(flat).toContain("@keyframesmw2{0%,30%{opacity:0;transform:translateY(6px)}33%,63%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}");
     expect(flat).toContain("@keyframesmw3{0%,63%{opacity:0;transform:translateY(6px)}66%,97%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}");
     expect(flat).toMatch(/@media\(max-width:640px\)\{\.mascot\{display:none(!important)?\}/);
-    // The window's free bottom-right corner, as the design places it.
-    expect(flat).toMatch(/\.mascot\{position:absolute;right:0;bottom:4px;z-index:2;/);
+    // Above the window's top-right corner, as the design places it, with room above the window when the columns stack.
+    expect(flat).toMatch(/\.mascot\{position:absolute;right:0;top:-150px;z-index:2;/);
+    expect(flat).toMatch(/\.vc-hero-grid\{[^}]*gap:170px48px;/);
+    expect(flat).toMatch(/@media\(max-width:640px\)\{\.mascot\{display:none(!important)?\}\.vc-hero-grid\{row-gap:48px\}/);
   });
 });
 
@@ -508,5 +510,37 @@ describe("vc_layout", () => {
         }, 90_000);
       }
     }
+  }
+});
+
+describe("vc_mascot_place", () => {
+  for (const engine of ENGINES) {
+    it(`${engine}: at 1280, 1060 and 900 the mascot covers nothing in the hero and is not cut off; at 600 it is hidden`, async () => {
+      for (const width of [1280, 1060, 900]) {
+        const page = await open(engine, { width, scheme: "light", reduce: true });
+        const r = await page.evaluate(() => {
+          const box = (e: Element) => e.getBoundingClientRect();
+          // The drawn parts: the speech bubble and the body. Its faint ground shadow may touch the agents card, as in the design.
+          const parts = [...document.querySelectorAll(".mascot .vc-bubble, .mascot .mbody")].map(box);
+          const others = [
+            ...document.querySelectorAll("#top .vc-hcopy > *, #top .vc-window, #top .vc-live > .fy, #top .vc-live > .toast"),
+          ];
+          const hits = others
+            .filter((o) => parts.some((p) => { const b = box(o); return p.left < b.right && b.left < p.right && p.top < b.bottom && b.top < p.bottom; }))
+            .map((o) => o.className || o.tagName);
+          const hero = box(document.querySelector("#top")!);
+          const top = Math.min(...parts.map((p) => p.top));
+          return { hits, clipped: top < hero.top, shown: getComputedStyle(document.querySelector(".mascot")!).display !== "none" };
+        });
+        expect(r, `${width}px`).toEqual({ hits: [], clipped: false, shown: true });
+        await page.context().close();
+      }
+      const narrow = await open(engine, { width: 600, scheme: "light", reduce: true });
+      expect(await narrow.evaluate(() => [
+        getComputedStyle(document.querySelector(".mascot")!).display,
+        getComputedStyle(document.querySelector(".vc-hero-grid")!).rowGap,
+      ])).toEqual(["none", "48px"]);
+      await narrow.context().close();
+    }, 90_000);
   }
 });
