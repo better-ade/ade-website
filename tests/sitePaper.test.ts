@@ -28,12 +28,12 @@ describe("the technical paper's page", () => {
     expect(sitemap).toMatch(/<loc>https:\/\/[^/<]+\/paper\/<\/loc>/);
   });
 
-  // Story W-version-c: the home page has the mockup's own menu, which does not name the paper.
-  it("is in the menu of every page but the home page, where Guide was", () => {
-    for (const page of builtPages().filter((p) => p !== "index.html")) {
+  // Story W-one-menu: every page has the home page's menu, where Paper is the sixth item.
+  it("is in the menu of every page", () => {
+    for (const page of builtPages()) {
       const items = [...parse(readBuilt(page)).querySelectorAll("#site-nav a")];
-      expect(items[1].textContent, page).toBe("Paper");
-      expect(items[1].getAttribute("href"), page).toBe("/paper/");
+      expect(items[5].textContent, page).toBe("Paper");
+      expect(items[5].getAttribute("href"), page).toBe("/paper/");
     }
     expect(paper.querySelector('#site-nav a[aria-current="page"]')!.textContent).toBe("Paper");
   });

@@ -9,7 +9,8 @@ import { BUILT, builtPages, isRedirect, parse, readBuilt, readSite } from "./pat
  */
 const PAGES = builtPages().map((path) => ({ path, doc: parse(readBuilt(path)) }));
 const CONTENT = PAGES.filter((p) => !isRedirect(p.doc));
-/** The pages with the shared header and footer. The home page has the mockup's own (story W-version-c, siteVersionC). */
+/** The pages with the shared footer. The home page has the mockup's own (story W-version-c, siteVersionC); every page
+ * has the same menu (story W-one-menu, siteOneMenu). */
 const SHARED = PAGES.filter((p) => p.path !== "index.html");
 const urlOf = (path: string) => "/" + path.replace(/index\.html$/, "");
 
@@ -68,7 +69,8 @@ describe("every page", () => {
   it("the header's menu has no item for a removed page", () => {
     for (const { path, doc } of SHARED) {
       const items = [...doc.querySelectorAll("#site-nav a")].map((a) => (a.textContent ?? "").trim());
-      expect(items, path).toEqual(["How it works", "Paper", "Projects", "Shipped", "GitHub", "Get started"]);
+      // Story W-one-menu: the home page's menu, on every page.
+      expect(items, path).toEqual(["Product", "How it works", "Apps", "Security", "Channels", "Paper", "GitHub", "Ask for a preview"]);
       expect(doc.querySelector(".brand small"), path).toBeNull();
     }
   });

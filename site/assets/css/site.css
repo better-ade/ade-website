@@ -1008,7 +1008,7 @@ a.tag-note:hover { color: var(--text); border-color: var(--text-3); }
 @page { size: A4; margin: 18mm 16mm; }
 @media print {
   :root { color-scheme: light; }
-  .site-header, .site-footer, .skip, .paper-actions { display: none !important; }
+  .vc-header, .site-header, .site-footer, .skip, .paper-actions { display: none !important; }
   body { background: #fff; }
   .page-body { padding: 0; max-width: none; }
   .prose { font-size: 11pt; }
@@ -1100,6 +1100,7 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
   transition: background-size .25s ease, color .2s ease; padding-bottom: 2px;
 }
 .vc .nl:hover { color: var(--vc-ink); background-size: 100% 1.5px; }
+.vc .nl[aria-current="page"] { color: var(--vc-ink); background-size: 100% 1.5px; } /* story W-one-menu */
 .vc .vc-btn {
   height: auto; text-decoration: none; padding: 14px 22px; border-radius: 10px; font: 600 16px/1.3 var(--sans); white-space: normal;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
@@ -1120,6 +1121,8 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc .vc-announce a:hover { color: #FFB892; }
 .vc-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF7A45; flex: none; }
 .vc-header { position: sticky; top: 0; z-index: 10; background: var(--vc-bg); border-bottom: 1px solid var(--vc-line); }
+/* The same type as body.vc, so the menu matches on every page (story W-one-menu). */
+.vc-header { font: 400 16px/1.55 var(--sans); letter-spacing: 0; }
 .vc-header .vc-wrap { padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .vc .vc-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 19px; color: var(--vc-ink); }
 .vc-brand img { border-radius: 8px; box-shadow: 0 0 0 1px var(--vc-line); }
