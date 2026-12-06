@@ -1159,6 +1159,10 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-ticks li { display: flex; align-items: center; gap: 7px; }
 .vc .vc-models { max-width: 520px; padding-top: 16px; border-top: 1px solid var(--vc-line); font-size: 14px; line-height: 1.5; color: var(--vc-ink-2); }
 .vc-models strong { font-weight: 600; color: var(--vc-ink); }
+/* Story W-logos: each model and channel shows its maker's mark; the name stays the text. */
+.vc-model { white-space: nowrap; }
+.vc-model .logo { display: inline-block; height: 14px; width: auto; margin-right: 5px; vertical-align: -2px; }
+.vc .logo-anthropic, .vc .logo-terminal { color: var(--vc-ink); }
 
 /* The live ADE Computer */
 .vc-live { flex: 1 1 480px; min-width: 0; position: relative; padding: 34px 26px 72px; }
@@ -1489,6 +1493,7 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-chans { flex: 1 1 440px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .vc-chan { background: var(--vc-surface); border: 1px solid var(--vc-line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .vc-chan strong { font-size: 17px; }
+.vc-chan .logo { height: 28px; width: auto; max-width: 36px; margin-bottom: 4px; }
 .vc-chan .vc-row { font-size: 13px; color: var(--vc-ink-2); gap: 7px; }
 .vc-chan-soon { background: transparent; border: 1px dashed var(--vc-line-2); }
 

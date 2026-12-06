@@ -95,10 +95,11 @@ shops doing client work. The words below are the page's, word for word; the page
 - **Menu.** Product, How it works, Apps, Security, Channels, Paper (to `/paper/`), GitHub, and the button "Ask for a
   preview".
 - **Hero.** Eyebrow "ADE Computer · early preview". Headline: "People lead. Agents do the work. Every result is
-  verified." Sub-line: "Your AI delivery team, in a computer you control. Done only when the tests pass." Buttons:
-  "Ask for an early preview" and "See how it works". Three ticks: "Runs on machines you control", "Open source tools,
-  MIT", "macOS and Ubuntu". Then one line: "Works with frontier models: Anthropic, DeepSeek and Google." (story
-  W-version-c-fit: the partner badge is gone from the home page).
+  verified." Sub-line: "Your self-improving AI delivery team, in a computer you control. Done only when the tests
+  pass." Buttons: "Ask for an early preview" and "See how it works". Three ticks: "Runs on machines you control",
+  "Open source tools, MIT", "macOS and Ubuntu". Then one line, each maker's logo before its name: "Works with frontier
+  models: Anthropic, DeepSeek and Google." (story W-version-c-fit: the partner badge is gone from the home page;
+  story W-logos: the logos).
 - **The live ADE Computer** (a drawing, beside the hero's words). "ADE Computer · ade web", "live". "Shop client ·
   projects": web "2 agents working", api "1 waits on you", mobile "idle". "Ticket 42 · refund rounds wrong · risk
   medium": "Failing test written", "Fix built", "Reviewed by another agent", "Reviewer runs the tests" "62 ok, exit
@@ -173,7 +174,8 @@ shops doing client work. The words below are the page's, word for word; the page
     first run, each step checked; `ade work`: start or resume a session; `ade web`: watch your agents from a browser;
     `ade init`: the method in any repo. The ade-cli install line. "macOS and Ubuntu · open source". Source.
 - **Channels.** "Talk to it where you are." "Send a task, get Done with proof, say yes. Only you can answer."
-  Telegram and Terminal "Works today"; Slack, Discord, Teams Coming.
+  Telegram and Terminal "Works today"; Slack, Discord, Teams Coming. Each card shows the app's logo above its name;
+  Terminal shows a drawn terminal (story W-logos).
 - **Security and governance.** "Control by default." "Built for client work, where trust is the product."
   - "Machines you control": A mini PC, a Raspberry Pi, a laptop or desktop, your own cloud VM, or your own Docker.
   - "Keys in secure storage": Keychain, pass, or a file only you can read. Agents never see them. A paste guard
