@@ -1124,20 +1124,19 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc .vc-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 19px; color: var(--vc-ink); }
 .vc-brand img { border-radius: 8px; box-shadow: 0 0 0 1px var(--vc-line); }
 .vc-header nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; font-size: 15px; }
+@media (max-width: 1023px) { .vc-header nav { column-gap: 16px; } } /* room for Paper (story W-version-c-fit) */
 .vc-footer { background: var(--vc-surface); border-top: 1px solid var(--vc-line); }
 .vc-foot { padding-top: 56px; padding-bottom: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; font-size: 14px; }
 .vc-foot-brand { display: flex; flex-direction: column; gap: 12px; color: var(--vc-ink-2); }
 .vc-foot-brand .vc-brand { font-size: 17px; }
 .vc-foot-brand .vc-brand img { border-radius: 7px; }
-.vc-badge { border-radius: 5px; margin-top: 6px; }
-.vc-small { color: var(--vc-ink-3); font-size: 13px; }
 .vc-foot nav { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .vc-foot nav strong { font-size: 13px; color: var(--vc-ink); }
 .vc-foot-line { padding-top: 18px; padding-bottom: 36px; border-top: 1px solid var(--vc-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--vc-ink-3); }
 
 /* Hero */
 .vc-hero { position: relative; overflow: hidden; }
-.vc-hero-grid { position: relative; padding-top: 80px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 170px 48px; }
+.vc-hero-grid { position: relative; padding-top: 88px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 170px 48px; }
 .vc .vc-hcopy { flex: 1 1 460px; min-width: 0; max-width: none; margin: 0; text-align: left; display: flex; flex-direction: column; gap: 22px; }
 .vc-pill-label {
   display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--vc-line);
@@ -1155,9 +1154,8 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc .vc-hcopy .downloads strong { color: var(--vc-ink-2); }
 .vc-ticks { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--vc-ink-2); }
 .vc-ticks li { display: flex; align-items: center; gap: 7px; }
-.vc-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-.vc-partner img { border-radius: 6px; }
-.vc-partner span { font-size: 13.5px; line-height: 1.4; color: var(--vc-ink-2); max-width: 220px; }
+.vc .vc-models { max-width: 520px; padding-top: 16px; border-top: 1px solid var(--vc-line); font-size: 14px; line-height: 1.5; color: var(--vc-ink-2); }
+.vc-models strong { font-weight: 600; color: var(--vc-ink); }
 
 /* The live ADE Computer */
 .vc-live { flex: 1 1 480px; min-width: 0; position: relative; padding: 34px 26px 72px; }
@@ -1295,7 +1293,18 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .mq svg [stroke="#55534D"], .mq svg[stroke="#55534D"] { stroke: var(--vc-ink-2); }
 
 /* Numbers */
-.vc-nums { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+/* Four counts and a word (story W-version-c-fit). One row at 1040px and up, the word's column wider; below that the
+   counts in a row (two by two under 860px) and the word on its own row; one column on a phone. The word stays on one
+   line and shrinks below the counts' 44px only when its box is too narrow for it (container units). */
+.vc-nums { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); row-gap: 24px; }
+.vc-num-word { container-type: inline-size; }
+.vc-num.vc-num-word strong { white-space: nowrap; font-size: min(44px, 13.5cqi); } /* the word is 6.9em wide in Inter */
+@media (max-width: 1039px) {
+  .vc-nums { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vc .vc-num-word { grid-column: 1 / -1; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--vc-line); }
+}
+@media (max-width: 860px) { .vc-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vc-num:nth-child(odd) { padding-left: 0; border-left: 0; } }
+@media (max-width: 480px) { .vc-nums { grid-template-columns: minmax(0, 1fr); } .vc .vc-num-word { padding-top: 8px; border-top: 0; } }
 .vc-num { padding: 8px 24px; border-left: 1px solid var(--vc-line); display: flex; flex-direction: column; gap: 4px; }
 .vc-num:first-child { padding-left: 0; border-left: 0; }
 .vc-num:last-child { padding-right: 0; }
@@ -1332,8 +1341,52 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-col.vc-col { gap: 36px; }
 #how .vc-col, #computer .vc-col, #verified .vc-col, #apps .vc-col, #security .vc-col { gap: 40px; }
 .vc-fig { margin: 0; background: var(--vc-surface); border: 1px solid var(--vc-line); border-radius: 20px; padding: 28px 24px 20px; display: flex; flex-direction: column; gap: 14px; }
-.vc-scroll { overflow-x: auto; }
-.vc-dia { display: block; width: 100%; min-width: 1120px; height: auto; }
+/* The Inside ADE diagram fits its figure and never scrolls (story W-version-c-fit). The drawing scales to the figure's
+   width; its viewBox is cut to what it draws, so at 1180px and up it is drawn at full size and its 13-unit text is
+   13px. Its text would drop under 11px when the figure is under 929px wide, so below 1040px (room for a 17px
+   scrollbar) the stacked version (.vc-ds) shows instead. One or the other is displayed, so screen readers get one. */
+#copilot .vc-fig { padding-left: 16px; padding-right: 16px; }
+.vc-dia-wide { display: none; }
+.vc-dia { display: block; width: 100%; height: auto; }
+@media (min-width: 1040px) {
+  .vc-dia-wide { display: block; }
+  .vc .vc-ds { display: none; }
+}
+.vc-ds { display: flex; flex-direction: column; width: 100%; max-width: 560px; margin: 0 auto; font-size: 14px; line-height: 1.45; color: var(--vc-ink-2); }
+.vc-ds p, .vc-ds li { overflow-wrap: anywhere; }
+.vc-ds-box { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--vc-surface); border: 1.5px solid var(--vc-line); border-radius: 16px; }
+.vc .vc-ds-title { font-size: 16px; font-weight: 700; color: var(--vc-ink); }
+.vc .vc-ds-label { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vc-accent); }
+.vc-ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.vc-ds-chip { padding: 2px 10px; border-radius: 999px; background: #0F0F10; color: #F4F3EE; font-size: 13px; font-weight: 700; }
+.vc-ds-list { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.vc-ds-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vc-ds-box .vc-ds-list li { color: var(--vc-ink); }
+.vc-ds-box .vc-ds-list .vc-ds-soon { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--vc-line); font-size: 13px; color: var(--vc-ink-3); }
+/* The arrows: a dashed line down the left with a head where it meets the next box; relays points both ways. */
+.vc .vc-ds-arrow { position: relative; margin-left: 27px; padding: 12px 0 14px 17px; border-left: 1.5px dashed #8C8A84; font-size: 13px; color: var(--vc-ink-2); }
+.vc-ds-arrow::after, .vc-ds-two::before { content: ""; position: absolute; left: -5.25px; border-style: solid; border-color: transparent; }
+.vc-ds-arrow::after { bottom: 0; border-width: 7px 4.5px 0; border-top-color: #8C8A84; }
+.vc-ds-two::before { top: 0; border-width: 0 4.5px 7px; border-bottom-color: #8C8A84; }
+.vc .vc-ds-done { border-left: 1.8px solid var(--vc-hot); font-weight: 700; color: var(--vc-accent); }
+.vc-ds-done::after { left: -5.4px; border-top-color: var(--vc-hot); }
+.vc-ds-done span { font-weight: 400; color: var(--vc-ink-2); }
+.vc .vc-ds-done + .vc-ds-arrow { font-weight: 600; color: var(--vc-accent); }
+.vc-ds-method { display: flex; flex-direction: column; gap: 4px; padding: 16px 14px; background: var(--vc-soft); border: 1.2px dashed var(--vc-ink); border-radius: 22px; }
+.vc-ds-method > .vc-ds-box { margin: 0; }
+/* The lead agent stays dark in both themes, as the drawing has it. */
+.vc-ds-agent { margin: 14px 4px 0; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; background: #0F0F10; color: #C9C7C0; border-radius: 22px; outline: 2px solid #FF7A45; outline-offset: 4px; }
+.vc-ds-head { display: flex; align-items: center; gap: 12px; }
+.vc-ds-head svg { flex: none; }
+.vc .vc-ds-agent .vc-ds-title { font-size: 18px; color: #F4F3EE; }
+.vc-ds-head p:not(.vc-ds-title) { color: #A8A69F; }
+.vc-ds-brain { padding: 12px 14px; background: #1C1C1F; border: 1.5px solid #2E2E32; border-radius: 14px; }
+.vc .vc-ds-brain .vc-ds-label { color: #FF9A6B; }
+.vc-ds-brain li { color: #E4E2DB; }
+.vc-ds-brain li::before, .vc-ds-more li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #FF7A45; }
+.vc-ds-more { margin: 0; }
+.vc-ds-more li::before { background: none; border: 1.5px solid #FF7A45; }
+.vc .vc-ds-status { font-family: var(--mono); font-size: 13px; color: #FF9A6B; }
 .vc-dia [fill="#FFFFFF"] { fill: var(--vc-surface); }
 .vc-dia [fill="#FBFAF7"] { fill: var(--vc-soft); }
 .vc-dia text[fill="#0F0F10"] { fill: var(--vc-ink); }

@@ -92,12 +92,13 @@ shops doing client work. The words below are the page's, word for word; the page
 
 - **Page title.** "ADE: AI delivery for small dev teams".
 - **Announcement.** "The ADE Computer early preview is open." Link: "Ask for one".
-- **Menu.** Product, How it works, Apps, Security, Channels, GitHub, and the button "Ask for a preview".
+- **Menu.** Product, How it works, Apps, Security, Channels, Paper (to `/paper/`), GitHub, and the button "Ask for a
+  preview".
 - **Hero.** Eyebrow "ADE Computer · early preview". Headline: "People lead. Agents do the work. Every result is
   verified." Sub-line: "Your AI delivery team, in a computer you control. Done only when the tests pass." Buttons:
   "Ask for an early preview" and "See how it works". Three ticks: "Runs on machines you control", "Open source tools,
-  MIT", "macOS and Ubuntu". The partner badge (alt "Certified Services Partner, Claude Partner Network") and "Through AR
-  Data Intelligence Solutions Inc."
+  MIT", "macOS and Ubuntu". Then one line: "Works with frontier models: Anthropic, DeepSeek and Google." (story
+  W-version-c-fit: the partner badge is gone from the home page).
 - **The live ADE Computer** (a drawing, beside the hero's words). "ADE Computer · ade web", "live". "Shop client ·
   projects": web "2 agents working", api "1 waits on you", mobile "idle". "Ticket 42 · refund rounds wrong · risk
   medium": "Failing test written", "Fix built", "Reviewed by another agent", "Reviewer runs the tests" "62 ok, exit
@@ -112,7 +113,9 @@ shops doing client work. The words below are the page's, word for word; the page
 - **Works with.** Claude, DeepSeek, Gemini, ClickUp, Jira, Linear, Telegram, Docker, macOS, Ubuntu (a moving row with
   a Pause button).
 - **Numbers.** "30+ projects delivered with ADE"; "13 personas, ready to use"; "3 AI providers, chosen per role"; "3
-  trackers: ClickUp, Jira, Linear"; "0 keys typed into a chat".
+  trackers: ClickUp, Jira, Linear"; then a word in the number's place: "Self-improving" "learns from your corrections,
+  with your OK" (ade-brain's `bin/learn`: rules from the person's corrections, each loaded only once they confirm it).
+  Story W-version-c-fit replaced the keys number.
 - **Inside ADE.** "One lead agent, everything it needs." "It remembers, plans, builds and reports back, inside a
   method that accepts only passing tests." The diagram: You (the engineer, leads, decides) asks and approves through
   Channels (Terminal, Telegram; Slack · Discord · Teams Coming); Your lead agent (a persona you pick) with its BRAIN
@@ -121,7 +124,9 @@ shops doing client work. The words below are the page's, word for word; the page
   own), acts with Capabilities (Repos, trackers, a browser; Claude, DeepSeek or Gemini; Keys from secure storage),
   works Tasks (Tickets with a risk level; One agent per ticket; High risk waits for your yes), inside THE ADE METHOD
   ("Plan → build, test first → verify. Done only when the tests pass."), and brings back "Done, with proof"; You
-  deliver it to the Customer (your client).
+  deliver it to the Customer (your client). The diagram fits its frame and never scrolls sideways; on a narrow screen
+  the same boxes and words stack top to bottom: You, Channels, the lead agent with its Brain, Skills, Capabilities and
+  Tasks inside the method, "Done, with proof" back to You, and delivery to the Customer.
 - **01 · People lead.** "You own the judgment." "Set it up once per customer. Then lead from anywhere."
   - "Pick a persona": Tech lead, staff engineer, fractional CTO and 10 more, or your own.
   - "Give it access": Your repos, trackers and AI services, per hub.
@@ -186,10 +191,9 @@ shops doing client work. The words below are the page's, word for word; the page
   client's yes.
 - **Close.** "Lead the work. Ship it verified." "Tell us about your team. We set up your first ADE Computer with you."
   Buttons: "Ask for an early preview", "See how it works".
-- **Footer.** "People lead. Agents do the work. Every result is verified." The partner badge and "A Certified
-  Services Partner in the Claude Partner Network, through AR Data Intelligence Solutions Inc." Product (ADE Computer,
-  How it works, Channels), Trust (Security, Source on GitHub), Start (Install, Ask for a preview). "ADE · open source
-  tools, MIT" · "macOS and Ubuntu".
+- **Footer.** "People lead. Agents do the work. Every result is verified." Product (ADE Computer, How it works,
+  Channels), Trust (Security, Source on GitHub, The technical paper), Start (Install, Ask for a preview). "ADE · open
+  source tools, MIT" · "macOS and Ubuntu". No partner badge (story W-version-c-fit).
 - **Kept from before.** The early-preview mechanism below; the small "or open a GitHub issue" link under the hero's
   buttons; the download count line under them; the light and dark themes and their switch.
 

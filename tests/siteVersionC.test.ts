@@ -78,13 +78,13 @@ describe("vc_sections", () => {
     expect(said(home.querySelector(".vc-announce"))).toBe("The ADE Computer early preview is open. Ask for one");
     expect(texts("#product .vc-num")).toEqual([
       "30+ projects delivered with ADE", "13 personas, ready to use", "3 AI providers, chosen per role",
-      "3 trackers: ClickUp, Jira, Linear", "0 keys typed into a chat",
+      "3 trackers: ClickUp, Jira, Linear", "Self-improving learns from your corrections, with your OK",
     ]);
     expect(texts(".vc-eyebrow")).toEqual([
       "ADE Computer · early preview", "Inside ADE", "01 · People lead", "02 · Agents do the work",
       "03 · Every result is verified", "The apps", "Channels", "Security and governance",
     ]);
-    expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Channels", "GitHub", "Ask for a preview"]);
+    expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Channels", "Paper", "GitHub", "Ask for a preview"]);
     expect(texts(".vc-runs li strong")).toEqual(["Mini PCs", "Raspberry Pi", "Laptops", "Desktop computers", "ADE Computer cloud"]);
     expect(texts(".vc-works ul:not([aria-hidden]) li")).toEqual(
       ["Claude", "DeepSeek", "Gemini", "ClickUp", "Jira", "Linear", "Telegram", "Docker", "macOS", "Ubuntu"]);
@@ -208,22 +208,15 @@ describe("vc_truth", () => {
 });
 
 describe("vc_images", () => {
-  const png = (file: string) => {
-    const b = readFileSync(join(SITE, file));
-    return [b.readUInt32BE(16), b.readUInt32BE(20)];
-  };
-  it("the partner badge and the terminal screenshot are the site's own files, sized, with the mockup's alt", () => {
-    const badges = [...home.querySelectorAll('img[src="/assets/img/partner-badge.png"]')];
-    expect(badges.map((b) => [b.getAttribute("width"), b.getAttribute("height")])).toEqual([["174", "55"], ["150", "47"]]);
-    for (const b of badges) expect(b.getAttribute("alt")).toBe("Certified Services Partner, Claude Partner Network");
-    expect(png("assets/img/partner-badge.png")).toEqual([600, 190]);
+  // Story W-version-c-fit took the partner badge off the page (fit_no_partner).
+  it("the terminal screenshot is the site's own file, sized, with the mockup's alt", () => {
     const shot = home.querySelector('img[src="/assets/img/ade-terminal.webp"]')!;
     expect(shot).not.toBeNull();
     expect([shot.getAttribute("width"), shot.getAttribute("height"), shot.getAttribute("loading")]).toEqual(["1440", "900", "lazy"]);
     expect(shot.getAttribute("alt")).toBe(
       "The ADE terminal: tabs api, web and claude; two split panes running git log and npm test; a live Markdown preview of the plan; and the Thoughts scratchpad below, with Send to Terminal.");
     expect(said(shot.closest("figure")!.querySelector("figcaption"))).toBe("The app itself: split panes, a live preview, and the scratchpad below.");
-    for (const f of ["assets/img/partner-badge.png", "assets/img/ade-terminal.webp"]) expect(existsSync(join(BUILT, f)), f).toBe(true);
+    expect(existsSync(join(BUILT, "assets/img/ade-terminal.webp"))).toBe(true);
     for (const img of home.querySelectorAll("img")) expect(img.getAttribute("src")!.startsWith("/assets/"), img.getAttribute("src")!).toBe(true);
   });
 });
@@ -542,5 +535,217 @@ describe("vc_mascot_place", () => {
       ])).toEqual(["none", "48px"]);
       await narrow.context().close();
     }, 90_000);
+  }
+});
+
+/* ---------- Story W-version-c-fit: the home page fits, links the paper, and names its models ---------- */
+
+const MODELS = "Works with frontier models: Anthropic, DeepSeek and Google.";
+const design = readFileSync(resolve(__dirname, "../docs/design/version-c.dc.html"), "utf8");
+
+describe("fit_paper", () => {
+  it("the menu has Paper between Channels and GitHub, and the footer's Trust column has The technical paper", () => {
+    expect(texts(".vc-header nav a")).toEqual(
+      ["Product", "How it works", "Apps", "Security", "Channels", "Paper", "GitHub", "Ask for a preview"]);
+    const paper = [...home.querySelectorAll(".vc-header nav a")].find((a) => said(a) === "Paper")!;
+    expect(paper.getAttribute("href")).toBe("/paper/");
+    const trust = home.querySelector('footer.vc-footer nav[aria-label="Trust"]')!;
+    const link = [...trust.querySelectorAll("a")].find((a) => said(a) === "The technical paper");
+    expect(link?.getAttribute("href")).toBe("/paper/");
+    expect(existsSync(join(BUILT, "paper/index.html"))).toBe(true);
+  });
+});
+
+describe("fit_no_partner", () => {
+  it("the home page names no partner programme and shows no badge; the other pages keep their footer sentence", () => {
+    for (const s of ["Partner Network", "Certified Services Partner", "partner-badge.png"]) expect(html, s).not.toContain(s);
+    expect(existsSync(join(SITE, "assets/img/partner-badge.png"))).toBe(false);
+    expect(css).not.toMatch(/\.vc-partner|\.vc-badge/);
+    const paper = new JSDOM(readBuilt("paper/index.html")).window.document;
+    expect(paper.querySelector("footer .built-on")?.textContent).toBe("From the Engineering Practices at AR Data Intelligence Solutions Inc.");
+  });
+});
+
+describe("fit_models", () => {
+  it("the hero says which frontier models ADE works with, in the words of docs/messaging.md", () => {
+    const hero = home.querySelector("#top")!;
+    const line = [...hero.querySelectorAll("p")].filter((p) => said(p).includes("frontier models"));
+    expect(line.map((p) => said(p))).toEqual([MODELS]);
+    expect(said(hero).split(MODELS).length).toBe(2);
+    expect(plain(messaging)).toContain(MODELS);
+  });
+});
+
+describe("fit_dia_wide", () => {
+  for (const engine of ENGINES) {
+    it(`${engine}: at 1280 and 1440 the diagram fits its figure, with no sideways scroll and text at 11px or more`, async () => {
+      for (const width of [1280, 1440]) {
+        const page = await open(engine, { width, scheme: "light", reduce: true });
+        const r = await page.evaluate(() => {
+          const fig = document.querySelector("#copilot figure")!;
+          const svg = fig.querySelector("svg.vc-dia") as SVGSVGElement;
+          const stack = fig.querySelector(".vc-ds");
+          const f = fig.getBoundingClientRect();
+          const s = svg.getBoundingClientRect();
+          const method = svg.querySelector("rect[stroke-dasharray]")!.getBoundingClientRect();
+          const scrolls = [fig, ...fig.querySelectorAll("*")].filter((e) => e instanceof HTMLElement && e.scrollWidth > e.clientWidth)
+            .map((e) => `${e.tagName}.${e.className}`);
+          // Each text's size on screen: its font size times the scale the SVG is drawn at.
+          const min = Math.min(...[...svg.querySelectorAll("text")].map((t) => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM()!.a));
+          return {
+            scrolls,
+            inside: s.width > 0 && s.left >= f.left - 0.5 && s.right <= f.right + 0.5,
+            methodInside: method.right <= f.right + 0.5,
+            min,
+            stackShown: !!stack && stack.getClientRects().length > 0,
+          };
+        });
+        expect(r.scrolls, `${width}px`).toEqual([]);
+        expect(r.inside, `${width}px`).toBe(true);
+        expect(r.methodInside, `${width}px`).toBe(true);
+        expect(r.min, `${width}px`).toBeGreaterThanOrEqual(11);
+        expect(r.stackShown, `${width}px`).toBe(false);
+        await page.context().close();
+      }
+    }, 60_000);
+  }
+});
+
+/** The wide diagram's box titles; the stacked version holds each (case aside: the drawing sets some in capitals). */
+const BOX_TITLES = ["You", "Customer", "Channels", "Your lead agent", "Brain", "Skills", "Capabilities", "Tasks", "The ADE method"];
+
+describe("fit_dia_narrow", () => {
+  for (const engine of ENGINES) {
+    it(`${engine}: at 360, 400, 600 and 900 only the stacked version shows, it fits, its text is 12px or more`, async () => {
+      for (const width of [360, 400, 600, 900]) {
+        const page = await open(engine, { width, scheme: "light", reduce: true });
+        const r = await page.evaluate(() => {
+          const fig = document.querySelector("#copilot figure")!;
+          const svg = fig.querySelector("svg.vc-dia")!;
+          const stack = fig.querySelector(".vc-ds") as HTMLElement | null;
+          if (!stack) return null;
+          const f = fig.getBoundingClientRect();
+          const box = stack.getBoundingClientRect();
+          const all = [stack, ...stack.querySelectorAll("*")];
+          const scrolls = all.filter((e) => e instanceof HTMLElement && e.scrollWidth > e.clientWidth).map((e) => `${e.tagName}.${e.className}`);
+          const out = all.filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.left < box.left - 0.5 || b.right > box.right + 0.5); })
+            .map((e) => `${e.tagName}.${e.getAttribute("class")}`);
+          const small: string[] = [];
+          const walker = document.createTreeWalker(stack, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            if (!n.textContent!.trim()) continue;
+            const el = n.parentElement!;
+            let size = parseFloat(getComputedStyle(el).fontSize);
+            if (el instanceof SVGGraphicsElement) size *= el.getScreenCTM()!.a;
+            if (size < 12) small.push(`${n.textContent!.trim()} ${size}px`);
+          }
+          const said = all.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim().toLowerCase());
+          const words = (stack.textContent ?? "").replace(/\s+/g, " ").toLowerCase();
+          const svgWords = [...svg.querySelectorAll("text")].filter((t) => !t.matches(".st:not(.stl)"))
+            .map((t) => (t.textContent ?? "").trim().toLowerCase());
+          return {
+            svgShown: svg.getClientRects().length > 0,
+            stackShown: stack.getClientRects().length > 0 && getComputedStyle(stack).visibility === "visible",
+            inside: box.left >= f.left - 0.5 && box.right <= f.right + 0.5,
+            scrolls, out, small, said, svgWords, missing: svgWords.filter((w) => !words.includes(w)),
+          };
+        });
+        expect(r, `${width}px: no stacked version`).not.toBeNull();
+        expect(r!.svgShown, `${width}px`).toBe(false);
+        expect(r!.stackShown, `${width}px`).toBe(true);
+        expect(r!.inside, `${width}px`).toBe(true);
+        expect(r!.scrolls, `${width}px`).toEqual([]);
+        expect(r!.out, `${width}px`).toEqual([]);
+        expect(r!.small, `${width}px`).toEqual([]);
+        for (const t of BOX_TITLES) {
+          expect(r!.svgWords, `the wide diagram has ${t}`).toContain(t.toLowerCase());
+          expect(r!.said, `${width}px: the stacked version has ${t}`).toContain(t.toLowerCase());
+        }
+        expect(r!.missing, `${width}px: the stacked version has the wide one's words`).toEqual([]);
+        await page.context().close();
+      }
+    }, 90_000);
+  }
+});
+
+describe("fit_no_hscroll", () => {
+  for (const engine of ENGINES) {
+    for (const scheme of ["light", "dark"] as const) {
+      it(`${engine} ${scheme}: from 360 to 1440px the home page never scrolls sideways`, async () => {
+        const page = await open(engine, { width: 360, scheme, reduce: false });
+        const wide: string[] = [];
+        for (const width of [360, 400, 600, 900, 1024, 1280, 1440]) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.waitForTimeout(50);
+          const [sw, vw] = await page.evaluate(() => [document.scrollingElement!.scrollWidth, window.innerWidth]);
+          if (sw > vw) wide.push(`${width}px: scrollWidth ${sw}`);
+        }
+        expect(wide).toEqual([]);
+        await page.context().close();
+      }, 60_000);
+    }
+  }
+});
+
+describe("fit_design", () => {
+  it("the design file links the paper, drops the badge, names the models and fits the diagram, with no email address", () => {
+    expect(design).toMatch(/href="\/paper\/"/);
+    expect(design).not.toContain("Partner Network");
+    expect(plain(new JSDOM(design).window.document.body.textContent ?? "")).toContain(MODELS);
+    expect(design).not.toMatch(/min-width:\s*1120px/);
+    expect(design).not.toMatch(/mailto|preview@/i);
+    expect(design).not.toMatch(/[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}\b/i);
+  });
+});
+
+const NUMBERS = ["30+ projects delivered with ADE", "13 personas, ready to use", "3 AI providers, chosen per role", "3 trackers: ClickUp, Jira, Linear"];
+const WORD = "Self-improving learns from your corrections, with your OK";
+
+describe("fit_numbers", () => {
+  it("the numbers row is the four counts and Self-improving, in docs/messaging.md and the design file, without the keys number", () => {
+    expect(texts("#product .vc-num")).toEqual([...NUMBERS, WORD]);
+    expect(plain(home.querySelector("main")!.textContent!)).not.toContain("keys typed into a chat");
+    expect(messaging).not.toContain("keys typed into a chat");
+    for (const n of [...NUMBERS, "Self-improving", "learns from your corrections, with your OK"]) {
+      expect(plain(messaging), n).toContain(n);
+      expect(design, n).toContain(n.replace(/^(30\+|13|3) /, ""));
+    }
+    expect(design).not.toContain("keys typed into a chat");
+    // The claim is ade-brain's: bin/learn keeps rules from the person's corrections, each loaded only once they confirm it.
+    const learn = readRepo("brain", "bin/learn");
+    expect(learn).toContain("bin/learn feedback");
+    expect(learn).toContain("Every capture waits: it loads only once the person confirms it.");
+  });
+
+  for (const engine of ENGINES) {
+    it(`${engine}: five in a row at 1280, four counts then the word at 900, one column at 400 and 360, nothing overflowing`, async () => {
+      for (const [width, rows] of [[1280, 1], [900, 2], [400, 5], [360, 5]] as const) {
+        const page = await open(engine, { width, scheme: "light", reduce: true });
+        const r = await page.evaluate(() => {
+          const row = document.querySelector("#product .vc-nums")!.getBoundingClientRect();
+          const els = [...document.querySelectorAll("#product .vc-num")];
+          const items = els.map((e) => e.getBoundingClientRect());
+          const counts = items.slice(0, 4);
+          const word = els[4].querySelector("strong")!;
+          return {
+            rows: new Set(items.map((b) => Math.round(b.top))).size,
+            countsInOneRow: new Set(counts.map((b) => Math.round(b.top))).size === 1,
+            inside: [...document.querySelectorAll("#product .vc-num, #product .vc-num *")]
+              .every((e) => { const b = e.getBoundingClientRect(); return b.left >= row.left - 0.5 && b.right <= row.right + 0.5; }),
+            scrolls: [...document.querySelectorAll("#product *")].filter((e) => e instanceof HTMLElement && e.scrollWidth > e.clientWidth)
+              .map((e) => `${e.tagName}.${e.className}`),
+            wordLines: Math.round(word.getBoundingClientRect().height / parseFloat(getComputedStyle(word).lineHeight)),
+            wordPx: parseFloat(getComputedStyle(word).fontSize),
+          };
+        });
+        expect(r.rows, `${width}px`).toBe(rows);
+        if (width >= 900) expect(r.countsInOneRow, `${width}px`).toBe(true);
+        expect(r.inside, `${width}px`).toBe(true);
+        expect(r.scrolls, `${width}px`).toEqual([]);
+        expect(r.wordLines, `${width}px: Self-improving on one line`).toBe(1);
+        expect(r.wordPx, `${width}px`).toBeGreaterThanOrEqual(24);
+        await page.context().close();
+      }
+    }, 60_000);
   }
 });
