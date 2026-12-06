@@ -6,7 +6,7 @@ const page = parse(readBuilt("shipped/index.html"));
 const start = parse(readBuilt("get-started/index.html"));
 
 describe("shipped_linked", () => {
-  // Story W-version-c: the home page has the mockup's own menu and footer, which do not name /shipped/.
+  // The home page's own footer links to /shipped/ too (story W-meta-links, tests/siteMetaLinks.test.ts).
   it("the header and the footer link to /shipped/, and the page marks itself current in the header", () => {
     for (const doc of [start, page]) {
       expect(doc.querySelector('#site-nav a[href="/shipped/"]'), "header").not.toBeNull();
