@@ -1,23 +1,24 @@
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="ADE home">
-      <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="28" height="28">
-      <span>ADE</span>
-    </a>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="{{ '/#how' | relative_url }}">How it works</a>
-      <a href="{{ '/paper/' | relative_url }}"{% if page.url == '/paper/' %} aria-current="page"{% endif %}>Paper</a>
-      <a href="{{ '/get-started/#what-ships-with-ade' | relative_url }}">Projects</a>
-      <a href="{{ '/shipped/' | relative_url }}"{% if page.url == '/shipped/' %} aria-current="page"{% endif %}>Shipped</a>
-      <a href="{{ site.org_url }}">GitHub</a>
-      <a class="btn btn-small btn-primary" href="{{ '/get-started/' | relative_url }}">Get started</a>
+{%- comment -%}
+  One menu on every page: the home page's (story W-version-c's design; story W-one-menu). On the home page the section
+  links stay on the page; elsewhere they go to the home page's sections.
+{%- endcomment -%}
+{%- if page.url == '/' -%}{%- assign home = '' -%}{%- else -%}{%- assign home = '/' | relative_url -%}{%- endif %}
+<header class="vc vc-header">
+  <div class="vc-wrap">
+    <a class="vc-brand" href="{% if page.url == '/' %}#top{% else %}{{ '/' | relative_url }}{% endif %}"><img src="{{ '/assets/img/logo.svg' | relative_url }}" width="32" height="32" alt="">ADE</a>
+    <nav id="site-nav" aria-label="Main">
+      <a href="{{ home }}#computer" class="nl">Product</a>
+      <a href="{{ home }}#how" class="nl">How it works</a>
+      <a href="{{ home }}#apps" class="nl">Apps</a>
+      <a href="{{ home }}#security" class="nl">Security</a>
+      <a href="{{ home }}#channels" class="nl">Channels</a>
+      <a href="{{ '/paper/' | relative_url }}" class="nl"{% if page.url == '/paper/' %} aria-current="page"{% endif %}>Paper</a>
+      <a href="{{ site.org_url }}" class="nl">GitHub</a>
+      <a href="{{ site.preview_url }}" class="vc-btn vc-btn-ink vc-btn-small" data-preview-mail><span>Ask for a preview</span></a>
     </nav>
     <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark">
       <svg class="moon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.5A7 7 0 017.5 3.5a7 7 0 109 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <svg class="sun" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-    <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
-      <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
 </header>
