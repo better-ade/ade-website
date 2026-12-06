@@ -117,12 +117,18 @@ describe("the browser's colour bar follows the new theme", () => {
   const token = (block: string, name: string) => new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, "i").exec(block)![1].toLowerCase();
   const light = css.slice(css.indexOf(":root {"), css.indexOf("@media (prefers-color-scheme: dark)"));
   const dark = css.slice(css.indexOf(':root[data-theme="dark"] {'));
-  const meta = (scheme: string) =>
-    home.querySelector(`meta[name="theme-color"][media="(prefers-color-scheme: ${scheme})"]`)?.getAttribute("content")?.toLowerCase();
+  const meta = (doc: Document, scheme: string) =>
+    doc.querySelector(`meta[name="theme-color"][media="(prefers-color-scheme: ${scheme})"]`)?.getAttribute("content")?.toLowerCase();
+  const start = parse(readBuilt("get-started/index.html"));
 
+  // Story W-meta-links: the home page (body.vc) has its own light background, --vc-bg; the other pages keep --bg.
   it("each theme-color is the page background of its theme", () => {
-    expect(meta("light")).toBe(token(light, "bg"));
-    expect(meta("dark")).toBe(token(dark, "bg"));
-    expect(meta("dark")).toBe("#0c0c0d");
+    const vcLight = css.slice(css.lastIndexOf(":root {"), css.lastIndexOf("@media (prefers-color-scheme: dark)"));
+    expect(meta(home, "light")).toBe(token(vcLight, "vc-bg"));
+    expect(meta(start, "light")).toBe(token(light, "bg"));
+    for (const doc of [home, start]) {
+      expect(meta(doc, "dark")).toBe(token(dark, "bg"));
+      expect(meta(doc, "dark")).toBe("#0c0c0d");
+    }
   });
 });
