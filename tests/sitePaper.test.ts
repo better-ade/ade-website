@@ -152,9 +152,9 @@ describe("what the paper says is true of the repos", () => {
     const repos = { "ade-cli": "cli", "ade-brain": "brain", "ade-skills": "skills", "ade-secrets": "secrets", "ade-method": "method", "ade-agent-registry": "registry" } as const;
     for (const [name, key] of Object.entries(repos)) expect(rows[name][3], name).toBe("v" + readRepo(key, "VERSION").trim());
     // ade-terminal (Better Terminal) and ade-drill are counted from 20 November; neither was in the first count.
-    // The release column is each repo's latest on the date the paper names (gh release view, 6 December 2026).
-    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "26", "v0.32.0"]);
-    expect(text).toContain("a release is the repository’s latest on 6 December 2026");
+    // The release column is each repo's latest on the date the paper names (gh release view, 8 December 2026).
+    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "26", "v0.33.1"]);
+    expect(text).toContain("a release is the repository’s latest on 8 December 2026");
     expect(rows["ade-drill"].slice(1)).toEqual(["(none)", "11", "v0.1.0"]);
     // Each column's total is the sum of its rows: the first build's 142 over eight repos, kept as counted, and 320 over ten.
     const names = Object.keys(rows).filter((name) => name !== "Total");
@@ -254,10 +254,10 @@ describe("what the paper says is true of the repos", () => {
     const rules = readRepo("method", "rules.md").replace(/\s+/g, " ");
     expect(rules).toContain("**Ask before installing.** When a task seems to need a skill, plugin or specialist that isn't installed, the coordinator names it, says why, and asks; it is installed only after the owner says yes.");
     expect(rules).toContain("follows the project's setting (`HUB_AI_ATTRIBUTION`; off unless the owner turns it on)");
-    expect(readRepo("method", "VERSION").trim()).toBe("2.3.0");
+    expect(readRepo("method", "VERSION").trim()).toBe("2.4.0");
     const sec = text.slice(text.lastIndexOf("2. The ADE method"), text.lastIndexOf("3. Architecture"));
     expect(sec).toMatch(/Ask before installing\. When a task seems to need a skill, plugin or specialist that is not installed, the coordinator names it, says why, and asks; it is installed only after the owner says yes/);
-    expect(sec).toContain("(ade-method 2.3.0)");
+    expect(sec).toContain("(ade-method 2.4.0)");
     expect(sec).toContain("AI attribution is off unless the owner turns it on");
     const appendix = text.slice(text.lastIndexOf("Appendix A"), text.lastIndexOf("Appendix B"));
     expect(appendix).toContain("Ask before installing. A skill, plugin or specialist is installed only after the owner says yes.");

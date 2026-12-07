@@ -87,7 +87,7 @@ by its test.
 
 **Ask before installing.** When a task seems to need a skill, plugin or specialist that is not installed, the
 coordinator names it, says why, and asks; it is installed only after the owner says yes, and a no is fine: the work goes
-on without it (ade-method 2.3.0).
+on without it (ade-method 2.4.0).
 
 ## 3. Architecture
 
@@ -281,19 +281,19 @@ longer window, from 20 November to 30 November 2026, 13:03 UTC; its numbers are 
 repositories with pull requests merged in that window that the first count did not include: ade-terminal
 (Better Terminal, built since February 2026, with 121 pull requests merged in all; only those from 20 November are
 counted) and ade-drill (the nightly tests across the repositories, from 24 November). A count is the pull requests
-GitHub lists as merged in the window; a release is the repository's latest on 6 December 2026.
+GitHub lists as merged in the window; a release is the repository's latest on 8 December 2026.
 
 | Repository | Merged, 20 to 23 Nov | Merged, 20 to 30 Nov | Latest release |
 |---|---|---|---|
-| ade-cli | 56 | 102 | v0.2.21 |
-| ade-brain | 46 | 87 | v1.2.0 |
-| ade-skills | 19 | 24 | v0.12.1 |
+| ade-cli | 56 | 102 | v0.2.22 |
+| ade-brain | 46 | 87 | v1.3.0 |
+| ade-skills | 19 | 24 | v0.14.0 |
 | ade-website | 8 | 48 | (site) |
 | ade-secrets | 4 | 5 | v0.3.1 |
-| ade-method | 3 | 9 | v2.3.0 |
+| ade-method | 3 | 9 | v2.4.0 |
 | ade-agent-registry | 3 | 4 | v1.1.0 |
 | ADE Computer | 3 | 4 | v0.1.0 |
-| ade-terminal | (not counted) | 26 | v0.32.0 |
+| ade-terminal | (not counted) | 26 | v0.33.1 |
 | ade-drill | (none) | 11 | v0.1.0 |
 | **Total** | **142** | **320** | |
 
