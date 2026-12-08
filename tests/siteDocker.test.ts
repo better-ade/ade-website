@@ -3,9 +3,19 @@ import { parse, readBuilt, readRepo } from "./paths";
 
 /** W-docker-best: ADE works best with Docker, and the site never makes it sound required. */
 describe("the site says ADE works best with Docker", () => {
+  const home = parse(readBuilt("index.html"));
+  const said = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
+
   it("the home page's ticks say it", () => {
-    const ticks = [...parse(readBuilt("index.html")).querySelectorAll(".vc-ticks li")].map((li) => li.textContent?.trim());
-    expect(ticks).toContain("Works best with Docker");
+    expect([...home.querySelectorAll(".vc-ticks li")].map(said)).toContain("Works best with Docker");
+  });
+
+  it("the tick shows Docker's mark before the name, hidden from screen readers", () => {
+    const brand = home.querySelector(".vc-ticks .vc-brand")!;
+    const svg = brand.firstElementChild!;
+    expect(svg.getAttribute("class")).toBe("logo logo-docker");
+    expect(svg.getAttribute("aria-hidden")).toBe("true");
+    expect(svg.nextSibling?.textContent).toBe("Docker");
   });
 
   it("get started says Docker is recommended, not required", () => {

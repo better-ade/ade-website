@@ -61,7 +61,7 @@ describe("logos_channels", () => {
 describe("logos_safe", () => {
   it("the marks carry no script, link, inline style or handler, and their ids are unique on the page", () => {
     const logos = [...home.querySelectorAll("svg.logo")];
-    expect(logos.length).toBe(8);
+    expect(logos.length).toBe(9);
     for (const svg of logos) {
       const all = [svg, ...svg.querySelectorAll("*")];
       const what = svg.getAttribute("class")!;
@@ -76,7 +76,7 @@ describe("logos_safe", () => {
 
   it("each brand's file names where it came from and that the mark is its owner's trademark", () => {
     const files = readdirSync(LOGOS).sort();
-    expect(files).toEqual(["anthropic.svg", "deepseek.svg", "discord.svg", "google.svg", "slack.svg", "teams.svg",
+    expect(files).toEqual(["anthropic.svg", "deepseek.svg", "discord.svg", "docker.svg", "google.svg", "slack.svg", "teams.svg",
       "telegram.svg", "terminal.svg"]);
     for (const f of files.filter((f) => f !== "terminal.svg")) {
       const head = readFileSync(join(LOGOS, f), "utf8").split("\n")[0];
