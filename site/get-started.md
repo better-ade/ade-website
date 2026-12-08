@@ -12,6 +12,7 @@ lead: Four steps, one command each.
 ## What you need
 
 - **macOS** or **Linux**, with `git`, Bash and `python3`. `ade setup --tools` installs what is missing.
+- **Docker**, recommended, not required: agents run your projects' tests in it.
 - Claude Code, on Claude Pro, Max, Team or Enterprise. `ade setup` offers to install it.
 - Your own AI accounts or keys: you pay the AI services directly. ADE is free, MIT open source, and collects nothing.
 

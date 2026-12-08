@@ -5,7 +5,8 @@ import { parse, readBuilt, readRepo } from "./paths";
  * Story W-less-text: the home page says what ADE is in about 450 words, not 1,400. Story W-built-with raised the cap to
  * 540 for the 19 product names of the "Shipped with ADE" grid (owner, 2026-11-30). Story W-version-c replaced the page
  * with the Version C mockup, whose words the owner approved (2026-12-06: "use what the mock has"): about 990 words,
- * so the cap is 1,000. Its sections are held in tests/siteVersionC.test.ts.
+ * so the cap was 1,000. Story W-docker-best adds the owner's "Works best with Docker" (2026-12-08): the cap is 1,005.
+ * Its sections are held in tests/siteVersionC.test.ts.
  */
 const home = parse(readBuilt("index.html"));
 const start = parse(readBuilt("get-started/index.html"));
@@ -26,8 +27,8 @@ function visibleWords(doc: Document): number {
 }
 
 describe("home_word_count", () => {
-  it("the visible home page text is 1,000 words or fewer", () => {
-    expect(visibleWords(home)).toBeLessThanOrEqual(1000);
+  it("the visible home page text is 1,005 words or fewer", () => {
+    expect(visibleWords(home)).toBeLessThanOrEqual(1005);
   });
 });
 

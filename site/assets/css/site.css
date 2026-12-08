@@ -1163,6 +1163,8 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-model { white-space: nowrap; }
 .vc-model .logo { display: inline-block; height: 14px; width: auto; margin-right: 5px; vertical-align: -2px; }
 .vc .logo-anthropic, .vc .logo-terminal { color: var(--vc-ink); }
+/* Story W-docker-best: the hero's "Works best with Docker" tick shows Docker's mark before the name. */
+.vc-brand .logo { display: inline-block; height: 14px; width: auto; margin-right: 5px; vertical-align: -2px; }
 
 /* The live ADE Computer */
 .vc-live { flex: 1 1 480px; min-width: 0; position: relative; padding: 34px 26px 72px; }
