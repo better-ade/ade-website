@@ -33,8 +33,9 @@ started.
 
 ## Positioning
 
-For software teams and product managers who want AI to ship real work, ADE is the AI delivery team that turns tickets
-into verified, reviewed changes, unlike general AI assistants that leave you to check everything they do.
+For product engineers who want AI to ship real work, ADE is the self-improving, AI-native delivery environment that
+turns tickets into verified, reviewed changes, unlike general AI assistants that leave you to check everything they do.
+(Owner, 2026-12-10: the site speaks to product engineers; ADE reads as "AI-native Delivery Environment".)
 
 ## Tagline
 
@@ -86,17 +87,17 @@ Alternates:
 
 ## The home page (Version C, story W-version-c)
 
-Owner, 2026-12-06: the approved mockup `docs/design/version-c.dc.html`. For small dev team firms: agencies and dev
-shops doing client work. The words below are the page's, word for word; the page says nothing else. "Soon" and
+Owner, 2026-12-06: the approved mockup `docs/design/version-c.dc.html`. For product engineers (owner, 2026-12-10;
+it was small dev team firms: agencies and dev shops doing client work). The words below are the page's, word for word; the page says nothing else. "Soon" and
 "Planned" in the mockup are the site's **Coming** label.
 
-- **Page title.** "ADE: AI delivery for small dev teams".
+- **Page title.** "ADE: AI-native delivery environment for product engineers".
 - **Announcement.** "The ADE Computer early preview is open." Link: "Ask for one".
 - **Menu.** Product, How it works, Apps, Security, Channels, Paper (to `/paper/`), GitHub, and the button "Ask for a
   preview".
 - **Hero.** Eyebrow "ADE Computer · early preview". Headline: "People lead. Agents do the work. Every result is
-  verified." Sub-line: "Your self-improving AI delivery team, in a computer you control. Done only when the tests
-  pass." Buttons: "Ask for an early preview" and "See how it works". Three ticks: "Runs on machines you control",
+  verified." Sub-line: "Self-improving AI delivery for product engineers, in a computer you control. Done only when
+  the tests pass." Buttons: "Ask for an early preview" and "See how it works". Three ticks: "Runs on machines you control",
   "Open source tools, MIT", "macOS and Ubuntu". Then one line, each maker's logo before its name: "Works with frontier
   models: Anthropic, DeepSeek and Google." (story W-version-c-fit: the partner badge is gone from the home page;
   story W-logos: the logos).

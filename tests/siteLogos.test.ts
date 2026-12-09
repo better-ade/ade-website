@@ -5,14 +5,15 @@ import { JSDOM } from "jsdom";
 import { SITE, readBuilt, readSite } from "./paths";
 
 /**
- * Story W-logos: the hero says "Your self-improving AI delivery team", and the models line and the channel cards show
+ * Story W-logos: the hero says "Self-improving AI delivery", and the models line and the channel cards show
  * each maker's logo, drawn inline (the page's CSP blocks inline styles, so the marks use attributes only).
  */
 const home = new JSDOM(readBuilt("index.html")).window.document;
 const css = readSite("assets/css/site.css");
 const messaging = readFileSync(resolve(__dirname, "../docs/messaging.md"), "utf8");
 const said = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
-const SUB = "Your self-improving AI delivery team, in a computer you control. Done only when the tests pass.";
+const SUB = "Self-improving AI delivery for product engineers, in a computer you control. Done only when the tests pass.";
+const TITLE = "ADE: AI-native delivery environment for product engineers";
 const LOGOS = join(SITE, "_includes/logos");
 
 describe("logos_tagline", () => {
@@ -20,6 +21,12 @@ describe("logos_tagline", () => {
     expect(said(home.querySelector("#top .vc-sub"))).toBe(SUB);
     expect(home.querySelector('meta[name="description"]')?.getAttribute("content")).toContain(SUB);
     expect(messaging.replace(/\s+/g, " ")).toContain(`Sub-line: "${SUB}"`);
+  });
+
+  it("the page title names product engineers, as docs/messaging.md does (owner, 2026-12-10)", () => {
+    expect(said(home.querySelector("title"))).toBe(TITLE);
+    expect(home.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(TITLE);
+    expect(messaging.replace(/\s+/g, " ")).toContain(`**Page title.** "${TITLE}"`);
   });
 });
 
