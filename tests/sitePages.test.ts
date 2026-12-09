@@ -163,6 +163,13 @@ describe("the home page leads with ADE Computer", () => {
     }
   });
 
+  // Story W-home-dec9: the image carries the ADE terminal and the Brave browser (ADE Computer v0.1.5).
+  it("get_started_computer: Get started's ADE Computer line names the ADE terminal and a browser", () => {
+    const start = CONTENT.find((p) => p.path === "get-started/index.html")!.doc;
+    const inside = [...start.querySelectorAll("main li")].map((li) => (li.textContent ?? "").replace(/\s+/g, " ")).find((t) => /ADE Computer/.test(t))!;
+    expect(inside).toContain("Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools, per project or per task.");
+  });
+
   // The button itself, and the email it opens, are held in tests/sitePreview.test.ts.
   it("the issue form the button falls back to exists, and Get started links it with the note that an issue is public", () => {
     expect(existsSync(join(BUILT, "..", PREVIEW_FORM))).toBe(true);

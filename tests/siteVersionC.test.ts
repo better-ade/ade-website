@@ -751,3 +751,39 @@ describe("fit_numbers", () => {
     }, 60_000);
   }
 });
+
+/**
+ * Story W-home-dec9: the home page names what shipped. The ADE terminal card adds the Changes panel and the pull
+ * request viewer (ade-terminal v0.32.0) and both Linux builds (v0.34.0); "Available now" adds Google Drive, a ready
+ * ade-skills recipe. Each line is said as docs/messaging.md gives it.
+ */
+const TERMINAL_CHECKS = [
+  "Claude Code, Codex or any CLI agent, in tabs and split panes", "A fleet view with each agent's real cost",
+  "A prompt scratchpad that survives a crash", "Keys in your OS keychain, never synced",
+  "Each session's edits and pull request, beside it",
+];
+const TERMINAL_FOOT = "macOS and Linux (x64 and arm64) · free, no account, no telemetry";
+
+describe("home_terminal_card", () => {
+  it("the ADE terminal card lists each session's edits and pull request, and its foot names x64 and arm64", () => {
+    const card = [...home.querySelectorAll("#apps .vc-app")].find((a) => said(a.querySelector("h3")) === "ADE terminal")!;
+    expect(card).toBeTruthy();
+    expect(texts(".vc-checks li", card)).toEqual(TERMINAL_CHECKS);
+    expect(said(card.querySelector(".vc-app-foot > span:first-child"))).toBe(TERMINAL_FOOT);
+    for (const s of [TERMINAL_CHECKS.join("; "), TERMINAL_FOOT]) expect(plain(messaging), s).toContain(s);
+  });
+});
+
+describe("home_available_now", () => {
+  it("Available now names Google Drive, a ready ade-skills recipe, and the numbers row keeps its three trackers", () => {
+    const card = [...home.querySelectorAll("#verified .vc-list")].find((c) => said(c.querySelector("h3")) === "Available now")!;
+    expect(card).toBeTruthy();
+    expect(texts("li", card)).toContain("ClickUp, Jira, Linear, Google Drive.");
+    expect(plain(messaging)).toContain("ClickUp, Jira, Linear, Google Drive. Your own Telegram bot, locked to you.");
+    const recipe = JSON.parse(readRepo("skills", "plugins/guard/connectors/google-drive.json"));
+    expect(recipe.title).toBe("Google Drive");
+    expect(recipe.state).toBe("ready");
+    // Google Drive is not a tracker: the numbers row still counts three.
+    expect(texts("#product .vc-num")).toContain("3 trackers: ClickUp, Jira, Linear");
+  });
+});

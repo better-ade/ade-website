@@ -158,8 +158,8 @@ shops doing client work. The words below are the page's, word for word; the page
 - **03 · Every result is verified.** "Done means the tests passed." "A reviewer runs them, never the builder."
   Ticket (Small, with a risk level.), Build (Failing test first.), Review (As deep as the risk.), Verified (The
   reviewer runs the tests.), Done (Green only.)
-  - "Available now": Guided setup, each step checked. A model per role. Client hubs: Claude, or Gemini with the
-    client's yes. ClickUp, Jira, Linear. Your own Telegram bot, locked to you.
+  - "Available now": Guided setup, each step checked. A model per role. ClickUp, Jira, Linear, Google Drive.
+    Your own Telegram bot, locked to you.
   - "Every change leaves a record": A journal of each session. Decisions kept where every agent reads them. Commits
     that carry the real test output.
 - **The apps.** "The app and the command." "Run your agents in the ADE desktop app, or bring ADE to any terminal with
@@ -167,8 +167,9 @@ shops doing client work. The words below are the page's, word for word; the page
   - Desktop app, "ADE terminal": A fast desktop terminal built around Claude Code. See every agent at once. The
     screenshot (caption: "The app itself: split panes, a live preview, and the scratchpad below."). Claude Code, Codex
     or any CLI agent, in tabs and split panes; A fleet view with each agent’s real cost; A prompt scratchpad that
-    survives a crash; Keys in your OS keychain, never synced. `curl -fsSL https://ade.ardata.tech/install.sh | bash`.
-    "macOS and Linux · free, no account, no telemetry". Download, Source.
+    survives a crash; Keys in your OS keychain, never synced; Each session’s edits and pull request, beside it.
+    `curl -fsSL https://ade.ardata.tech/install.sh | bash`. "macOS and Linux (x64 and arm64) · free, no account, no
+    telemetry". Download, Source.
   - Command line, "ade": One command for ADE in any terminal, with or without the app. A terminal ("any terminal")
     shows `ade setup`, `ade work projects/api` and `ade web` with ade-cli's own output lines. `ade setup`: a guided
     first run, each step checked; `ade work`: start or resume a session; `ade web`: watch your agents from a browser;

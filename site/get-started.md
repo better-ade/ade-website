@@ -103,7 +103,7 @@ ade ui
 ## Then
 
 - **One ADE Computer per engagement.** A mini PC, a compute instance or a container on your own Docker, for
-  dedicated work or several contracts. Inside: an Ubuntu desktop with ADE, VS Code, a terminal and database tools,
+  dedicated work or several contracts. Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools,
   per project or per task. It is not given your home folder, keys or Docker socket, but agents inside have full
   rights: give it nothing you would not give them. The container is in early preview:
   [ask by email]({{ site.preview_url }}){: data-preview-mail=""} or [open a GitHub issue]({{ site.preview_url }}),
