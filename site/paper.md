@@ -235,7 +235,8 @@ frame; anything else is sent to a blank page. Section 8 states what remains.
 
 Since v0.32.0 each session has a live Changes panel with its edits and a read-only pull request viewer beside it, and
 comments on lines go to the agent as one prompt. Since v0.34.0 the Linux builds are x64 and arm64; saved SSH sessions
-open in a tab (v0.35.0), and slides and sheets open in the app (v0.36.0).
+open in a tab (v0.35.0), slides and sheets open in the app (v0.36.0), and saved database connections (psql, mysql or
+sqlite3) and Redis connections (redis-cli) open in a tab too (v0.37.0).
 
 ## 4. The owner's control surface
 
@@ -315,7 +316,7 @@ latest on 9 December 2026.
 | ade-method | 3 | 12 | v2.4.0 |
 | ade-agent-registry | 3 | 4 | v1.1.0 |
 | ADE Computer | 3 | 13 | v0.1.5 |
-| ade-terminal | (not counted) | 81 | v0.36.0 |
+| ade-terminal | (not counted) | 81 | v0.37.0 |
 | ade-drill | (none) | 12 | v0.1.0 |
 | **Total** | **142** | **436** | |
 
@@ -368,9 +369,9 @@ Benchmarks such as SWE-bench [5] measure whether a model can resolve a real issu
 - **Self-reported approvals.** Where ADE checks that an approval rule exists, it cannot see the moment a person clicked
   Allow; Claude Code's own prompt remains the boundary.
 - <span class="coming">Coming</span> Approval buttons on Telegram for every focus agent; pairing without slash commands;
-  `ade connect` for GitHub; saved database connections and Redis in the ADE terminal; ADE's own LLM gateway, so Claude
-  Code can run on non-Claude models; `ade install`, one command that installs everything ADE needs on a computer, with
-  `ade update` keeping the ADE terminal current and ade on npm.
+  `ade connect` for GitHub; ADE's own LLM gateway, so Claude Code can run on non-Claude models; `ade install`, one
+  command that installs everything ADE needs on a computer, with `ade update` keeping the ADE terminal current and ade
+  on npm.
 - {:.later}Later: progress commands on Telegram; per-hub keys (`ade key`, `ade vault`); ADE Computer in the cloud;
   ChatGPT as a service; a code-security plugin.
 

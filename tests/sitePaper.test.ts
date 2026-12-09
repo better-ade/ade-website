@@ -153,7 +153,7 @@ describe("what the paper says is true of the repos", () => {
     for (const [name, key] of Object.entries(repos)) expect(rows[name][3], name).toBe("v" + readRepo(key, "VERSION").trim());
     // ade-terminal (the ADE terminal) and ade-drill are counted from 20 November; neither was in the first count.
     // The release column is each repo's latest on the date the paper names (gh release view, 9 December 2026).
-    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "81", "v0.36.0"]);
+    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "81", "v0.37.0"]);
     expect(text).toContain("a release is the repository’s latest on 9 December 2026");
     expect(rows["ade-drill"].slice(1)).toEqual(["(none)", "12", "v0.1.0"]);
     // Each column's total is the sum of its rows: the first build's 142 over eight repos, kept as counted, and 436 over ten.
@@ -300,6 +300,7 @@ describe("what the paper says is true of the repos", () => {
     expect(main.querySelector("[id=\"39-the-ade-terminal-the-desktop-app\"]")).not.toBeNull();
     expect(sec).toContain("The ADE terminal (ade-terminal) is a desktop terminal for macOS and Linux built around Claude Code");
     expect(sec).toContain("Since v0.32.0 each session has a live Changes panel with its edits and a read-only pull request viewer");
+    expect(sec).toContain("and Redis connections (redis-cli) open in a tab too (v0.37.0)");
     expect(sec).toContain("the app writes no method files into a project it opens");
     expect(sec).toContain("Since v0.28.0 it opens a claude.ai artifact link in a side panel");
     expect(sec).toContain("no IPC permission names it and the app refuses any command from it");
@@ -323,8 +324,10 @@ describe("what the paper says is true of the repos", () => {
     expect(coming).toBeTruthy();
     const said = (coming.textContent ?? "").replace(/\s+/g, " ");
     expect(said).toContain("ade install, one command that installs everything ADE needs on a computer, with ade update keeping the ADE terminal current and ade on npm.");
-    // Not merged: ade-terminal DT2 (#204) and DT3, and ade-llm-gateway (siteTruth NOT_MERGED); named here under Coming.
-    expect(said).toContain("saved database connections and Redis in the ADE terminal; ADE’s own LLM gateway");
+    // Not merged: ade-llm-gateway (siteTruth NOT_MERGED); named here under Coming. Database connections and Redis
+    // shipped in ade-terminal v0.37.0 (DT2 #204, DT3 #205), so they are off this line.
+    expect(said).toContain("ade connect for GitHub; ADE’s own LLM gateway");
+    expect(said).not.toMatch(/database connections|Redis/);
     // Not shipped: ade-cli does not dispatch `install` yet (stories A46, A47, A48); when it does, this line moves.
     expect(readRepo("cli", "ade")).not.toMatch(/^\s*install\)/m);
   });
