@@ -4,7 +4,7 @@ title: "Fast and verified: delivering software with a team of AI agents"
 kicker: Technical paper
 permalink: /paper/
 description: "The ADE technical paper: the method, the architecture, the security model, and what was learned building ADE with ADE. Work is Done only when a verification command passes, run by an agent that did not build it."
-lead: "The ADE team &middot; Conceived May 2025 &middot; This edition November 2026"
+lead: "The ADE team &middot; Conceived May 2025 &middot; This edition December 2026"
 ---
 
 <p class="paper-actions"><a class="btn btn-ghost btn-small" href="{{ '/assets/ade-whitepaper.pdf' | relative_url }}">Download PDF</a></p>
@@ -17,15 +17,16 @@ lead: "The ADE team &middot; Conceived May 2025 &middot; This edition November 2
 
 ## Abstract
 
+We believe this is how software will be built: people lead, AI agents do the work, and every result is verified.
 AI coding agents now write working code quickly. What they cannot yet do on their own is tell you, reliably, that the
 work is finished. An agent that reports "done" has usually run something, and usually believes it; neither is proof.
 ADE (an AI delivery environment) is an open set of tools and working rules that let a team of AI agents deliver software
 while a person stays in control. Its central rule is simple: **work is Done only when a verification command passes, and
 that command is run by an agent other than the one that built the work.** Around that rule ADE adds roles, risk-scaled
 review, a per-project memory, separate computers, a control surface on the owner's phone, and a security model designed so agents never need a key. This paper describes the method, the architecture, the security model and what we learned
-building ADE with ADE: 142 pull requests merged across eight repositories in the first four days (as of 23 November 2026), and 320 across ten repositories from 20 to 30 November (as of 30 November 2026); all 17 adversarial reviews with a recorded verdict in the first days found at least one blocking flaw before merge.
+building ADE with ADE: 142 pull requests merged across eight repositories in the first four days (as of 23 November 2026), and 436 across ten repositories from 20 November to 9 December (as of 9 December 2026); all 17 adversarial reviews with a recorded verdict in the first days found at least one blocking flaw before merge.
 
-*ADE was conceived in May 2025; this paper reports on the system as built and released in November 2026.*
+*ADE was conceived in May 2025; this paper reports on the system as built and released in November and December 2026.*
 
 In practice, a software engineer with several projects or clients works with ADE in four steps. **You:** a hub set up
 around the engineer's persona, with roles that each own a part of the work, while approvals and Done stay out of any
@@ -92,7 +93,7 @@ on without it (ade-method 2.4.0).
 ## 3. Architecture
 
 
-ADE is made of seven parts, each in its own repository with one job (the website and the terminal app, section 3.9,
+ADE is made of eight parts, each in its own repository with one job (the website and the terminal app, section 3.9,
 are separate):
 
 | Part | Job |
@@ -100,10 +101,11 @@ are separate):
 | **ade-cli** (`ade`) | The command people type: a guided first run, the tab view, files, screenshots, the web view, projects |
 | **ade-brain** | The hub template: one hub per owner or client, holding context, memory, journal and the agents' rules |
 | **ade-method** | The rules and the BMAD workflow settings, pinned by version into every hub and project |
-| **ade-skills** | Plugins: connectors (ClickUp, Jira, Linear, Orgo), the connector recipes `ade connect` reads, and the guard |
+| **ade-skills** | Plugins: connectors (ClickUp, Jira, Linear, Google Drive, Orgo), ElevenLabs and Fish Audio for voice, the connector recipes `ade connect` reads, and the guard |
 | **ade-agent-registry** | Specialist agents (support, sysadmin and others), loaded only when a task needs one |
-| **ade-secrets** | Key storage on top of the system keychain |
-| **ADE Computer** | An isolated Ubuntu desktop image with ADE and the usual tools (early preview) |
+| **ade-secrets** | A local key store (the system keychain, pass or age) and a terminal vault; it never runs inside an agent session |
+| **ADE Computer** | An isolated Ubuntu desktop image with ADE, the ADE terminal and the usual tools (early preview) |
+| **ade-drill** | Nightly tests across the repositories |
 
 <figure class="paper-fig">
 <img src="{{ '/assets/img/paper/arch.svg' | relative_url }}" alt="Figure 1. ADE&#x27;s parts. The owner talks to the orchestrator; focus agents work one folder each; rules, skills and specialists come pinned from their own repositories; keys never leave secure storage." loading="lazy">
@@ -124,7 +126,7 @@ Its layout is deliberately plain:
 | `<folder>/ACCESS.md` | Which repositories, machines and services the folder may touch, and where each credential lives (by name) |
 | `memory/` | The memory index and the owner's confirmed preferences and corrections |
 | `journal/` | One dated file per day: what happened, by whom, and why |
-| `bin/` | The hub's own scripts: `work`, `chat`, `sessions`, `sync`, `keys`, `update`, `brain` and others |
+| `bin/` | The hub's own scripts: `work`, `chat`, `sessions`, `sync`, `keys`, `adopt`, `checkin`, `learn`, `update`, `brain` and others |
 
 Every session starts by reading its folder's state and the recent journal, and ends by updating them. A hook at
 compaction time writes the state before the conversation is summarised, so nothing in progress is lost.
@@ -138,6 +140,10 @@ half-applied, and the hub's main branch moves only by a fast-forward after the g
 an agent session: the owner runs it at a terminal, or the nightly sync runs it, and a major release or a change to
 hooks, permissions, folder settings or the list of template-owned files always waits for the owner's yes. Since
 1.1.1 a hub made before `bin/update` existed can take a release too.
+
+**A hub changes hands.** `ade hub import <url>` brings in someone's hub: `--share` joins it, `--handover` makes it
+yours, and `--clone` starts a new hub of your own from it (ade-cli 0.2.11, through ade-brain's `bin/adopt`). No secret
+is copied; keys travel as section 5 describes. A hub runs from any path on any machine (ade-brain 1.1.0).
 
 ### 3.2 Roles
 
@@ -155,12 +161,19 @@ orchestrator in `ade ui`. A focus agent sees only its folder's state and the rep
 changes code only on a branch, as a draft pull request. It carries an in-folder copy of the hub's rules and memory
 index, refreshed at every start, so it never stops at a startup question nobody can see. If it has not started within
 90 seconds, the orchestrator is told, and tells the owner.
+Every 30 minutes of work (`HUB_CHECKIN_MINUTES`) a focus agent updates its STATE.md and sends the orchestrator a
+progress note; a busy one that goes quiet is reported to the orchestrator, and through the chat to the owner
+(ade-brain 1.1.0).
 
 ### 3.4 The learning loop
 
 What the owner teaches (a correction, a preference, a rule for one folder) is captured as a pending entry, shown back in
 the morning briefing as quoted data, and only becomes part of the agents' context after the owner confirms it at a
 terminal. Entries are scanned for instruction-like content before they load, so a planted "rule" cannot steer an agent.
+Since ade-brain 1.3.0 an agent can also record what the work taught (`bin/learn work`): a note with a checked source, a
+commit or a file line, which waits, unseen, until the person confirms it; confirmed notes are not searched yet.
+`bin/brain eval` (1.2.0) runs the owner's own questions through the same search and reports hit@1, hit@5 and MRR; a
+drop is written to the journal at session end.
 
 ### 3.5 Mixed AI services
 
@@ -175,6 +188,8 @@ One container is one computer: an Ubuntu desktop served to the browser on the ow
 volume, its own network and its own desktop password, created per project or per task and optionally saved as an
 image. It is a container, not a separate machine: it reaches the internet and, on Docker Desktop, services listening on
 the host. Inside it, ADE is installed from its tagged release, checked against published checksums.
+The image (v0.1.5) also carries Claude Code, the Gemini CLI, the ADE terminal, VS Code, the Brave browser, DBeaver and
+the psql, mysql and sqlite3 clients.
 
 ### 3.7 Data flow: a request from the owner's phone
 
@@ -208,15 +223,20 @@ firewall. Docker is recommended, not needed: `bin/doctor` and `bin/setup` warn w
 install never adds the hub's user to the `docker` group, which is root-equivalent on Linux; it prints the one command
 and leaves that choice to the owner.
 
-### 3.9 Better Terminal, the desktop app
+### 3.9 The ADE terminal, the desktop app
 
-Better Terminal (ade-terminal) is a desktop terminal for macOS and Linux built around Claude Code: tabs, split panes, an
+The ADE terminal (ade-terminal) is a desktop terminal for macOS and Linux built around Claude Code: tabs, split panes, an
 editor, a browser, and live views of what each agent is doing and what it costs. It is optional: ade brings the method
 to any terminal, and the app writes no method files into a project it opens. Since v0.28.0 it opens a claude.ai
 artifact link in a side panel. The panel is a separate web view with a sign-in store of its own, and it is kept away
 from the app: no IPC permission names it and the app refuses any command from it, none of the app's scripts runs in
 it, downloads are off, and camera and microphone are denied. Only claude.ai and its sign-in pages may be its top
 frame; anything else is sent to a blank page. Section 8 states what remains.
+
+Since v0.32.0 each session has a live Changes panel with its edits and a read-only pull request viewer beside it, and
+comments on lines go to the agent as one prompt. Since v0.34.0 the Linux builds are x64 and arm64; saved SSH sessions
+open in a tab (v0.35.0), slides and sheets open in the app (v0.36.0), and saved database connections (psql, mysql or
+sqlite3) and Redis connections (redis-cli) open in a tab too (v0.37.0).
 
 ## 4. The owner's control surface
 
@@ -232,6 +252,8 @@ The owner should not have to sit at a terminal. ADE's chat channel connects the 
   address and refuses key files, links and disguised files.
 - **A read-only view.** `ade web` serves the agents' state, logs and journal on the machine itself, or only on the
   owner's private Tailscale network for a phone, with secrets hidden from every line.
+- **The plan as written.** `ade docs` lists the hub's plans and specs, newest first; `ade docs --web <doc>` opens one in
+  `ade web`'s Docs page, behind the same gate and with secrets hidden (ade-cli 0.2.16).
 
 ## 5. Security model
 
@@ -247,7 +269,7 @@ The design assumption is that an agent can be wrong, confused, or steered by con
 2. **The guard** is a hook that reads every shell command before it runs. It refuses anything that would print a
    credential (in any of the forms we could find: case changes, `${IFS}` splitting, `sh -c`, `xargs`, backticks,
    here-documents, git credential helpers), asks before writes to connected services, and lets local work run.
-3. **Connectors ask before writing.** ClickUp, Jira, Linear and Orgo are reached through the Model Context Protocol [2] and sign in through Claude Code's own OAuth [1]; their
+3. **Connectors ask before writing.** ClickUp, Jira, Linear and Orgo are reached through the Model Context Protocol [2] and sign in through Claude Code's own OAuth [1], and Google Drive through the person's own claude.ai connector; their
    plugins let agents read freely and ask before any change, and before anything that bills. `ade connect <service>`
    sets one up at the person's own terminal: it installs the guard and the service's plugin, records the service's
    name only, and prints the sign-in step the person does themselves; ade never reads, stores or prints a token.
@@ -277,25 +299,26 @@ The design assumption is that an agent can be wrong, confused, or steered by con
 
 We built ADE with its own method, in the open. The first build took four days (20 to 23 November 2026); its numbers are
 as of 23 November 2026, 14:10 UTC, and are kept here as they were counted. The second column counts the same way over a
-longer window, from 20 November to 30 November 2026, 13:03 UTC; its numbers are as of 30 November 2026. It adds the two
-repositories with pull requests merged in that window that the first count did not include: ade-terminal
-(Better Terminal, built since February 2026, with 121 pull requests merged in all; only those from 20 November are
-counted) and ade-drill (the nightly tests across the repositories, from 24 November). A count is the pull requests
-GitHub lists as merged in the window; a release is the repository's latest on 8 December 2026.
+longer window, from 20 November to 9 December 2026, 08:45 UTC; its numbers are as of 9 December 2026. It adds two
+repositories the first count did not include: ade-terminal (the ADE terminal, built since February 2026, with 176 pull
+requests merged in all; only those from 20 November are counted) and ade-drill (the nightly tests across the
+repositories, from 24 November). Two are not counted: ade-metrics (one pull request, on 8 December) and the `.github`
+repository (six). A count is the pull requests GitHub lists as merged in the window; a release is the repository's
+latest on 9 December 2026.
 
-| Repository | Merged, 20 to 23 Nov | Merged, 20 to 30 Nov | Latest release |
+| Repository | Merged, 20 to 23 Nov | Merged, 20 Nov to 9 Dec | Latest release |
 |---|---|---|---|
-| ade-cli | 56 | 102 | v0.2.22 |
-| ade-brain | 46 | 87 | v1.3.0 |
-| ade-skills | 19 | 24 | v0.14.0 |
-| ade-website | 8 | 48 | (site) |
-| ade-secrets | 4 | 5 | v0.3.1 |
-| ade-method | 3 | 9 | v2.4.0 |
+| ade-cli | 56 | 115 | v0.2.22 |
+| ade-brain | 46 | 103 | v1.3.0 |
+| ade-skills | 19 | 27 | v0.14.0 |
+| ade-website | 8 | 60 | (site) |
+| ade-secrets | 4 | 9 | v0.3.1 |
+| ade-method | 3 | 12 | v2.4.0 |
 | ade-agent-registry | 3 | 4 | v1.1.0 |
-| ADE Computer | 3 | 4 | v0.1.0 |
-| ade-terminal | (not counted) | 26 | v0.33.1 |
-| ade-drill | (none) | 11 | v0.1.0 |
-| **Total** | **142** | **320** | |
+| ADE Computer | 3 | 13 | v0.1.5 |
+| ade-terminal | (not counted) | 81 | v0.37.0 |
+| ade-drill | (none) | 12 | v0.1.0 |
+| **Total** | **142** | **436** | |
 
 The review figures below are from the first build and were not counted again: the hub's journal after 23 November
 does not record each adversarial verdict in the same form.
@@ -338,7 +361,7 @@ Benchmarks such as SWE-bench [5] measure whether a model can resolve a real issu
   past them. The guard narrows that gap; real isolation is a container (ADE Computer) or a separate account.
 - **Test strength.** The revert check of section 6 is done by hand in reviews today; making it a standard, automated step of every high-risk review is the next change to the method.
 - **A signature proves a key, not a person.** A stolen SSH key or a taken-over GitHub account still verifies; the check is against the keys GitHub publishes at the moment of receiving.
-- **The artifact viewer's residual.** The desktop framework under Better Terminal still lets a script in the viewer's
+- **The artifact viewer's residual.** The desktop framework under the ADE terminal still lets a script in the viewer's
   allowed top frame (claude.ai or a sign-in page) poll the app's channel queue, which carries terminal output, and a
   refused page runs for a moment before it is replaced. The owner accepted this on 30 November 2026; the app's contract
   for the viewer says so in full.
@@ -346,8 +369,9 @@ Benchmarks such as SWE-bench [5] measure whether a model can resolve a real issu
 - **Self-reported approvals.** Where ADE checks that an approval rule exists, it cannot see the moment a person clicked
   Allow; Claude Code's own prompt remains the boundary.
 - <span class="coming">Coming</span> Approval buttons on Telegram for every focus agent; pairing without slash commands;
-  `ade connect` for GitHub; `ade install`, one command that installs everything ADE needs on a computer, with
-  `ade update` keeping Better Terminal current and ade on npm.
+  `ade connect` for GitHub; ADE's own LLM gateway, so Claude Code can run on non-Claude models; `ade install`, one
+  command that installs everything ADE needs on a computer, with `ade update` keeping the ADE terminal current and ade
+  on npm.
 - {:.later}Later: progress commands on Telegram; per-hub keys (`ade key`, `ade vault`); ADE Computer in the cloud;
   ChatGPT as a service; a code-security plugin.
 
@@ -356,6 +380,7 @@ Benchmarks such as SWE-bench [5] measure whether a model can resolve a real issu
 Agents are fast. Making them trustworthy is mostly not about the model: it is about who decides Done, how much review a
 change gets, where keys live, and whether a person can see and stop what is happening from wherever they are. ADE puts
 those decisions in a short set of rules and a small set of tools, and tests itself by the same rules.
+We believe this is how software will be built: people lead, AI agents do the work, and every result is verified.
 
 ## References
 
