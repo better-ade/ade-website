@@ -540,6 +540,24 @@ describe("vc_mascot_place", () => {
   }
 });
 
+/* ---------- Story W-hero-gap: the hero sits close under the menu ---------- */
+
+describe("vc_hero_top_gap", () => {
+  for (const engine of ENGINES) {
+    it(`${engine}: at 1440, 1280, 900 and 390 the hero's label starts 24 to 48px under the menu`, async () => {
+      for (const width of [1440, 1280, 900, 390]) {
+        const page = await open(engine, { width, scheme: "light", reduce: true });
+        const gap = await page.evaluate(() =>
+          document.querySelector("#top .vc-pill-label")!.getBoundingClientRect().top -
+          document.querySelector("header.vc-header")!.getBoundingClientRect().bottom);
+        expect(gap, `${width}px`).toBeGreaterThanOrEqual(24);
+        expect(gap, `${width}px`).toBeLessThanOrEqual(48);
+        await page.context().close();
+      }
+    }, 90_000);
+  }
+});
+
 /* ---------- Story W-version-c-fit: the home page fits, links the paper, and names its models ---------- */
 
 const MODELS = "Works with frontier models: Anthropic, DeepSeek and Google.";

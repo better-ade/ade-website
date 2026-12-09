@@ -1139,7 +1139,7 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 
 /* Hero */
 .vc-hero { position: relative; overflow: hidden; }
-.vc-hero-grid { position: relative; padding-top: 88px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 170px 48px; }
+.vc-hero-grid { position: relative; padding-top: 36px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 170px 48px; }
 .vc .vc-hcopy { flex: 1 1 460px; min-width: 0; max-width: none; margin: 0; text-align: left; display: flex; flex-direction: column; gap: 22px; }
 .vc-pill-label {
   display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--vc-line);
@@ -1167,7 +1167,7 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-brand .logo { display: inline-block; height: 14px; width: auto; margin-right: 5px; vertical-align: -2px; }
 
 /* The live ADE Computer */
-.vc-live { flex: 1 1 480px; min-width: 0; position: relative; padding: 34px 26px 72px; }
+.vc-live { flex: 1 1 480px; align-self: flex-end; min-width: 0; position: relative; padding: 34px 26px 72px; }
 .vc-orbit { position: absolute; left: 50%; top: 50%; margin: -300px 0 0 -300px; z-index: 0; pointer-events: none; }
 .vc-orbit [stroke="#DCD9CF"] { stroke: var(--vc-line-2); }
 .vc-orbit [stroke="#E3E1DA"] { stroke: var(--vc-line); }
