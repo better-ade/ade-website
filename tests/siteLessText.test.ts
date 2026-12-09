@@ -6,6 +6,9 @@ import { parse, readBuilt, readRepo } from "./paths";
  * 540 for the 19 product names of the "Shipped with ADE" grid (owner, 2026-11-30). Story W-version-c replaced the page
  * with the Version C mockup, whose words the owner approved (2026-12-06: "use what the mock has"): about 990 words,
  * so the cap was 1,000. Story W-docker-best adds the owner's "Works best with Docker" (2026-12-08): the cap is 1,005.
+ * Story W-home-dec9 (home_word_cap) adds the terminal card's new line and Google Drive within the same cap: it cuts
+ * "Client hubs: Claude, or Gemini with the client's yes." from Available now, which Security and Cost still say (owner
+ * pick A, 2026-12-09).
  * Its sections are held in tests/siteVersionC.test.ts.
  */
 const home = parse(readBuilt("index.html"));
