@@ -131,7 +131,7 @@ shops doing client work. The words below are the page's, word for word; the page
 - **01 · People lead.** "You own the judgment." "Set it up once per customer. Then lead from anywhere."
   - "Pick a persona": Tech lead, staff engineer, fractional CTO and 10 more, or your own.
   - "Give it access": Your repos, trackers and AI services, per hub.
-  - "One persona per customer": Its own hub, a focus agent per project. Customers never mix.
+  - "One persona per customer": Its own hub, a focus agent per project.
   - "Run it anywhere": Your terminal at the desk, a chat app on the phone.
   - "Pick your role": "Same tool, four ways to work." Who you are, four steps each:
     - Small agency: One hub per client (Code, rules and keys kept apart.); Tickets to agents (ade dispatch starts low
