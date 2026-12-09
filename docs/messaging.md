@@ -131,7 +131,7 @@ shops doing client work. The words below are the page's, word for word; the page
 - **01 · People lead.** "You own the judgment." "Set it up once per customer. Then lead from anywhere."
   - "Pick a persona": Tech lead, staff engineer, fractional CTO and 10 more, or your own.
   - "Give it access": Your repos, trackers and AI services, per hub.
-  - "One hub per customer": A focus agent per project. Customers never mix.
+  - "One persona per customer": Its own hub, a focus agent per project.
   - "Run it anywhere": Your terminal at the desk, a chat app on the phone.
   - "Pick your role": "Same tool, four ways to work." Who you are, four steps each:
     - Small agency: One hub per client (Code, rules and keys kept apart.); Tickets to agents (ade dispatch starts low
@@ -282,8 +282,8 @@ The footer says "ADE · open source, MIT licensed" and, beside it, "From the Eng
 
 - **Who pays for the AI models?** You do, directly: your own Claude account, or your own API key with each AI service
   you choose. ADE is free and open source, under the MIT license.
-- **What is a hub?** One git repository per owner or per client, made from ade-brain. It holds each project's context,
-  the memory, the journal and the agents' rules. Your code stays in its own repos.
+- **What is a hub?** Your persona's store: one git repository per owner or per client, made from ade-brain. It holds
+  the memory, the journal, the agents' rules and each project's context. Your code stays in its own repos.
 - **Where do my prompts go?** Only to the AI services you choose. ADE runs no server and collects nothing. Telegram
   messages pass through Telegram.
 

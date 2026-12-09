@@ -50,7 +50,7 @@ const SECTIONS: [string, string][] = [
   ["footer.vc-footer", ""],
 ];
 const H3S = [
-  "Pick a persona", "Give it access", "One hub per customer", "Run it anywhere", "Pick your role",
+  "Pick a persona", "Give it access", "One persona per customer", "Run it anywhere", "Pick your role",
   "A clear prompt", "Deep work", "ade dispatch", "A second opinion",
   "Every hub, one page", "Watch the agent's browser", "It learns how you work",
   "Available now", "Every change leaves a record", "ADE terminal", "ade",

@@ -114,7 +114,8 @@ are separate):
 
 ### 3.1 The hub
 
-A hub is a git repository made from the ade-brain template, one per owner or per client so that context never mixes.
+A hub is the persona's store: a git repository made from the ade-brain template that keeps the persona's rules and memory
+and the state of each project it takes on, one per owner or per client so that context never mixes.
 Its layout is deliberately plain:
 
 | Path | What it holds |

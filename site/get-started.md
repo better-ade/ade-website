@@ -27,7 +27,7 @@ ade setup
   ([changelog]({{ site.cli_repo }}/blob/main/CHANGELOG.md)). `ade update` upgrades; `ade help` lists every command.
 - `ade setup` walks seven checked steps: Claude Code, Claude, GitHub, your hub, your tools (optional), your first project,
   Telegram (optional). Rerun to resume.
-- Your hub is one git repo per owner or client: context, memory, journal and the agents' rules. Your code stays in its own repos.
+- Your hub is your persona's store, one git repo per owner or client: its rules, memory and journal, and each project's context. Your code stays in its own repos.
 - `ade hub new` asks for your persona, one of 13 personas, like <span data-persona>Staff Software Engineer</span>,
   <span data-persona>Tech Lead</span> or <span data-persona>Fractional CTO</span>, your client and your name.
 - The team: 4 core roles from ade-method: product, architect, developer, reviewer. 10 specialists load when needed;
