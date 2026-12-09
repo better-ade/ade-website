@@ -21,6 +21,6 @@
   job: "A local key store and terminal vault that refuses to run inside an agent session."
   release: ade_secrets
 - name: ade-terminal
-  job: "Better Terminal, the desktop app: agent status in each tab, a command guard, and <code>ade open</code>."
+  job: "The ADE terminal, the desktop app: agent status in each tab, the edits and pull request beside each session, a command guard, and <code>ade open</code>."
 - name: ade-website
 - name: .github

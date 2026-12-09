@@ -5,7 +5,7 @@ import { REPOS, parse, readBuilt, readRepo, readSite } from "./paths";
 
 /**
  * Get started says what ships today (docs/stories/W-guide-refresh.md): the seven set-up steps, no BMAD settings,
- * Better Terminal, the paste guard, one Telegram bot per hub, `ade docs`, `ade keys` and the mouse in `ade ui`.
+ * the ADE terminal, the paste guard, one Telegram bot per hub, `ade docs`, `ade keys` and the mouse in `ade ui`.
  * Each claim is held to ade-cli's or ade-brain's main.
  */
 const start = parse(readBuilt("get-started/index.html"));
@@ -58,9 +58,9 @@ describe("Get started says what ships today", () => {
     expect(ships()).toContain(`ade-method (v${version}): The rules every agent works by and the four core roles.`);
   });
 
-  it("terminal_ships: ade-terminal is Better Terminal, with no Frozen state", () => {
+  it("terminal_ships: ade-terminal is the ADE terminal, with no Frozen state", () => {
     const line = ships().find((t) => t.startsWith("ade-terminal"))!;
-    expect(line).toBe("ade-terminal: Better Terminal, the desktop app: agent status in each tab, a command guard, and ade open.");
+    expect(line).toBe("ade-terminal: The ADE terminal, the desktop app: agent status in each tab, the edits and pull request beside each session, a command guard, and ade open.");
     expect(flat(start.body)).not.toMatch(/Frozen/);
     expect(dispatched().has("open")).toBe(true);
   });

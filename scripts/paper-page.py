@@ -30,7 +30,7 @@ title: "Fast and verified: delivering software with a team of AI agents"
 kicker: Technical paper
 permalink: /paper/
 description: "The ADE technical paper: the method, the architecture, the security model, and what was learned building ADE with ADE. Work is Done only when a verification command passes, run by an agent that did not build it."
-lead: "The ADE team &middot; Conceived May 2025 &middot; This edition November 2026"
+lead: "The ADE team &middot; Conceived May 2025 &middot; This edition December 2026"
 ---
 
 <p class="paper-actions"><a class="btn btn-ghost btn-small" href="{{ '/assets/ade-whitepaper.pdf' | relative_url }}">Download PDF</a></p>
@@ -45,7 +45,7 @@ lead: "The ADE team &middot; Conceived May 2025 &middot; This edition November 2
 
 HEAD = """# Fast and verified: delivering software with a team of AI agents
 
-*The ADE team · Conceived May 2025 · This edition November 2026*
+*The ADE team · Conceived May 2025 · This edition December 2026*
 
 """
 
@@ -63,12 +63,14 @@ CHANGES = [
      'as buttons on the phone <span class="coming">Coming</span>)'),
     # Section 8's last item, as the site says it: what is next carries the Coming label; the rest is one "Later:" line.
     ("- **Coming:** approval buttons and progress commands on Telegram for every focus agent; pairing without slash commands;\n"
-     "  per-hub keys (`ade key`, `ade vault`); `ade connect` for GitHub; `ade install`, one command that installs everything\n"
-     "  ADE needs on a computer, with `ade update` keeping Better Terminal current and ade on npm; ADE Computer in the cloud;\n"
-     "  ChatGPT as a service; a code-security plugin.",
+     "  per-hub keys (`ade key`, `ade vault`); `ade connect` for GitHub; saved database connections and Redis in the ADE\n"
+     "  terminal; ADE's own LLM gateway, so Claude Code can run on non-Claude models; `ade install`, one command that installs\n"
+     "  everything ADE needs on a computer, with `ade update` keeping the ADE terminal current and ade on npm; ADE Computer in\n"
+     "  the cloud; ChatGPT as a service; a code-security plugin.",
      '- <span class="coming">Coming</span> Approval buttons on Telegram for every focus agent; pairing without slash commands;\n'
-     "  `ade connect` for GitHub; `ade install`, one command that installs everything ADE needs on a computer, with\n"
-     "  `ade update` keeping Better Terminal current and ade on npm.\n"
+     "  `ade connect` for GitHub; saved database connections and Redis in the ADE terminal; ADE's own LLM gateway, so Claude\n"
+     "  Code can run on non-Claude models; `ade install`, one command that installs everything ADE needs on a computer, with\n"
+     "  `ade update` keeping the ADE terminal current and ade on npm.\n"
      "- {:.later}Later: progress commands on Telegram; per-hub keys (`ade key`, `ade vault`); ADE Computer in the cloud;\n"
      "  ChatGPT as a service; a code-security plugin."),
 ]

@@ -234,6 +234,11 @@ const NOT_MERGED: [string, RegExp][] = [
   ["the agent's browser on the desktop (ade-brain story V6)", /\bagent's browser\b|\bopens on the desktop\b/i],
   // The hosted ADE Computer. The home page names it with a Coming label; elsewhere ADE Computer in the cloud stays Later.
   ["the hosted ADE Computer (ADE Computer in the cloud)", /\bADE Computer cloud\b|\bhosted\b/i],
+  // ade-terminal stories DT2 (#204, open) and DT3: saved database connections and Redis are not merged.
+  ["database connections in the ADE terminal (ade-terminal DT2)", /\bdatabase connections?\b/i],
+  ["Redis in the ADE terminal (ade-terminal DT3)", /\bRedis\b/i],
+  // ade-llm-gateway holds no code yet (a LICENSE only).
+  ["ADE's own LLM gateway (ade-llm-gateway)", /\bgateway\b|ade-llm-gateway/i],
 ];
 /** What the site keeps under Coming: each is named on the home page, with its label. */
 const NEXT = ["approval buttons for focus agents", "Telegram pairing without typing commands", "the connectors beyond ClickUp, Jira and Linear (held recipes in ade-skills)"];
