@@ -158,7 +158,7 @@ describe("the home page leads with ADE Computer", () => {
     // What is inside it is on Get started.
     const start = CONTENT.find((p) => p.path === "get-started/index.html")!.doc;
     const inside = [...start.querySelectorAll("main li")].map((li) => (li.textContent ?? "").replace(/\s+/g, " ")).find((t) => /ADE Computer/.test(t))!;
-    for (const word of ["Ubuntu desktop", "VS Code", "terminal", "database tools", "per project or per task", "your own Docker"]) {
+    for (const word of ["Ubuntu desktop", "VS Code", "terminal", "database tools", "all of the engagement’s projects", "your own Docker"]) {
       expect(inside, word).toContain(word);
     }
   });
@@ -167,7 +167,18 @@ describe("the home page leads with ADE Computer", () => {
   it("get_started_computer: Get started's ADE Computer line names the ADE terminal and a browser", () => {
     const start = CONTENT.find((p) => p.path === "get-started/index.html")!.doc;
     const inside = [...start.querySelectorAll("main li")].map((li) => (li.textContent ?? "").replace(/\s+/g, " ")).find((t) => /ADE Computer/.test(t))!;
-    expect(inside).toContain("Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools, per project or per task.");
+    expect(inside).toContain("Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools. One computer holds all of the engagement’s projects.");
+  });
+
+  // Story W-computer-per-engagement: one ADE Computer holds an engagement's projects, not one computer per project.
+  it("computer_per_engagement: no page and not the preview issue form says a computer is per project or per task", () => {
+    for (const page of CONTENT) {
+      const text = (page.doc.body?.textContent ?? "").replace(/\s+/g, " ");
+      expect(text, page.path).not.toContain("per project or per task");
+    }
+    const form = readFileSync(join(BUILT, "..", PREVIEW_FORM), "utf8").replace(/\s+/g, " ");
+    expect(form).not.toContain("per project or per task");
+    expect(form).toContain("one per engagement, holding all of its projects");
   });
 
   // The button itself, and the email it opens, are held in tests/sitePreview.test.ts.

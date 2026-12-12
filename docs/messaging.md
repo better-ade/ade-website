@@ -59,7 +59,7 @@ Alternates:
 ## ADE Computer (the home page leads with it)
 
 - **What it is.** An isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools already installed. One
-  per project or per task, on your own Docker today. You watch its desktop in your browser, on your own machine only.
+  per engagement, holding all of its projects, on your own Docker today. You watch its desktop in your browser, on your own machine only.
 - **Early preview.** The image and its launcher are not public yet. The home page's first button is **Ask for an
   early preview**: it opens an email to the preview address (the mailbox "preview" at ardata.tech), with the subject
   "ADE Computer early preview" and a short body asking what they would use it for, their team size and their

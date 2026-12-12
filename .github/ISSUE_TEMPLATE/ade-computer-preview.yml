@@ -9,7 +9,7 @@ body:
         customer or company name you would not publish, no address or phone number.
 
         ADE Computer is an isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools, one per
-        project or per task, on your own Docker. It is in early preview and not public yet.
+        engagement, holding all of its projects, on your own Docker. It is in early preview and not public yet.
   - type: textarea
     id: use
     attributes:
