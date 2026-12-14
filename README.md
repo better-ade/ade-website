@@ -52,8 +52,7 @@ in. This repo is the site that describes them.
     motion nothing moves and each element shows its last frame; at 1280 and 390px, light and dark, nothing
     overflows, no text is under 13px and contrast is at least 4.5:1. The old hero, persona and scenario parts are gone.
     Story W-version-c-fit (the `fit_*` tests): the menu and footer link the paper; no partner badge; the hero's models
-    line; the numbers row's four counts and Self-improving; the Inside ADE diagram fits its figure at 1040px and up
-    (text 11px or more) and shows a stacked HTML version below that; no sideways scroll from 360 to 1440px.
+    line; the numbers row's four counts and Self-improving; no sideways scroll from 360 to 1440px.
     Story W-simple (the `simple_*` tests): each truth once, one short sentence under a heading, and two real pictures
     of an ADE Computer.
   - `siteServices`: "Mix AI services per role", the section under the hero. A card for

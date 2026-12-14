@@ -9,7 +9,7 @@ import { parse, readBuilt, readRepo } from "./paths";
  * Story W-home-dec9 (home_word_cap) adds the terminal card's new line and Google Drive within the same cap: it cuts
  * "Client hubs: Claude, or Gemini with the client's yes." from Available now, which Security and Cost still say (owner
  * pick A, 2026-12-09).
- * Story W-simple (owner, 2026-12-14: "simplify", "less wording") says each thing once: the cap is 620.
+ * Story W-simple (owner, 2026-12-14: "simplify", "less wording") says each thing once: the cap is 600.
  * Its sections are held in tests/siteVersionC.test.ts.
  */
 const home = parse(readBuilt("index.html"));
@@ -21,18 +21,16 @@ const flat = (el: Element | null) => plain(el?.textContent ?? "");
 /**
  * The words a visitor sees on the home page: the text of <main>, without scripts, styles and drawings (inline SVG,
  * whose labels are pictures, not copy), and without anything hidden.
- * The Inside ADE diagram's stacked version (.vc-ds, story W-version-c-fit) is that drawing again in HTML, shown in the
- * SVG's place on narrow screens, so it counts as the drawing does.
  */
 function visibleWords(doc: Document): number {
   const main = doc.querySelector("main")!.cloneNode(true) as Element;
-  for (const e of main.querySelectorAll("script, style, template, svg, .vc-ds, [hidden]")) e.remove();
+  for (const e of main.querySelectorAll("script, style, template, svg, [hidden]")) e.remove();
   return (main.textContent ?? "").match(/\S+/g)?.length ?? 0;
 }
 
 describe("home_word_count", () => {
-  it("the visible home page text is 620 words or fewer", () => {
-    expect(visibleWords(home)).toBeLessThanOrEqual(620);
+  it("the visible home page text is 600 words or fewer", () => {
+    expect(visibleWords(home)).toBeLessThanOrEqual(600);
   });
 });
 

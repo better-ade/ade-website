@@ -109,24 +109,12 @@ section is a headline, at most one sentence, and the thing itself. A truth that 
   tests passed. Around it: the seal "VERIFIED · TESTS DECIDE DONE"; the Telegram note "Telegram · your bot" "now"
   "Ticket 42 is Done" "4 tests pass, with proof". A picture of a computer never shows a real project, a name or a key.
 - **The ADE agent.** The logo as a mascot on the window: the hexagon, its three corner nodes, the `>_` prompt as its
-  mouth, and two eyes. Its bubble says "Planning…", "Building…", "Tests passed ✓". The lead agent in the Inside ADE
-  diagram has the same eyes. CSS only.
+  mouth, and two eyes. Its bubble says "Planning…", "Building…", "Tests passed ✓". CSS only.
 - **Runs on.** Mini PCs, Raspberry Pi, Laptops, Desktop computers, ADE Computer cloud (Coming).
 - **Numbers.** "30+ projects delivered with ADE"; "13 personas, ready to use"; "3 AI providers, chosen per role"; "3
   trackers: ClickUp, Jira, Linear"; then a word in the number's place: "Self-improving" "learns from your corrections,
   with your OK" (ade-brain's `bin/learn`: rules from the person's corrections, each loaded only once they confirm it).
   Story W-version-c-fit replaced the keys number.
-- **Inside ADE.** "One lead agent, everything it needs." "It remembers, plans, builds and reports back, inside a
-  method that accepts only passing tests." The diagram: You (the engineer, leads, decides) asks and approves through
-  Channels (Terminal, Telegram; Slack · Discord · Teams Coming); Your lead agent (a persona you pick) with its BRAIN
-  (Journal of every session, Decisions and project state, Rules from your corrections, A morning briefing), A focus
-  agent per project, A second opinion, read-only; it uses Skills (Plan, stories, build, review; 13 personas, or your
-  own), acts with Capabilities (Repos, trackers, a browser; Claude, DeepSeek or Gemini; Keys from secure storage),
-  works Tasks (Tickets with a risk level; One agent per ticket; High risk waits for your yes), inside THE ADE METHOD
-  ("Plan → build, test first → verify. Done only when the tests pass."), and brings back "Done, with proof"; You
-  deliver it to the Customer (your client). The diagram fits its frame and never scrolls sideways; on a narrow screen
-  the same boxes and words stack top to bottom: You, Channels, the lead agent with its Brain, Skills, Capabilities and
-  Tasks inside the method, "Done, with proof" back to You, and delivery to the Customer.
 - **01 · People lead.** "You own the judgment." "Set it up once per customer, then lead from anywhere."
   - "Pick a persona": Tech lead, staff engineer, fractional CTO and 10 more, or your own.
   - "Give it access": Your repos, ClickUp, Jira, Linear, Google Drive.
@@ -176,7 +164,7 @@ section is a headline, at most one sentence, and the thing itself. A truth that 
 
 - The site is three pages: the home page, **Get started** and the **technical paper**.
 - **The home page** is the Version C page above, in its order: announcement, menu, hero with the ADE
-  Computer's picture, Runs on, numbers, Inside ADE, the three acts, the apps, channels, security, what it takes, the
+  Computer's picture, Runs on, numbers, the three acts, the apps, channels, security, what it takes, the
   close and its footer. Everything else is on Get started.
 - **Get started** is numbered steps, one command each, then the ADE Computer, the verification commands and what
   ships. The guide, the Repos page

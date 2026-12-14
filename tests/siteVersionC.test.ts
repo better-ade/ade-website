@@ -37,7 +37,6 @@ const SECTIONS: [string, string][] = [
   ["header.vc-header", ""],
   ["main > section#top", "People lead. Agents do the work. Every result is verified."],
   ["main > section#product", ""],
-  ["main > section#copilot", "One lead agent, everything it needs."],
   ["main > section#how", "You own the judgment."],
   ["main > section#computer", "One ADE Computer per engagement."],
   ["main > section#verified", "Done means the tests passed."],
@@ -78,7 +77,7 @@ describe("vc_sections", () => {
       "3 trackers: ClickUp, Jira, Linear", "Self-improving learns from your corrections, with your OK",
     ]);
     expect(texts(".vc-eyebrow")).toEqual([
-      "ADE Computer · early preview", "Inside ADE", "01 · People lead", "02 · Agents do the work",
+      "ADE Computer · early preview", "01 · People lead", "02 · Agents do the work",
       "03 · Every result is verified", "The apps", "Channels", "Security and governance",
     ]);
     expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Channels", "Paper", "GitHub", "Ask for a preview"]);
@@ -94,7 +93,7 @@ describe("vc_sections", () => {
 
   // Story W-simple: one short sentence under a heading, and each truth once.
   it("simple_once: what repeated is gone, and the client data line is said once", () => {
-    for (const gone of [".vc-works", ".vc-pick", ".vc-steps", ".vc-list", ".vc-card", ".mq"]) {
+    for (const gone of [".vc-works", ".vc-pick", ".vc-steps", ".vc-list", ".vc-card", ".mq", "#copilot", ".vc-fig"]) {
       expect(home.querySelector(gone), gone).toBeNull();
       expect(css, gone).not.toMatch(new RegExp(gone.replace(".", "\\.") + "(?![\\w-])"));
       expect(js, gone).not.toMatch(new RegExp(gone.replace(".", "\\.") + "(?![\\w-])"));
@@ -254,9 +253,6 @@ describe("vc_mascot", () => {
     expect(svg.querySelector("rect.mcur")).not.toBeNull();
     expect(svg.querySelector("circle.mring")).not.toBeNull();
     expect(texts(".mascot .mw")).toEqual(["Planning…", "Building…", "Tests passed ✓"]);
-    // The lead agent in the Inside ADE diagram has the same eyes.
-    expect(home.querySelectorAll("#copilot svg g.meyes2 rect").length).toBe(2);
-    expect(home.querySelector("#copilot svg rect.mcur")).not.toBeNull();
   });
 
   it("CSS keyframes make it float, blink, pulse its nodes in turn, blink the cursor and cross-fade the bubble", () => {
@@ -339,8 +335,8 @@ async function open(engine: string, { width, scheme, reduce }: Opts): Promise<Pa
   return page;
 }
 
-/** Elements meant to stay unseen once nothing moves (a pulse ring, the packets, the earlier status lines and words). */
-const STILL_HIDDEN = ".mring, .pk, .st:not(.stl), .mw1, .mw2, .msh";
+/** Elements meant to stay unseen once nothing moves (a pulse ring and the bubble's earlier words). */
+const STILL_HIDDEN = ".mring, .mw1, .mw2, .msh";
 
 describe("vc_motion", () => {
   it("site.js draws no animation: every animation on the page is CSS", () => {
@@ -377,7 +373,7 @@ describe("vc_motion", () => {
         const word = [...document.querySelectorAll(".mascot .mw")].filter((e) => getComputedStyle(e).opacity === "1").map((e) => e.textContent);
         return {
           animations: document.getAnimations().length, moving, notShown, word,
-          mring: op(".mring"), shown: op(".pop, .dl, .stl"),
+          mring: op(".mring"),
         };
       }, { marks: live.marks, hidden: STILL_HIDDEN });
       expect(r.animations).toBe(0);
@@ -385,7 +381,6 @@ describe("vc_motion", () => {
       expect(r.notShown).toEqual([]);
       expect(r.word).toEqual(["Tests passed ✓"]);
       expect(r.mring.every((o) => o === "0")).toBe(true);
-      expect(r.shown.every((o) => o === "1")).toBe(true);
       await still.context().close();
     }, 60_000);
   }
@@ -610,98 +605,6 @@ describe("fit_models", () => {
     expect(said(hero).split(MODELS).length).toBe(2);
     expect(plain(messaging)).toContain(MODELS);
   });
-});
-
-describe("fit_dia_wide", () => {
-  for (const engine of ENGINES) {
-    it(`${engine}: at 1280 and 1440 the diagram fits its figure, with no sideways scroll and text at 11px or more`, async () => {
-      for (const width of [1280, 1440]) {
-        const page = await open(engine, { width, scheme: "light", reduce: true });
-        const r = await page.evaluate(() => {
-          const fig = document.querySelector("#copilot figure")!;
-          const svg = fig.querySelector("svg.vc-dia") as SVGSVGElement;
-          const stack = fig.querySelector(".vc-ds");
-          const f = fig.getBoundingClientRect();
-          const s = svg.getBoundingClientRect();
-          const method = svg.querySelector("rect[stroke-dasharray]")!.getBoundingClientRect();
-          const scrolls = [fig, ...fig.querySelectorAll("*")].filter((e) => e instanceof HTMLElement && e.scrollWidth > e.clientWidth)
-            .map((e) => `${e.tagName}.${e.className}`);
-          // Each text's size on screen: its font size times the scale the SVG is drawn at.
-          const min = Math.min(...[...svg.querySelectorAll("text")].map((t) => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM()!.a));
-          return {
-            scrolls,
-            inside: s.width > 0 && s.left >= f.left - 0.5 && s.right <= f.right + 0.5,
-            methodInside: method.right <= f.right + 0.5,
-            min,
-            stackShown: !!stack && stack.getClientRects().length > 0,
-          };
-        });
-        expect(r.scrolls, `${width}px`).toEqual([]);
-        expect(r.inside, `${width}px`).toBe(true);
-        expect(r.methodInside, `${width}px`).toBe(true);
-        expect(r.min, `${width}px`).toBeGreaterThanOrEqual(11);
-        expect(r.stackShown, `${width}px`).toBe(false);
-        await page.context().close();
-      }
-    }, 60_000);
-  }
-});
-
-/** The wide diagram's box titles; the stacked version holds each (case aside: the drawing sets some in capitals). */
-const BOX_TITLES = ["You", "Customer", "Channels", "Your lead agent", "Brain", "Skills", "Capabilities", "Tasks", "The ADE method"];
-
-describe("fit_dia_narrow", () => {
-  for (const engine of ENGINES) {
-    it(`${engine}: at 360, 400, 600 and 900 only the stacked version shows, it fits, its text is 12px or more`, async () => {
-      for (const width of [360, 400, 600, 900]) {
-        const page = await open(engine, { width, scheme: "light", reduce: true });
-        const r = await page.evaluate(() => {
-          const fig = document.querySelector("#copilot figure")!;
-          const svg = fig.querySelector("svg.vc-dia")!;
-          const stack = fig.querySelector(".vc-ds") as HTMLElement | null;
-          if (!stack) return null;
-          const f = fig.getBoundingClientRect();
-          const box = stack.getBoundingClientRect();
-          const all = [stack, ...stack.querySelectorAll("*")];
-          const scrolls = all.filter((e) => e instanceof HTMLElement && e.scrollWidth > e.clientWidth).map((e) => `${e.tagName}.${e.className}`);
-          const out = all.filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && (b.left < box.left - 0.5 || b.right > box.right + 0.5); })
-            .map((e) => `${e.tagName}.${e.getAttribute("class")}`);
-          const small: string[] = [];
-          const walker = document.createTreeWalker(stack, NodeFilter.SHOW_TEXT);
-          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-            if (!n.textContent!.trim()) continue;
-            const el = n.parentElement!;
-            let size = parseFloat(getComputedStyle(el).fontSize);
-            if (el instanceof SVGGraphicsElement) size *= el.getScreenCTM()!.a;
-            if (size < 12) small.push(`${n.textContent!.trim()} ${size}px`);
-          }
-          const said = all.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim().toLowerCase());
-          const words = (stack.textContent ?? "").replace(/\s+/g, " ").toLowerCase();
-          const svgWords = [...svg.querySelectorAll("text")].filter((t) => !t.matches(".st:not(.stl)"))
-            .map((t) => (t.textContent ?? "").trim().toLowerCase());
-          return {
-            svgShown: svg.getClientRects().length > 0,
-            stackShown: stack.getClientRects().length > 0 && getComputedStyle(stack).visibility === "visible",
-            inside: box.left >= f.left - 0.5 && box.right <= f.right + 0.5,
-            scrolls, out, small, said, svgWords, missing: svgWords.filter((w) => !words.includes(w)),
-          };
-        });
-        expect(r, `${width}px: no stacked version`).not.toBeNull();
-        expect(r!.svgShown, `${width}px`).toBe(false);
-        expect(r!.stackShown, `${width}px`).toBe(true);
-        expect(r!.inside, `${width}px`).toBe(true);
-        expect(r!.scrolls, `${width}px`).toEqual([]);
-        expect(r!.out, `${width}px`).toEqual([]);
-        expect(r!.small, `${width}px`).toEqual([]);
-        for (const t of BOX_TITLES) {
-          expect(r!.svgWords, `the wide diagram has ${t}`).toContain(t.toLowerCase());
-          expect(r!.said, `${width}px: the stacked version has ${t}`).toContain(t.toLowerCase());
-        }
-        expect(r!.missing, `${width}px: the stacked version has the wide one's words`).toEqual([]);
-        await page.context().close();
-      }
-    }, 90_000);
-  }
 });
 
 describe("fit_no_hscroll", () => {
