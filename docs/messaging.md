@@ -122,9 +122,10 @@ day). Details live on Get started, the paper and the repos' READMEs.
     (ade-brain's `bin/learn`: rules from the person's corrections, each loaded only once they confirm it.)
   - 03 "Every result is verified": Failing test first, then the code. A reviewer runs the tests, never the builder.
 - **The computer.** "One ADE Computer per engagement." "An Ubuntu desktop with ADE inside: a mini PC, your own cloud
-  VM, or a container on your Docker. Hosted: Coming." Beside it, a second real picture: a database browser on the
-  project's orders table, and `ade setup`'s seven steps (caption: "A real one: `ade setup` beside the project's
-  database."). Under them, three cards (story W-three; owner, 2026-12-14: "add coding agents and browser automation
+  VM, or a container on your Docker. Hosted: Coming." Beside it, real pictures of three computers that ran at once
+  (`shop-api`, `billing-api`, `clinic-web`, made-up projects), one window over the other, each with its name (caption:
+  "Three at once. Each has its own password and network."; ade-computer's README, "The launcher"; story W-many; owner,
+  2026-12-14: "add a visual of having multiple ade-computers"). Under them, three cards (story W-three; owner, 2026-12-14: "add coding agents and browser automation
   control", "sync to hub"):
   - "Coding agents": Claude Code and the Gemini CLI, installed. Or bring your own. (ade-computer's README.)
   - "Browser automation": Agents open pages, click and test. They ask before sending anything. (ade-skills' `browse`,

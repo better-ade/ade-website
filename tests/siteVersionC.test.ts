@@ -166,16 +166,13 @@ describe("vc_truth", () => {
   it("the commands the page names are real", () => {
     // Each is an entry in `ade --help` (an indented "  <command>  …" line, or "ade <command>").
     const named = [...new Set(texts("main code").map((c) => c.match(/^ade ([a-z]+)$/)?.[1]).filter(Boolean))];
-    expect(named.sort()).toEqual(["dispatch", "setup"]);
+    expect(named.sort()).toEqual(["dispatch"]);
     const start = cli.indexOf("usage()");
     const help = cli.slice(start, cli.indexOf("\nHELP\n", start));
     for (const c of named) expect(help, c).toMatch(new RegExp(`^\\s+(ade )?${c}\\s`, "m"));
   });
 
-  it("the setup steps and the personas match the repos", () => {
-    const steps = cli.match(/^GUIDE_STEPS="([^"]+)"/m)![1].split(" ");
-    expect(steps.length).toBe(7);
-    expect(home.querySelector("#computer .vc-shot img")!.getAttribute("alt")).toContain("the seven steps of ade setup");
+  it("the number of personas matches the repo", () => {
     const personas = readdirSync(resolve(REPOS.brain, "personas")).filter((f) => f.endsWith(".md"));
     expect(said(home.querySelector("#how"))).toContain(`Pick one of ${personas.length} personas, or your own.`);
   });
@@ -208,23 +205,33 @@ describe("vc_images", () => {
 
 // Story W-simple: the drawn window gave way to pictures of a real ADE Computer (a throwaway one, with a made-up project).
 describe("simple_pictures", () => {
-  it("two real pictures of an ADE Computer: the site's own files, sized, described; only the hero's loads at once", () => {
-    const shots = [
-      ["#top .vc-window img.vc-screen", "computer-work.webp", null],
-      ["#computer .vc-shot img", "computer-setup.webp", "lazy"],
-    ] as const;
-    for (const [sel, file, loading] of shots) {
-      const img = home.querySelector(sel)!;
-      expect(img, sel).not.toBeNull();
-      expect(img.getAttribute("src")).toBe(`/assets/img/${file}`);
-      expect([img.getAttribute("width"), img.getAttribute("height"), img.getAttribute("loading")]).toEqual(["1440", "900", loading]);
-      expect(img.getAttribute("alt")).toMatch(/^The desktop of an ADE Computer: /);
-      const bytes = readFileSync(join(BUILT, "assets/img", file));
-      expect(bytes.subarray(0, 4).toString() + bytes.subarray(8, 12).toString(), file).toBe("RIFFWEBP");
-      expect(bytes.length, file).toBeLessThan(150_000);
+  // Story W-many: the computer's section shows three at once.
+  const THREE = ["shop-api", "billing-api", "clinic-web"];
+  const webp = (file: string) => {
+    const bytes = readFileSync(join(BUILT, "assets/img", file));
+    expect(bytes.subarray(0, 4).toString() + bytes.subarray(8, 12).toString(), file).toBe("RIFFWEBP");
+    expect(bytes.length, file).toBeLessThan(150_000);
+  };
+  it("real pictures of ADE Computers: the site's own files, sized, described; only the hero's loads at once", () => {
+    const hero = home.querySelector("#top .vc-window img.vc-screen")!;
+    expect(hero.getAttribute("src")).toBe("/assets/img/computer-work.webp");
+    expect([hero.getAttribute("width"), hero.getAttribute("height"), hero.getAttribute("loading")]).toEqual(["1440", "900", null]);
+    expect(hero.getAttribute("alt")).toMatch(/^The desktop of an ADE Computer: /);
+    webp("computer-work.webp");
+    for (const name of THREE) {
+      const img = home.querySelector(`#computer img[src="/assets/img/computer-${name}.webp"]`)!;
+      expect(img, name).not.toBeNull();
+      expect([img.getAttribute("width"), img.getAttribute("height"), img.getAttribute("loading")]).toEqual(["1080", "675", "lazy"]);
+      expect(img.getAttribute("alt")).toMatch(new RegExp(`^The desktop of the computer ${name}: `));
+      webp(`computer-${name}.webp`);
     }
-    // The setup picture's seven steps are the ones Get started names.
-    expect(home.querySelector("#computer .vc-shot img")!.getAttribute("alt")).toContain("the seven steps of ade setup");
+  });
+  it("many_computers: three windows, each with its computer's name and running", () => {
+    const wins = [...home.querySelectorAll("#computer .vc-many .vc-window")];
+    expect(wins.map((w) => said(w.querySelector(".vc-wbar .vc-mono")))).toEqual(THREE);
+    for (const w of wins) expect(said(w.querySelector(".vc-wbar .vc-row:last-child"))).toBe("running");
+    expect(said(home.querySelector("#computer figure figcaption"))).toBe("Three at once. Each has its own password and network.");
+    expect(existsSync(join(BUILT, "assets/img/computer-setup.webp"))).toBe(false);
   });
 });
 

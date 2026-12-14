@@ -1275,6 +1275,15 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-lede { color: var(--vc-ink-2); font-size: 16px; }
 .vc-shot { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .vc-shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid #2E2E32; box-shadow: 0 18px 40px -24px var(--vc-shadow); }
+/* Three ADE Computers at once (story W-many): each window a step down and right of the one before it. */
+.vc-many { display: grid; }
+.vc-many .vc-window { grid-area: 1 / 1; width: 68%; align-self: start; border-radius: 12px; box-shadow: 0 24px 50px -24px rgba(15, 15, 16, 0.6), 0 0 0 1px #3A3A40; }
+.vc-many .vc-window:nth-child(2) { margin: 11% 0 0 16%; }
+.vc-many .vc-window:nth-child(3) { margin: 22% 0 0 32%; }
+.vc-many .vc-wbar { padding: 9px 12px; }
+.vc-many .vc-window img { border: 0; border-radius: 0; box-shadow: none; }
+.vc-many .vc-wbar img { width: 16px; height: 16px; }
+@media (max-width: 640px) { .vc-many .vc-wbar { padding: 5px 9px; } }
 .vc-shot figcaption { font-size: 13px; color: var(--vc-ink-3); }
 .vc-checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 15px; color: var(--vc-ink); }
 .vc-checks li { display: flex; gap: 9px; }
