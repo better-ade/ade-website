@@ -36,7 +36,6 @@ const SECTIONS: [string, string][] = [
   [".vc-announce", ""],
   ["header.vc-header", ""],
   ["main > section#top", "People lead. Agents do the work. Every result is verified."],
-  ["main > section.vc-works", ""],
   ["main > section#product", ""],
   ["main > section#copilot", "One lead agent, everything it needs."],
   ["main > section#how", "You own the judgment."],
@@ -50,13 +49,11 @@ const SECTIONS: [string, string][] = [
   ["footer.vc-footer", ""],
 ];
 const H3S = [
-  "Pick a persona", "Give it access", "One persona per customer", "Run it anywhere", "Pick your role",
-  "A clear prompt", "Deep work", "ade dispatch", "A second opinion",
-  "Every hub, one page", "Watch the agent's browser", "It learns how you work",
-  "Available now", "Every change leaves a record", "ADE terminal", "ade",
-  "Machines you control", "Keys in secure storage", "Clients stay apart", "Your yes on risk",
-  "A record of every change", "Client data, client terms", "Guarded chat", "Open source",
-  "Cost", "Setup", "Your team", "Client data",
+  "Pick a persona", "Give it access", "One persona per customer",
+  "ade dispatch", "A second opinion", "Every hub, one page", "Watch the agent's browser",
+  "ADE terminal", "ade",
+  "Keys in secure storage", "Clients stay apart", "Your yes on risk", "A record of every change",
+  "Cost", "Setup", "Your team",
 ];
 
 describe("vc_sections", () => {
@@ -86,10 +83,7 @@ describe("vc_sections", () => {
     ]);
     expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Channels", "Paper", "GitHub", "Ask for a preview"]);
     expect(texts(".vc-runs li strong")).toEqual(["Mini PCs", "Raspberry Pi", "Laptops", "Desktop computers", "ADE Computer cloud"]);
-    expect(texts(".vc-works ul:not([aria-hidden]) li")).toEqual(
-      ["Claude", "DeepSeek", "Gemini", "ClickUp", "Jira", "Linear", "Telegram", "Docker", "macOS", "Ubuntu"]);
-    expect(texts("#how .vc-pick button")).toEqual(["Small agency", "Solo consultancy", "On call", "A team of three"]);
-    expect(texts("#verified .vc-chips li strong")).toEqual(["Ticket", "Build", "Review", "Verified", "Done"]);
+      expect(texts("#verified .vc-chips li strong")).toEqual(["Ticket", "Build", "Review", "Verified", "Done"]);
     expect(texts("#channels .vc-chan strong")).toEqual(["Telegram", "Terminal", "Slack", "Discord", "Teams"]);
     expect(said(home.querySelector("#security .vc-used"))).toBe("Used on real work: ardata's client projects, CAIDen's agents, ardata academy.");
     // "Soon" and "Planned" read as Coming; neither word is left on the page.
@@ -98,25 +92,27 @@ describe("vc_sections", () => {
       "An Ubuntu desktop with ADE inside: a mini PC, your own cloud VM, or a container on your Docker. Hosted: Coming.");
   });
 
-  it("the persona picker holds the mockup's four people, four steps each, in the page", () => {
-    const panels = [...home.querySelectorAll("#how .vc-steps")];
-    expect(panels.length).toBe(4);
-    expect(panels.filter((p) => p.hasAttribute("hidden")).length).toBe(3);
-    expect(home.querySelector("#how [aria-live='polite'] .vc-steps")).not.toBeNull();
-    expect(texts("strong", panels[0])).toEqual(["One hub per client", "Tickets to agents", "Reviews by risk", "Delivers with proof"]);
-    expect(texts("span", panels[0]).filter((t) => !t.startsWith("Step"))).toEqual([
-      "Code, rules and keys kept apart.", "ade dispatch starts low and medium risk; high risk waits for you.",
-      "Deep review only where it matters.", "Each change carries its test output."]);
-    expect(texts("strong", panels[1])).toEqual(["One hub per client", "Gets a team's process", "Works from anywhere", "Ships like a team"]);
-    expect(texts("strong", panels[2])).toEqual(["Gets paged", "Asks from the phone", "The SRE agent digs in", "Stays in control"]);
-    expect(texts("span", panels[2])).toContain("“check why the API is slow”");
-    expect(texts("strong", panels[3])).toEqual(["One shared hub", "Shared memory", "Own agents, own keys", "One bar for Done"]);
-    expect(texts("span", panels[3])).toContain("Joined with ade hub import --share.");
-    const buttons = [...home.querySelectorAll("#how .vc-pick button")];
-    expect(buttons.map((b) => b.getAttribute("aria-pressed"))).toEqual(["true", "false", "false", "false"]);
-    expect(home.querySelector("#how .vc-pick")!.getAttribute("role")).toBe("group");
-    expect(home.querySelector("#how .vc-pick")!.getAttribute("aria-label")).toBe("Who you are");
-    expect(js).toMatch(/vc-pick/);
+  // Story W-simple: one short sentence under a heading, and each truth once.
+  it("simple_once: what repeated is gone, and the client data line is said once", () => {
+    for (const gone of [".vc-works", ".vc-pick", ".vc-steps", ".vc-list", ".vc-card", ".mq"]) {
+      expect(home.querySelector(gone), gone).toBeNull();
+      expect(css, gone).not.toMatch(new RegExp(gone.replace(".", "\\.") + "(?![\\w-])"));
+      expect(js, gone).not.toMatch(new RegExp(gone.replace(".", "\\.") + "(?![\\w-])"));
+    }
+    const main = said(home.querySelector("main"));
+    for (const once of ["Client hubs run on Claude", "DeepSeek never; Gemini only with your client's yes",
+      "Agents never see them", "High-risk work waits for your yes", "The tools are free and MIT"]) {
+      expect(main.split(once).length - 1, once).toBe(1);
+    }
+  });
+
+  it("simple_sentence: a section's head says at most one sentence, apart from the ADE Computer's Hosted: Coming", () => {
+    const heads = [...home.querySelectorAll("main .vc-head > p:not(.vc-eyebrow), main .vc-chan-head > p:not(.vc-eyebrow)")];
+    expect(heads.length).toBeGreaterThanOrEqual(5);
+    for (const p of heads) {
+      const t = said(p);
+      expect(t.split(/\s+/).length, t).toBeLessThanOrEqual(p.closest("#computer") ? 25 : 16);
+    }
   });
 });
 
@@ -215,9 +211,31 @@ describe("vc_images", () => {
     expect([shot.getAttribute("width"), shot.getAttribute("height"), shot.getAttribute("loading")]).toEqual(["1440", "900", "lazy"]);
     expect(shot.getAttribute("alt")).toBe(
       "The ADE terminal: tabs api, web and claude; two split panes running git log and npm test; a live Markdown preview of the plan; and the Thoughts scratchpad below, with Send to Terminal.");
-    expect(said(shot.closest("figure")!.querySelector("figcaption"))).toBe("The app itself: split panes, a live preview, and the scratchpad below.");
+    expect(said(shot.closest("figure")!.querySelector("figcaption"))).toBe("Split panes, a live preview, and the scratchpad below.");
     expect(existsSync(join(BUILT, "assets/img/ade-terminal.webp"))).toBe(true);
     for (const img of home.querySelectorAll("img")) expect(img.getAttribute("src")!.startsWith("/assets/"), img.getAttribute("src")!).toBe(true);
+  });
+});
+
+// Story W-simple: the drawn window gave way to pictures of a real ADE Computer (a throwaway one, with a made-up project).
+describe("simple_pictures", () => {
+  it("two real pictures of an ADE Computer: the site's own files, sized, described; only the hero's loads at once", () => {
+    const shots = [
+      ["#top .vc-window img.vc-screen", "computer-work.webp", null],
+      ["#computer .vc-shot img", "computer-setup.webp", "lazy"],
+    ] as const;
+    for (const [sel, file, loading] of shots) {
+      const img = home.querySelector(sel)!;
+      expect(img, sel).not.toBeNull();
+      expect(img.getAttribute("src")).toBe(`/assets/img/${file}`);
+      expect([img.getAttribute("width"), img.getAttribute("height"), img.getAttribute("loading")]).toEqual(["1440", "900", loading]);
+      expect(img.getAttribute("alt")).toMatch(/^The desktop of an ADE Computer: /);
+      const bytes = readFileSync(join(BUILT, "assets/img", file));
+      expect(bytes.subarray(0, 4).toString() + bytes.subarray(8, 12).toString(), file).toBe("RIFFWEBP");
+      expect(bytes.length, file).toBeLessThan(150_000);
+    }
+    // The setup picture's seven steps are the ones Get started names.
+    expect(home.querySelector("#computer .vc-shot img")!.getAttribute("alt")).toContain("the seven steps of ade setup");
   });
 });
 
@@ -360,7 +378,6 @@ describe("vc_motion", () => {
         return {
           animations: document.getAnimations().length, moving, notShown, word,
           mring: op(".mring"), shown: op(".pop, .dl, .stl"),
-          twin: getComputedStyle(document.querySelector(".mq ul[aria-hidden]")!).display,
         };
       }, { marks: live.marks, hidden: STILL_HIDDEN });
       expect(r.animations).toBe(0);
@@ -369,7 +386,6 @@ describe("vc_motion", () => {
       expect(r.word).toEqual(["Tests passed ✓"]);
       expect(r.mring.every((o) => o === "0")).toBe(true);
       expect(r.shown.every((o) => o === "1")).toBe(true);
-      expect(r.twin).toBe("none");
       await still.context().close();
     }, 60_000);
   }
@@ -772,12 +788,11 @@ describe("fit_numbers", () => {
 
 /**
  * Story W-home-dec9: the home page names what shipped. The ADE terminal card adds the Changes panel and the pull
- * request viewer (ade-terminal v0.32.0) and both Linux builds (v0.34.0); "Available now" adds Google Drive, a ready
- * ade-skills recipe. Each line is said as docs/messaging.md gives it.
+ * request viewer (ade-terminal v0.32.0) and both Linux builds (v0.34.0); "Give it access" names Google Drive, a ready
+ * ade-skills recipe (it was "Available now" until story W-simple). Each line is said as docs/messaging.md gives it.
  */
 const TERMINAL_CHECKS = [
   "Claude Code, Codex or any CLI agent, in tabs and split panes", "A fleet view with each agent's real cost",
-  "A prompt scratchpad that survives a crash", "Keys in your OS keychain, never synced",
   "Each session's edits and pull request, beside it",
 ];
 const TERMINAL_FOOT = "macOS and Linux (x64 and arm64) · free, no account, no telemetry";
@@ -793,11 +808,11 @@ describe("home_terminal_card", () => {
 });
 
 describe("home_available_now", () => {
-  it("Available now names Google Drive, a ready ade-skills recipe, and the numbers row keeps its three trackers", () => {
-    const card = [...home.querySelectorAll("#verified .vc-list")].find((c) => said(c.querySelector("h3")) === "Available now")!;
+  it("Give it access names Google Drive, a ready ade-skills recipe, and the numbers row keeps its three trackers", () => {
+    const card = [...home.querySelectorAll("#how .vc-soft-card")].find((c) => said(c.querySelector("h3")) === "Give it access")!;
     expect(card).toBeTruthy();
-    expect(texts("li", card)).toContain("ClickUp, Jira, Linear, Google Drive.");
-    expect(plain(messaging)).toContain("ClickUp, Jira, Linear, Google Drive. Your own Telegram bot, locked to you.");
+    expect(said(card)).toContain("Your repos, ClickUp, Jira, Linear, Google Drive.");
+    expect(plain(messaging)).toContain("Your repos, ClickUp, Jira, Linear, Google Drive.");
     const recipe = JSON.parse(readRepo("skills", "plugins/guard/connectors/google-drive.json"));
     expect(recipe.title).toBe("Google Drive");
     expect(recipe.state).toBe("ready");

@@ -14,7 +14,7 @@ lead: Four steps, one command each.
 - **macOS** or **Linux**, with `git`, Bash and `python3`. `ade setup --tools` installs what is missing.
 - **Docker**, recommended, not required: agents run your projects' tests in it.
 - Claude Code, on Claude Pro, Max, Team or Enterprise. `ade setup` offers to install it.
-- Your own AI accounts or keys: you pay the AI services directly. ADE is free, MIT open source, and collects nothing.
+- Your own AI accounts or keys: you pay them directly. ADE is free, MIT open source, and collects nothing.
 
 ## 1. You
 
@@ -27,7 +27,7 @@ ade setup
   ([changelog]({{ site.cli_repo }}/blob/main/CHANGELOG.md)). `ade update` upgrades; `ade help` lists every command.
 - `ade setup` walks seven checked steps: Claude Code, Claude, GitHub, your hub, your tools (optional), your first project,
   Telegram (optional). Rerun to resume.
-- Your hub is your persona's store, one git repo per owner or client: its rules, memory and journal, and each project's context. Your code stays in its own repos.
+- Your hub is your persona's store, one git repo per owner or client. Your code stays in its own repos.
 - `ade hub new` asks for your persona, one of 13 personas, like <span data-persona>Staff Software Engineer</span>,
   <span data-persona>Tech Lead</span> or <span data-persona>Fractional CTO</span>, your client and your name.
 - The team: 4 core roles from ade-method: product, architect, developer, reviewer. 10 specialists load when needed;
@@ -57,7 +57,7 @@ ade connect clickup
   agent session. If you paste a key into a prompt by mistake, the paste guard stops it and names the command that
   stores it.
 - `ade keys`: sets missing keys at hidden prompts.
-- Memory: each project's state, decisions and journal load into every session, so work starts where it stopped.
+- Memory: each project's state, decisions and journal load into every session.
 
 <div id="services">
 <p><strong>AI services per role.</strong> Each role runs on the service you pick; <code>ade roles</code> shows which. An example mix:</p>
@@ -80,7 +80,7 @@ ade project add ~/code/agency-site
 ```
 
 - `ade project add <path or git address>`: a repo becomes a project folder. `--scan ~/code` picks from a folder.
-- `ade work <folder>`: its focus agent, seeing only that folder and its repos, so you run several tasks at once.
+- `ade work <folder>`: its focus agent, on that folder only, so you run several tasks at once.
 - `ade dispatch`: ready tickets to focus builders, as many as you allow.
 - `ade docs`: reads the hub's plans and specs, newest first.
 - `ade hub new` per customer, each running only the models it approved; `ade hub use <path>` switches.
@@ -102,8 +102,7 @@ ade ui
 
 ## Then
 
-- **One ADE Computer per engagement.** A mini PC, a compute instance or a container on your own Docker, for
-  dedicated work or several contracts. Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools.
+- **One ADE Computer per engagement.** A mini PC, a cloud VM or a container on your own Docker. Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools.
   One computer holds all of the engagement's projects. It is not given your home folder, keys or Docker socket, but agents inside have full
   rights: give it nothing you would not give them. The container is in early preview:
   [ask by email]({{ site.preview_url }}){: data-preview-mail=""} or [open a GitHub issue]({{ site.preview_url }}),
