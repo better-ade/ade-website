@@ -32,8 +32,8 @@ describe("the technical paper's page", () => {
   it("is in the menu of every page", () => {
     for (const page of builtPages()) {
       const items = [...parse(readBuilt(page)).querySelectorAll("#site-nav a")];
-      expect(items[5].textContent, page).toBe("Paper");
-      expect(items[5].getAttribute("href"), page).toBe("/paper/");
+      expect(items[4].textContent, page).toBe("Paper");
+      expect(items[4].getAttribute("href"), page).toBe("/paper/");
     }
     expect(paper.querySelector('#site-nav a[aria-current="page"]')!.textContent).toBe("Paper");
   });

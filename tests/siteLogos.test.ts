@@ -5,7 +5,7 @@ import { JSDOM } from "jsdom";
 import { SITE, readBuilt, readSite } from "./paths";
 
 /**
- * Story W-logos: the hero says "Self-improving AI delivery", and the models line and the channel cards show
+ * Story W-logos: the hero says "Self-improving AI delivery", and the models line and the channels line show
  * each maker's logo, drawn inline (the page's CSP blocks inline styles, so the marks use attributes only).
  */
 const home = new JSDOM(readBuilt("index.html")).window.document;
@@ -50,17 +50,15 @@ describe("logos_models", () => {
 });
 
 describe("logos_channels", () => {
-  it("each channel card shows its logo above its name; Terminal shows a drawn terminal", () => {
-    const cards = [...home.querySelectorAll("#channels .vc-chan")];
-    expect(cards.map((c) => said(c.querySelector("strong")))).toEqual(["Telegram", "Terminal", "Slack", "Discord", "Teams"]);
-    cards.forEach((c, i) => {
-      const slug = ["telegram", "terminal", "slack", "discord", "teams"][i];
+  it("the two channels that work today, in the Security line, each have their logo before the name", () => {
+    const chans = [...home.querySelectorAll("#security .vc-talk .vc-model")];
+    expect(chans.map((c) => said(c))).toEqual(["Telegram", "terminal"]);
+    chans.forEach((c, i) => {
+      const slug = ["telegram", "terminal"][i];
       const svg = c.firstElementChild!;
       expect(svg.getAttribute("class"), slug).toBe(`logo logo-${slug}`);
       expect(svg.getAttribute("aria-hidden"), slug).toBe("true");
-      expect(svg.nextElementSibling?.tagName, slug).toBe("STRONG");
     });
-    expect(css).toContain(".vc-chan .logo { height: 28px;");
     expect(css).toContain(".vc-model .logo { display: inline-block; height: 14px;");
   });
 });
@@ -68,7 +66,7 @@ describe("logos_channels", () => {
 describe("logos_safe", () => {
   it("the marks carry no script, link, inline style or handler, and their ids are unique on the page", () => {
     const logos = [...home.querySelectorAll("svg.logo")];
-    expect(logos.length).toBe(9);
+    expect(logos.length).toBe(6);
     for (const svg of logos) {
       const all = [svg, ...svg.querySelectorAll("*")];
       const what = svg.getAttribute("class")!;
@@ -83,8 +81,7 @@ describe("logos_safe", () => {
 
   it("each brand's file names where it came from and that the mark is its owner's trademark", () => {
     const files = readdirSync(LOGOS).sort();
-    expect(files).toEqual(["anthropic.svg", "deepseek.svg", "discord.svg", "docker.svg", "google.svg", "slack.svg", "teams.svg",
-      "telegram.svg", "terminal.svg"]);
+    expect(files).toEqual(["anthropic.svg", "deepseek.svg", "docker.svg", "google.svg", "telegram.svg", "terminal.svg"]);
     for (const f of files.filter((f) => f !== "terminal.svg")) {
       const head = readFileSync(join(LOGOS, f), "utf8").split("\n")[0];
       expect(head, f).toContain("SVG Logos (github.com/gilbarbara/logos, CC0)");
