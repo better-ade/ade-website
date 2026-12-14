@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { BUILT, builtPages, parse, readBuilt, readRepo, readSite } from "./paths";
+import { join, resolve } from "node:path";
+import { BUILT, REPOS, builtPages, parse, readBuilt, readRepo, readSite } from "./paths";
 
 /**
  * The technical paper, at /paper/. Its text comes from the paper's source through scripts/paper-page.py; the page
@@ -148,11 +148,11 @@ describe("what the paper says is true of the repos", () => {
         return [cells[0], cells];
       }),
     );
-    // The releases are each repo's VERSION on main, where the repo is public and checked out here.
-    const repos = { "ade-cli": "cli", "ade-brain": "brain", "ade-skills": "skills", "ade-secrets": "secrets", "ade-method": "method", "ade-agent-registry": "registry" } as const;
-    for (const [name, key] of Object.entries(repos)) expect(rows[name][3], name).toBe("v" + readRepo(key, "VERSION").trim());
+    // The release column is each repo's latest on the date the paper names, 9 December 2026: a later release changes
+    // site/_data/releases.yml (siteTruth.test.ts), never this table.
+    const released = { "ade-cli": "v0.2.22", "ade-brain": "v1.3.0", "ade-skills": "v0.14.0", "ade-secrets": "v0.3.1", "ade-method": "v2.4.0", "ade-agent-registry": "v1.1.0" };
+    for (const [name, version] of Object.entries(released)) expect(rows[name][3], name).toBe(version);
     // ade-terminal (the ADE terminal) and ade-drill are counted from 20 November; neither was in the first count.
-    // The release column is each repo's latest on the date the paper names (gh release view, 9 December 2026).
     expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "81", "v0.37.0"]);
     expect(text).toContain("a release is the repository’s latest on 9 December 2026");
     expect(rows["ade-drill"].slice(1)).toEqual(["(none)", "12", "v0.1.0"]);
@@ -312,7 +312,7 @@ describe("what the paper says is true of the repos", () => {
     expect(limits).toContain("The owner accepted this on 30 November 2026");
   });
 
-  it("section 5 says what ade connect does, and section 8 keeps GitHub, ade install, the app's updater and npm under Coming", () => {
+  it("section 5 says what ade connect does, and section 8 keeps GitHub and npm under Coming; ade install and the app's updater have shipped", () => {
     const changelog = readRepo("cli", "CHANGELOG.md").replace(/\s+/g, " ");
     expect(changelog).toContain("`ade connect <service>` at a person's terminal installs the guard and the service's plugin in project scope");
     expect(changelog).toContain("ade never reads, stores or prints a token");
@@ -323,13 +323,17 @@ describe("what the paper says is true of the repos", () => {
     const coming = [...main.querySelectorAll("li")].find((li) => li.querySelector(".coming") && /ade connect for GitHub/.test(li.textContent ?? ""))!;
     expect(coming).toBeTruthy();
     const said = (coming.textContent ?? "").replace(/\s+/g, " ");
-    expect(said).toContain("ade install, one command that installs everything ADE needs on a computer, with ade update keeping the ADE terminal current and ade on npm.");
+    expect(said).toContain("on non-Claude models; ade on npm.");
+    expect(existsSync(resolve(REPOS.cli, "package.json"))).toBe(false);
     // Not merged: ade-llm-gateway (siteTruth NOT_MERGED); named here under Coming. Database connections and Redis
     // shipped in ade-terminal v0.37.0 (DT2 #204, DT3 #205), so they are off this line.
     expect(said).toContain("ade connect for GitHub; ADE’s own LLM gateway");
     expect(said).not.toMatch(/database connections|Redis/);
-    // Not shipped: ade-cli does not dispatch `install` yet (stories A46, A47, A48); when it does, this line moves.
-    expect(readRepo("cli", "ade")).not.toMatch(/^\s*install\)/m);
+    // Shipped in ade-cli 0.2.23 (A46, A47): section 3's table says both, and neither is under Coming.
+    expect(said).not.toMatch(/ade install|ade update/);
+    expect(readRepo("cli", "ade")).toMatch(/^\s*install\) cmd_install/m);
+    expect(changelog).toContain("`ade update` updates Better Terminal (A46)");
+    expect(text).toContain("ade install, which puts everything ADE needs on a computer after one yes; ade update, which keeps it current, the ADE terminal too (0.2.23)");
   });
 
   it("the connectors and the guard it names are ade-skills plugins, and the specialists are in the registry", () => {
