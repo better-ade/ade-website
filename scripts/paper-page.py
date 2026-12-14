@@ -64,13 +64,9 @@ CHANGES = [
     # Section 8's last item, as the site says it: what is next carries the Coming label; the rest is one "Later:" line.
     ("- **Coming:** approval buttons and progress commands on Telegram for every focus agent; pairing without slash commands;\n"
      "  per-hub keys (`ade key`, `ade vault`); `ade connect` for GitHub; ADE's own LLM gateway, so Claude Code can run on\n"
-     "  non-Claude models; `ade install`, one command that installs everything ADE needs on a computer, with `ade update`\n"
-     "  keeping the ADE terminal current and ade on npm; ADE Computer in the cloud; ChatGPT as a service; a code-security\n"
-     "  plugin.",
+     "  non-Claude models; ade on npm; ADE Computer in the cloud; ChatGPT as a service; a code-security plugin.",
      '- <span class="coming">Coming</span> Approval buttons on Telegram for every focus agent; pairing without slash commands;\n'
-     "  `ade connect` for GitHub; ADE's own LLM gateway, so Claude Code can run on non-Claude models; `ade install`, one\n"
-     "  command that installs everything ADE needs on a computer, with `ade update` keeping the ADE terminal current and ade\n"
-     "  on npm.\n"
+     "  `ade connect` for GitHub; ADE's own LLM gateway, so Claude Code can run on non-Claude models; ade on npm.\n"
      "- {:.later}Later: progress commands on Telegram; per-hub keys (`ade key`, `ade vault`); ADE Computer in the cloud;\n"
      "  ChatGPT as a service; a code-security plugin."),
 ]

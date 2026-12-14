@@ -137,10 +137,10 @@ describe("what the paper says is true of the repos", () => {
     expect(named).toEqual(core.map((r) => r.name));
   });
 
-  it("its evidence table keeps the first build's counts and adds the count to 9 December, with each repo's release (story W-paper-refresh)", () => {
+  it("its evidence table keeps the first build's counts and adds the count to 14 December, with each repo's release (story W-paper-refresh)", () => {
     const table = main.querySelector("[id=\"6-evidence-building-ade-with-ade\"] ~ table")!;
     expect([...table.querySelectorAll("thead th")].map((th) => (th.textContent ?? "").trim())).toEqual(
-      ["Repository", "Merged, 20 to 23 Nov", "Merged, 20 Nov to 9 Dec", "Latest release"],
+      ["Repository", "Merged, 20 to 23 Nov", "Merged, 20 Nov to 14 Dec", "Latest release"],
     );
     const rows = Object.fromEntries(
       [...table.querySelectorAll("tbody tr")].map((tr) => {
@@ -148,15 +148,15 @@ describe("what the paper says is true of the repos", () => {
         return [cells[0], cells];
       }),
     );
-    // The release column is each repo's latest on the date the paper names, 9 December 2026: a later release changes
+    // The release column is each repo's latest on the date the paper names, 14 December 2026: a later release changes
     // site/_data/releases.yml (siteTruth.test.ts), never this table.
-    const released = { "ade-cli": "v0.2.22", "ade-brain": "v1.3.0", "ade-skills": "v0.14.0", "ade-secrets": "v0.3.1", "ade-method": "v2.4.0", "ade-agent-registry": "v1.1.0" };
+    const released = { "ade-cli": "v0.2.24", "ade-brain": "v1.4.0", "ade-skills": "v0.14.0", "ade-secrets": "v0.3.1", "ade-method": "v2.4.0", "ade-agent-registry": "v1.1.0" };
     for (const [name, version] of Object.entries(released)) expect(rows[name][3], name).toBe(version);
     // ade-terminal (the ADE terminal) and ade-drill are counted from 20 November; neither was in the first count.
-    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "81", "v0.37.0"]);
-    expect(text).toContain("a release is the repository’s latest on 9 December 2026");
-    expect(rows["ade-drill"].slice(1)).toEqual(["(none)", "12", "v0.1.0"]);
-    // Each column's total is the sum of its rows: the first build's 142 over eight repos, kept as counted, and 436 over ten.
+    expect(rows["ade-terminal"].slice(1)).toEqual(["(not counted)", "98", "v0.39.1"]);
+    expect(text).toContain("a release is the repository’s latest on 14 December 2026");
+    expect(rows["ade-drill"].slice(1)).toEqual(["(none)", "15", "v0.1.0"]);
+    // Each column's total is the sum of its rows: the first build's 142 over eight repos, kept as counted, and 500 over ten.
     const names = Object.keys(rows).filter((name) => name !== "Total");
     expect(names.length).toBe(10);
     const sum = (col: number) => names.map((n) => Number(rows[n][col]) || 0).reduce((a, b) => a + b, 0);
@@ -164,7 +164,7 @@ describe("what the paper says is true of the repos", () => {
     expect(sum(1)).toBe(Number(rows.Total[1]));
     expect(sum(2)).toBe(Number(rows.Total[2]));
     expect(rows.Total[1]).toBe("142");
-    expect(rows.Total[2]).toBe("436");
+    expect(rows.Total[2]).toBe("500");
     for (const n of names) expect(Number(rows[n][2]), n).toBeGreaterThanOrEqual(Number(rows[n][1]) || 0);
   });
 
@@ -172,10 +172,10 @@ describe("what the paper says is true of the repos", () => {
     const abstract = text.slice(text.indexOf("Abstract"), text.indexOf("Keywords:"));
     const sec = text.slice(text.lastIndexOf("6. Evidence"), text.lastIndexOf("7. Related work"));
     expect(abstract).toContain("142 pull requests merged across eight repositories in the first four days (as of 23 November 2026)");
-    expect(abstract).toContain("436 across ten repositories from 20 November to 9 December (as of 9 December 2026)");
+    expect(abstract).toContain("500 across ten repositories from 20 November to 14 December (as of 14 December 2026)");
     expect(sec).toContain("The first build took four days (20 to 23 November 2026); its numbers are as of 23 November 2026, 14:10 UTC");
-    expect(sec).toContain("from 20 November to 9 December 2026, 08:45 UTC; its numbers are as of 9 December 2026");
-    expect(sec).toMatch(/ade-terminal \(the ADE terminal, built since February 2026, with 176 pull requests merged in all; only those from 20 November are counted\)/);
+    expect(sec).toContain("from 20 November to 14 December 2026, 09:27 UTC; its numbers are as of 14 December 2026");
+    expect(sec).toMatch(/ade-terminal \(the ADE terminal, built since February 2026, with 193 pull requests merged in all; only those from 20 November are counted\)/);
     expect(sec).toContain("Two are not counted: ade-metrics (one pull request, on 8 December) and the .github repository (six)");
     expect(sec).toContain("A count is the pull requests GitHub lists as merged in the window");
     // The adversarial-review figures are the first build's, not extended: still 17, still dated 21 to 23 November.
