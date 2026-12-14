@@ -14,7 +14,7 @@
 </g>
 <g font-size="12"><text x="30" y="64">"can't log in"</text><text x="30" y="80" fill="#3a3a44">a message</text>
 <text x="210" y="64">allowlist: one id</text><text x="210" y="80" fill="#3a3a44">strangers dropped</text>
-<text x="390" y="64">auto if locked</text><text x="390" y="80" fill="#3a3a44">writes the ticket</text>
+<text x="390" y="64">auto if locked</text><text x="390" y="80" fill="#3a3a44">writes up the work</text>
 <text x="570" y="124">bin/work folder</text><text x="570" y="140" fill="#3a3a44">rules + state loaded</text>
 <text x="750" y="124">branch · test</text><text x="750" y="140" fill="#3a3a44">draft PR · CI</text>
 <text x="570" y="189">permission needed?</text><text x="570" y="205" fill="#3a3a44">→ owner approves</text>

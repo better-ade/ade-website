@@ -81,7 +81,7 @@ ade project add ~/code/agency-site
 
 - `ade project add <path or git address>`: a repo becomes a project folder. `--scan ~/code` picks from a folder.
 - `ade work <folder>`: its focus agent, on that folder only, so you run several tasks at once.
-- `ade dispatch`: ready tickets to focus builders, as many as you allow.
+- `ade dispatch`: everything that's ready goes to focus builders, as many as you allow.
 - `ade docs`: reads the hub's plans and specs, newest first.
 - `ade hub new` per customer, each running only the models it approved; `ade hub use <path>` switches.
 
@@ -107,7 +107,7 @@ ade ui
   rights: give it nothing you would not give them. The container is in early preview:
   [ask by email]({{ site.preview_url }}){: data-preview-mail=""} or [open a GitHub issue]({{ site.preview_url }}),
   which is public: put nothing private in it.
-- **Hand off a ticket:** [ade-cli's README]({{ site.cli_repo }}#readme), and [How it works]({{ '/#how' | relative_url }}).
+- **Hand off work:** [ade-cli's README]({{ site.cli_repo }}#readme), and [How it works]({{ '/#how' | relative_url }}).
 - **Check it yourself:** CI runs each repo's verification command on every pull request: `bash tests/run.sh` in
   ade-cli, ade-brain, ade-skills and ade-secrets, `node scripts/validate.mjs` in ade-method and ade-agent-registry.
 

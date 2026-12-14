@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parse, readBuilt, readRepo } from "./paths";
+import { builtPages, isRedirect, parse, readBuilt, readRepo, readSite } from "./paths";
 
 /**
  * Story W-less-text: the home page says what ADE is in about 450 words, not 1,400. Story W-built-with raised the cap to
@@ -33,6 +33,19 @@ function visibleWords(doc: Document): number {
 describe("home_word_count", () => {
   it("the visible home page text is 395 words or fewer", () => {
     expect(visibleWords(home)).toBeLessThanOrEqual(395);
+  });
+});
+
+// Story W-three (owner, 2026-12-14): "ticket" makes ADE look like it only does small, fixed jobs.
+describe("no_ticket_wording", () => {
+  it("no page says ticket, in its text or its description, but for the dashboard's real button", () => {
+    for (const page of builtPages()) {
+      const doc = parse(readBuilt(page));
+      if (isRedirect(doc)) continue;
+      const metas = [...doc.querySelectorAll("meta[content]")].map((m) => m.getAttribute("content")).join(" ");
+      expect(`${doc.title} ${metas} ${flat(doc.body)}`.replace("[tickets]", ""), page).not.toMatch(/ticket/i);
+    }
+    expect(readSite("assets/img/paper/dataflow.svg")).not.toMatch(/ticket/i);
   });
 });
 

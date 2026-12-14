@@ -33,8 +33,11 @@ started.
 
 ## Positioning
 
+**Never "ticket"** (owner, 2026-12-14: "it makes it looks like it's too scoped"): say the work, a goal, a feature. Only the
+dashboard's real `[tickets]` button keeps the word.
+
 For product engineers who want AI to ship real work, ADE is the self-improving, AI-native delivery environment that
-turns tickets into verified, reviewed changes, unlike general AI assistants that leave you to check everything they do.
+turns your goals into verified, reviewed changes, unlike general AI assistants that leave you to check everything they do.
 (Owner, 2026-12-10: the site speaks to product engineers; ADE reads as "AI-native Delivery Environment".)
 
 ## Tagline
@@ -51,7 +54,7 @@ Alternates:
 | Pillar | Proof |
 |---|---|
 | **Verified** | The verification command gates Done. No agent approves its own work. Review scales with risk. |
-| **A team, not a chatbot** | 4 core roles plus specialists from ade-agent-registry. An orchestrator that dispatches tickets. Reviewers on a different model. |
+| **A team, not a chatbot** | 4 core roles plus specialists from ade-agent-registry. An orchestrator that dispatches the work. Reviewers on a different model. |
 | **It remembers** | The brain indexes decisions, the journal and project context. Crash recovery. |
 | **You stay in control** | High-risk work waits for your approval. Secrets never reach agents. Each customer kept separate. |
 | **Works where you are** | `ade ui` tabs and the file viewer in any terminal, `ade web` on your phone, the desktop app, Telegram, Remote Control, your tracker (ClickUp, Jira, Linear; every change asks first), a Mac or an Ubuntu server, an ADE Computer. |
@@ -109,13 +112,13 @@ day). Details live on Get started, the paper and the repos' READMEs.
 - **The ADE Computer, a real picture** (story W-simple; it was a drawing). A window titled "ADE Computer", "live",
   around a screenshot of one with a made-up project in it: VS Code, and the ADE terminal where `npm test` reports four
   tests passed. Around it: the seal "VERIFIED · TESTS DECIDE DONE"; the Telegram note "Telegram · your bot" "now"
-  "Ticket 42 is Done" "4 tests pass, with proof". A picture of a computer never shows a real project, a name or a key.
+  "The refunds feature is Done" "4 tests pass, with proof". A picture of a computer never shows a real project, a name or a key.
 - **The ADE agent.** The logo as a mascot on the window: the hexagon, its three corner nodes, the `>_` prompt as its
   mouth, and two eyes. Its bubble says "Planning…", "Building…", "Tests passed ✓". CSS only.
 - **How it works.** "You own the judgment." "Set it up once per customer, then lead from anywhere." Three cards, two
   points each:
   - 01 "People lead": Pick one of 13 personas, or your own. Give it your repos, ClickUp, Jira, Linear, Google Drive.
-  - 02 "Agents do the work": `ade dispatch`: one agent per ready ticket. They learn from your corrections, with your OK.
+  - 02 "Agents do the work": `ade dispatch`: agents on everything that's ready, side by side. They learn from your corrections, with your OK.
     (ade-brain's `bin/learn`: rules from the person's corrections, each loaded only once they confirm it.)
   - 03 "Every result is verified": Failing test first, then the code. A reviewer runs the tests, never the builder.
 - **The computer.** "One ADE Computer per engagement." "An Ubuntu desktop with ADE inside: a mini PC, your own cloud
@@ -240,7 +243,7 @@ The footer says "ADE · open source, MIT licensed" and, beside it, "From the Eng
 
 ## Audience messages
 
-- **Developers.** "Hand off the ticket, keep the judgement. ADE builds test-first on the model you pick, reviews by
+- **Developers.** "Hand off the work, keep the judgement. ADE builds test-first on the model you pick, reviews by
   risk, and you merge only what's green."
 - **Product managers.** "Write what you want in plain words. Follow it from Telegram and get proof when it is
   done, without reading code. Approvals are given at your own terminal today; approval buttons in Telegram are Coming."
@@ -252,7 +255,7 @@ The footer says "ADE · open source, MIT licensed" and, beside it, "From the Eng
 
 - **General assistants (OpenClaw, Hermes).** "They're assistants for everything; ADE is a delivery team for one thing:
   shipping verified work." Respectful; no attack.
-- **Coding copilots and agents alone.** "An agent writes code; ADE runs the whole loop: ticket → build → review →
+- **Coding copilots and agents alone.** "An agent writes code; ADE runs the whole loop: plan → build → review →
   verified → done, with memory."
 - **DIY scripts.** "The method, guardrails and recovery are already built and tested."
 

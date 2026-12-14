@@ -69,7 +69,7 @@ describe("vc_sections", () => {
     expect(said(home.querySelector(".vc-announce"))).toBe("The ADE Computer early preview is open. Ask for one");
     expect(texts("#how .vc-checks li")).toEqual([
       "Pick one of 13 personas, or your own.", "Give it your repos, ClickUp, Jira, Linear, Google Drive.",
-      "ade dispatch: one agent per ready ticket.", "They learn from your corrections, with your OK.",
+      "ade dispatch: agents on everything that's ready, side by side.", "They learn from your corrections, with your OK.",
       "Failing test first, then the code.", "A reviewer runs the tests, never the builder.",
     ]);
     expect(texts(".vc-eyebrow")).toEqual([
