@@ -37,7 +37,7 @@ const SECTIONS: [string, string][] = [
   ["header.vc-header", ""],
   ["main > section#top", "People lead. Agents do the work. Every result is verified."],
   ["main > section#how", "You own the judgment."],
-  ["main > section#computer", "One ADE Computer per engagement."],
+  ["main > section#computer", "One ADE Computer, many engagements."],
   ["main > section#apps", "The app and the command."],
   ["main > section#security", "Control by default."],
   ["main > section#start", "Lead the work. Ship it verified."],
@@ -108,7 +108,7 @@ describe("vc_sections", () => {
     const main = said(home.querySelector("main"));
     for (const once of ["Client hubs run on Claude", "DeepSeek never; Gemini only with your client's yes",
       "Agents never see them", "High-risk work waits for your yes", "The tools are free and MIT", "You pay your AI provider",
-      "One ADE Computer per engagement", "from your corrections"]) {
+      "One ADE Computer, many engagements", "from your corrections"]) {
       expect(main.split(once).length - 1, once).toBe(1);
     }
   });
@@ -230,7 +230,7 @@ describe("simple_pictures", () => {
     const wins = [...home.querySelectorAll("#computer .vc-many .vc-window")];
     expect(wins.map((w) => said(w.querySelector(".vc-wbar .vc-mono")))).toEqual(THREE);
     for (const w of wins) expect(said(w.querySelector(".vc-wbar .vc-row:last-child"))).toBe("running");
-    expect(said(home.querySelector("#computer figure figcaption"))).toBe("Three at once. Each has its own password and network.");
+    expect(said(home.querySelector("#computer figure figcaption"))).toBe("One runs many tasks. Add more to keep customers apart.");
     expect(existsSync(join(BUILT, "assets/img/computer-setup.webp"))).toBe(false);
   });
 });

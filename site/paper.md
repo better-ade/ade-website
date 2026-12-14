@@ -186,7 +186,7 @@ service, or go on untested, which is recorded as untested and keeps that service
 ### 3.6 ADE Computer
 
 One container is one computer: an Ubuntu desktop served to the browser on the owner's own machine, with its own home
-volume, its own network and its own desktop password, created per engagement, holding all of its projects, and
+volume, its own network and its own desktop password, holding one engagement or several with their projects, and
 optionally saved as an image. It is a container, not a separate machine: it reaches the internet and, on Docker Desktop, services listening on
 the host. Inside it, ADE is installed from its tagged release, checked against published checksums.
 The image (v0.1.5) also carries Claude Code, the Gemini CLI, the ADE terminal, VS Code, the Brave browser, DBeaver and

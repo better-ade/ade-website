@@ -44,7 +44,7 @@ describe("one engineer's day, across the site", () => {
     expect(home.querySelector("#story")).toBeNull();
     expect(home.querySelectorAll("[data-story]").length).toBe(0);
     const text = flat(home.querySelector("#computer"));
-    for (const phrase of ["ADE Computer", "mini PC", "cloud VM", "per engagement"]) expect(text, phrase).toContain(phrase);
+    for (const phrase of ["ADE Computer", "mini PC", "cloud VM", "many engagements"]) expect(text, phrase).toContain(phrase);
   });
 
   it("Get started's step 1 names the hub's personas and ADE's roles as they are", () => {
