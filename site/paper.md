@@ -98,7 +98,7 @@ are separate):
 
 | Part | Job |
 |---|---|
-| **ade-cli** (`ade`) | The command people type: a guided first run, the tab view, files, screenshots, the web view, projects |
+| **ade-cli** (`ade`) | The command people type: `ade install`, which puts everything ADE needs on a computer after one yes; `ade update`, which keeps it current, the ADE terminal too (0.2.23); a guided first run, the tab view, files, screenshots, the web view, projects |
 | **ade-brain** | The hub template: one hub per owner or client, holding context, memory, journal and the agents' rules |
 | **ade-method** | The rules and the BMAD workflow settings, pinned by version into every hub and project |
 | **ade-skills** | Plugins: connectors (ClickUp, Jira, Linear, Google Drive, Orgo), ElevenLabs and Fish Audio for voice, the connector recipes `ade connect` reads, and the guard |
@@ -370,9 +370,7 @@ Benchmarks such as SWE-bench [5] measure whether a model can resolve a real issu
 - **Self-reported approvals.** Where ADE checks that an approval rule exists, it cannot see the moment a person clicked
   Allow; Claude Code's own prompt remains the boundary.
 - <span class="coming">Coming</span> Approval buttons on Telegram for every focus agent; pairing without slash commands;
-  `ade connect` for GitHub; ADE's own LLM gateway, so Claude Code can run on non-Claude models; `ade install`, one
-  command that installs everything ADE needs on a computer, with `ade update` keeping the ADE terminal current and ade
-  on npm.
+  `ade connect` for GitHub; ADE's own LLM gateway, so Claude Code can run on non-Claude models; ade on npm.
 - {:.later}Later: progress commands on Telegram; per-hub keys (`ade key`, `ade vault`); ADE Computer in the cloud;
   ChatGPT as a service; a code-security plugin.
 
