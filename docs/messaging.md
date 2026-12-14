@@ -93,7 +93,7 @@ it was small dev team firms: agencies and dev shops doing client work). The word
 
 **Say each thing once, in one short sentence** (owner, 2026-12-14, story W-simple: "simplify", "less wording"). A
 section is a headline, at most one sentence, and the thing itself. A truth that fits two sections goes in one. Six
-sections and 350 words at most: a new visitor understands the page in one minute ("simplify the website", the same
+sections and 395 words at most (350 before story W-three): a new visitor understands the page in one minute ("simplify the website", the same
 day). Details live on Get started, the paper and the repos' READMEs.
 
 - **Page title.** "ADE: AI-native delivery environment for product engineers".
@@ -121,7 +121,13 @@ day). Details live on Get started, the paper and the repos' READMEs.
 - **The computer.** "One ADE Computer per engagement." "An Ubuntu desktop with ADE inside: a mini PC, your own cloud
   VM, or a container on your Docker. Hosted: Coming." Beside it, a second real picture: a database browser on the
   project's orders table, and `ade setup`'s seven steps (caption: "A real one: `ade setup` beside the project's
-  database.").
+  database."). Under them, three cards (story W-three; owner, 2026-12-14: "add coding agents and browser automation
+  control", "sync to hub"):
+  - "Coding agents": Claude Code and the Gemini CLI, installed. Or bring your own. (ade-computer's README.)
+  - "Browser automation": Agents open pages, click and test. They ask before sending anything. (ade-skills' `browse`,
+    "Ask first". Not "watch the agent's browser": ade-brain story V6 is not merged.)
+  - "Sync to hub": Each session's notes go to your hub's git repo, after a secret check. (ade-brain's `bin/session-end`
+    runs `bin/sync --auto`, which refuses to commit without gitleaks.)
 - **The apps.** "The app and the command." "The tools are free and MIT. You pay your AI provider." The ADE terminal's
   screenshot (caption: "Split panes, a live preview, and the scratchpad below."), and two cards, each one line and one
   install command:

@@ -45,6 +45,7 @@ const SECTIONS: [string, string][] = [
 ];
 const H3S = [
   "People lead", "Agents do the work", "Every result is verified",
+  "Coding agents", "Browser automation", "Sync to hub",
   "ADE terminal", "ade",
   "Keys in secure storage", "Clients stay apart", "Your yes on risk", "A record of every change",
 ];
@@ -81,6 +82,19 @@ describe("vc_sections", () => {
     expect(plain(home.querySelector("main")!.textContent!)).not.toMatch(/\bSoon\b|\bsoon\b|\bPlanned\b/);
     expect(said(home.querySelector("#computer .vc-head > p:last-child"))).toBe(
       "An Ubuntu desktop with ADE inside: a mini PC, your own cloud VM, or a container on your Docker. Hosted: Coming.");
+  });
+
+  // Story W-three (owner, 2026-12-14: "add coding agents and browser automation control", "sync to hub").
+  it("three_inside: the computer's three cards, word for word; the browser asks first, and the sync checks for secrets", () => {
+    expect(texts("#computer .vc-inside p")).toEqual([
+      "Claude Code and the Gemini CLI, installed. Or bring your own.",
+      "Agents open pages, click and test. They ask before sending anything.",
+      "Each session's notes go to your hub's git repo, after a secret check.",
+    ]);
+    expect(readRepo("skills", "plugins/browser/skills/browse/SKILL.md"))
+      .toMatch(/## Ask first[\s\S]*Submitting a form, sending a message, buying/);
+    expect(readRepo("brain", "bin/session-end")).toMatch(/bin\/sync" --auto/);
+    expect(readRepo("brain", "bin/sync")).toMatch(/refused: gitleaks not installed \(the secret check must run/);
   });
 
   // Story W-simple: one short sentence under a heading, and each truth once.

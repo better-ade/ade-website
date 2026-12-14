@@ -11,6 +11,7 @@ import { parse, readBuilt, readRepo } from "./paths";
  * pick A, 2026-12-09).
  * Story W-simple (owner, 2026-12-14: "simplify", "less wording") says each thing once: the cap was 600.
  * Then "simplify the website": six sections a new visitor reads in a minute, so the cap is 350.
+ * Story W-three adds the owner's three cards (coding agents, browser automation, sync to hub): the cap is 395.
  * Its sections are held in tests/siteVersionC.test.ts.
  */
 const home = parse(readBuilt("index.html"));
@@ -30,8 +31,8 @@ function visibleWords(doc: Document): number {
 }
 
 describe("home_word_count", () => {
-  it("the visible home page text is 350 words or fewer", () => {
-    expect(visibleWords(home)).toBeLessThanOrEqual(350);
+  it("the visible home page text is 395 words or fewer", () => {
+    expect(visibleWords(home)).toBeLessThanOrEqual(395);
   });
 });
 
