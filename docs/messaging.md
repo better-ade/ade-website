@@ -26,7 +26,7 @@ page that introduces ADE tells it in the same four steps, in this order (story `
    (`ade dispatch`), one hub per customer (`ade hub new`).
 4. **Run it from the terminal or Telegram.** `ade ui` at the desk, the bot locked to you on the phone.
 
-Then the **ADE Computer**: one machine per engagement (a mini PC, a compute instance, or the container on your own
+Then the **ADE Computer**: one machine for many engagements, or one each (a mini PC, a compute instance, or the container on your own
 Docker), for dedicated work or several contracts. Examples stay generic: "a fintech client", "an agency project".
 The home page no longer tells it (story `docs/stories/W-less-text.md`, 2026-11-29); the detail of each step is on Get
 started.
@@ -62,7 +62,9 @@ Alternates:
 ## ADE Computer (the home page leads with it)
 
 - **What it is.** An isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools already installed. One
-  per engagement, holding all of its projects, on your own Docker today. You watch its desktop in your browser, on your own machine only.
+  holds many tasks and several engagements, each with its own hub (`ade hub new`, `ade dispatch`), on your own Docker today.
+  Engagements in one computer share its user, files and sign-ins: say "add another" for a customer to keep apart. Never
+  "one per engagement" (owner, 2026-12-14; story W-many-engagements). You watch its desktop in your browser, on your own machine only.
 - **Early preview.** The image and its launcher are not public yet. The home page's first button is **Ask for an
   early preview**: it opens an email to the preview address (the mailbox "preview" at ardata.tech), with the subject
   "ADE Computer early preview" and a short body asking what they would use it for, their team size and their
@@ -121,11 +123,11 @@ day). Details live on Get started, the paper and the repos' READMEs.
   - 02 "Agents do the work": `ade dispatch`: agents on everything that's ready, side by side. They learn from your corrections, with your OK.
     (ade-brain's `bin/learn`: rules from the person's corrections, each loaded only once they confirm it.)
   - 03 "Every result is verified": Failing test first, then the code. A reviewer runs the tests, never the builder.
-- **The computer.** "One ADE Computer per engagement." "An Ubuntu desktop with ADE inside: a mini PC, your own cloud
+- **The computer.** "One ADE Computer, many engagements." "An Ubuntu desktop with ADE inside: a mini PC, your own cloud
   VM, or a container on your Docker. Hosted: Coming." Beside it, real pictures of three computers that ran at once
   (`shop-api`, `billing-api`, `clinic-web`, made-up projects), one window over the other, each with its name (caption:
-  "Three at once. Each has its own password and network."; ade-computer's README, "The launcher"; story W-many; owner,
-  2026-12-14: "add a visual of having multiple ade-computers"). Under them, three cards (story W-three; owner, 2026-12-14: "add coding agents and browser automation
+  "One runs many tasks. Add more to keep customers apart."; each has its own home, password and network: ade-computer's
+  README, "The launcher"; stories W-many, W-many-engagements). Under them, three cards (story W-three; owner, 2026-12-14: "add coding agents and browser automation
   control", "sync to hub"):
   - "Coding agents": Claude Code and the Gemini CLI, installed. Or bring your own. (ade-computer's README.)
   - "Browser automation": Agents open pages, click and test. They ask before sending anything. (ade-skills' `browse`,

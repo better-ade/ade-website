@@ -102,8 +102,9 @@ ade ui
 
 ## Then
 
-- **One ADE Computer per engagement.** A mini PC, a cloud VM or a container on your own Docker. Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools.
-  One computer holds all of the engagement's projects. It is not given your home folder, keys or Docker socket, but agents inside have full
+- **One ADE Computer, many engagements.** A mini PC, a cloud VM or a container on your own Docker. Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools.
+  One computer holds several engagements, each with its own hub and projects, and runs many tasks at once. Engagements in one
+  computer share its user, files and sign-ins: use another computer for a customer you must keep apart. It is not given your home folder, keys or Docker socket, but agents inside have full
   rights: give it nothing you would not give them. The container is in early preview:
   [ask by email]({{ site.preview_url }}){: data-preview-mail=""} or [open a GitHub issue]({{ site.preview_url }}),
   which is public: put nothing private in it.

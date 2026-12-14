@@ -8,8 +8,8 @@ body:
         **This issue is public: anyone can read it.** Put nothing private in it: no key, token or password, no
         customer or company name you would not publish, no address or phone number.
 
-        ADE Computer is an isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools, one per
-        engagement, holding all of its projects, on your own Docker. It is in early preview and not public yet.
+        ADE Computer is an isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools, one for
+        all your engagements, or one each, on your own Docker. It is in early preview and not public yet.
   - type: textarea
     id: use
     attributes:
