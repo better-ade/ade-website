@@ -92,11 +92,13 @@ it was small dev team firms: agencies and dev shops doing client work). The word
 "Planned" in the mockup are the site's **Coming** label.
 
 **Say each thing once, in one short sentence** (owner, 2026-12-14, story W-simple: "simplify", "less wording"). A
-section is a headline, at most one sentence, and the thing itself. A truth that fits two sections goes in one.
+section is a headline, at most one sentence, and the thing itself. A truth that fits two sections goes in one. Six
+sections and 350 words at most: a new visitor understands the page in one minute ("simplify the website", the same
+day). Details live on Get started, the paper and the repos' READMEs.
 
 - **Page title.** "ADE: AI-native delivery environment for product engineers".
 - **Announcement.** "The ADE Computer early preview is open." Link: "Ask for one".
-- **Menu.** Product, How it works, Apps, Security, Channels, Paper (to `/paper/`), GitHub, and the button "Ask for a
+- **Menu.** Product, How it works, Apps, Security, Paper (to `/paper/`), GitHub, and the button "Ask for a
   preview".
 - **Hero.** Eyebrow "ADE Computer · early preview". Headline: "People lead. Agents do the work. Every result is
   verified." Sub-line: "Self-improving AI delivery for product engineers, in a computer you control. Done only when
@@ -110,52 +112,36 @@ section is a headline, at most one sentence, and the thing itself. A truth that 
   "Ticket 42 is Done" "4 tests pass, with proof". A picture of a computer never shows a real project, a name or a key.
 - **The ADE agent.** The logo as a mascot on the window: the hexagon, its three corner nodes, the `>_` prompt as its
   mouth, and two eyes. Its bubble says "Planning…", "Building…", "Tests passed ✓". CSS only.
-- **Runs on.** Mini PCs, Raspberry Pi, Laptops, Desktop computers, ADE Computer cloud (Coming).
-- **Numbers.** "30+ projects delivered with ADE"; "13 personas, ready to use"; "3 AI providers, chosen per role"; "3
-  trackers: ClickUp, Jira, Linear"; then a word in the number's place: "Self-improving" "learns from your corrections,
-  with your OK" (ade-brain's `bin/learn`: rules from the person's corrections, each loaded only once they confirm it).
-  Story W-version-c-fit replaced the keys number.
-- **01 · People lead.** "You own the judgment." "Set it up once per customer, then lead from anywhere."
-  - "Pick a persona": Tech lead, staff engineer, fractional CTO and 10 more, or your own.
-  - "Give it access": Your repos, ClickUp, Jira, Linear, Google Drive.
-  - "One persona per customer": Its own hub, a focus agent per project.
-- **02 · Agents do the work.** "One ADE Computer per engagement." "An Ubuntu desktop with ADE inside: a mini PC, your
-  own cloud VM, or a container on your Docker. Hosted: Coming." A second real picture: a database browser on the
+- **How it works.** "You own the judgment." "Set it up once per customer, then lead from anywhere." Three cards, two
+  points each:
+  - 01 "People lead": Pick one of 13 personas, or your own. Give it your repos, ClickUp, Jira, Linear, Google Drive.
+  - 02 "Agents do the work": `ade dispatch`: one agent per ready ticket. They learn from your corrections, with your OK.
+    (ade-brain's `bin/learn`: rules from the person's corrections, each loaded only once they confirm it.)
+  - 03 "Every result is verified": Failing test first, then the code. A reviewer runs the tests, never the builder.
+- **The computer.** "One ADE Computer per engagement." "An Ubuntu desktop with ADE inside: a mini PC, your own cloud
+  VM, or a container on your Docker. Hosted: Coming." Beside it, a second real picture: a database browser on the
   project's orders table, and `ade setup`'s seven steps (caption: "A real one: `ade setup` beside the project's
-  database."). Beside it:
-  - "ade dispatch": One agent per ready ticket.
-  - "A second opinion": Another AI model reads your work. It never edits.
-  - "Every hub, one page" (Coming): Each hub's agents, and what waits on you.
-  - "Watch the agent's browser" (Coming): Take over any time.
-- **03 · Every result is verified.** "Done means the tests passed." "A reviewer runs them, never the builder."
-  Ticket (Small, with a risk level.), Build (Failing test first.), Review (As deep as the risk.), Verified (Tests run
-  again.), Done (Green only.)
-- **The apps.** "The app and the command." "Use one, or both."
-  - Desktop app, "ADE terminal": A fast desktop terminal built around Claude Code. The screenshot (caption: "Split
-    panes, a live preview, and the scratchpad below."). Claude Code, Codex or any CLI agent, in tabs and split panes;
-    A fleet view with each agent’s real cost; Each session’s edits and pull request, beside it.
-    `curl -fsSL https://ade.ardata.tech/install.sh | bash`. "macOS and Linux (x64 and arm64) · free, no account, no
-    telemetry". Download, Source.
-  - Command line, "ade": ADE in any terminal, with or without the app. A terminal ("any terminal") shows `ade setup`,
-    `ade work projects/api` and `ade web` with ade-cli's own output lines. The ade-cli install line. "macOS and Ubuntu
-    · open source". Source.
-- **Channels.** "Talk to it where you are." "Send a task, say yes. Only you can answer."
-  Telegram and Terminal "Works today"; Slack, Discord, Teams Coming. Each card shows the app's logo above its name;
-  Terminal shows a drawn terminal (story W-logos).
-- **Security and governance.** "Control by default." "Built for client work."
+  database.").
+- **The apps.** "The app and the command." "The tools are free and MIT. You pay your AI provider." The ADE terminal's
+  screenshot (caption: "Split panes, a live preview, and the scratchpad below."), and two cards, each one line and one
+  install command:
+  - Desktop app, "ADE terminal": A fast desktop terminal built around Claude Code.
+    `curl -fsSL https://ade.ardata.tech/install.sh | bash`. "macOS and Linux · no account, no telemetry". Download,
+    Source.
+  - Command line, "ade": ADE in any terminal. The ade-cli install line. "macOS and Ubuntu".
+    Source.
+- **Security and governance.** "Control by default."
   - "Keys in secure storage": Keychain, pass, or a file only you can read. Agents never see them.
   - "Clients stay apart": One hub per client. Client hubs run on Claude. DeepSeek never; Gemini only with your client's
     yes.
   - "Your yes on risk": High-risk work waits for your yes, production included.
   - "A record of every change": Journal, decisions, and commits with the test output.
-  - "Used on real work: ardata's client projects, CAIDen's agents, ardata academy."
-- **What it takes.** "Cost": The tools are free and MIT. You pay your AI provider. Free during the preview. "Setup":
-  `ade setup`: 7 checked steps to a working hub, 2 of them optional. "Your team": One shared hub per client. Each
-  developer keeps their own sign-ins.
+  - One line for the channels that work today, each logo before its name: "Talk to it on Telegram or in the terminal.
+    Only you can answer." Slack, Discord and Teams are not named until they work.
 - **Close.** "Lead the work. Ship it verified." "Tell us about your team. We set up your first ADE Computer with you."
   Button: "Ask for an early preview".
 - **Footer.** "People lead. Agents do the work. Every result is verified." Product (ADE Computer, How it works,
-  Channels), Trust (Security, Source on GitHub, The technical paper), Start (Install, Ask for a preview). "ADE · open
+  Shipped with ADE), Trust (Security, Source on GitHub, The technical paper), Start (Install, Ask for a preview). "ADE · open
   source tools, MIT" · "macOS and Ubuntu". No partner badge (story W-version-c-fit).
 - **Kept from before.** The early-preview mechanism below; the small "or open a GitHub issue" link under the hero's
   buttons; the download count line under them; the light and dark themes and their switch.
@@ -163,9 +149,8 @@ section is a headline, at most one sentence, and the thing itself. A truth that 
 ## The pages
 
 - The site is three pages: the home page, **Get started** and the **technical paper**.
-- **The home page** is the Version C page above, in its order: announcement, menu, hero with the ADE
-  Computer's picture, Runs on, numbers, the three acts, the apps, channels, security, what it takes, the
-  close and its footer. Everything else is on Get started.
+- **The home page** is the page above, in its order: announcement, menu, hero with the ADE Computer's picture, how it
+  works, the computer, the apps, security, the close and its footer. Everything else is on Get started.
 - **Get started** is numbered steps, one command each, then the ADE Computer, the verification commands and what
   ships. The guide, the Repos page
   and the ADE app page are gone; their addresses, and every older address that pointed at them, redirect to the
@@ -206,10 +191,10 @@ GitHub, Gmail, Slack, Outlook, Microsoft Teams and Discord recipes are held). Th
 Muse providers, Gemini in `ade setup`'s live test and an Anthropic API key or DeepSeek for the orchestrator keep their
 label too.
 
-On the home page three more carry it: **every hub on one page** in `ade web` (ade-cli story M4), **the agent's
-browser on the ADE Computer desktop** (story V6) and **ADE Computer in the cloud** ("ADE Computer cloud", "Hosted"),
-and the chat apps beyond Telegram (Slack, Discord, Teams). The paper's Later line still names the cloud until its next
-edition.
+On the home page only one thing carries it: the hosted ADE Computer ("Hosted: Coming"). The page does not name what is
+not merged: **every hub on one page** in `ade web` (ade-cli story M4), **the agent's browser on the ADE Computer
+desktop** (story V6), and the chat apps beyond Telegram (Slack, Discord, Teams). The paper's Later line still names the
+cloud until its next edition.
 
 **Later** is one quiet line without labels: Kimi and ChatGPT, ADE Computer in the cloud, keys per hub, the `codesec`
 plugin, Telegram commands for status and progress. Every sentence that says approvals happen on Telegram says what

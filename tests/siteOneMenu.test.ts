@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { builtPages, parse, readBuilt, readSite } from "./paths";
 
 /** Story W-one-menu: every page has the home page's menu (_includes/header.html). */
-const MENU = ["Product", "How it works", "Apps", "Security", "Channels", "Paper", "GitHub", "Ask for a preview"];
-const SECTIONS = ["#computer", "#how", "#apps", "#security", "#channels"];
+const MENU = ["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask for a preview"];
+const SECTIONS = ["#computer", "#how", "#apps", "#security"];
 const pages = builtPages().map((path) => ({ path, doc: parse(readBuilt(path)) }));
 const home = pages.find((p) => p.path === "index.html")!.doc;
 const said = (el: Element) => (el.textContent ?? "").replace(/\s+/g, " ").trim();
@@ -20,10 +20,10 @@ describe("one_menu", () => {
 
   it("off the home page, the brand and the section links go to the home page, whose sections exist", () => {
     for (const id of SECTIONS) expect(home.getElementById(id.slice(1)), id).not.toBeNull();
-    expect(links(home).slice(0, 5).map((a) => a.getAttribute("href"))).toEqual(SECTIONS);
+    expect(links(home).slice(0, SECTIONS.length).map((a) => a.getAttribute("href"))).toEqual(SECTIONS);
     expect(home.querySelector("header.vc-header .vc-brand")!.getAttribute("href")).toBe("#top");
     for (const { path, doc } of pages.filter((p) => p.path !== "index.html")) {
-      expect(links(doc).slice(0, 5).map((a) => a.getAttribute("href")), path).toEqual(SECTIONS.map((s) => "/" + s));
+      expect(links(doc).slice(0, SECTIONS.length).map((a) => a.getAttribute("href")), path).toEqual(SECTIONS.map((s) => "/" + s));
       expect(doc.querySelector("header.vc-header .vc-brand")!.getAttribute("href"), path).toBe("/");
     }
   });

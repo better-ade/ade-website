@@ -9,7 +9,8 @@ import { parse, readBuilt, readRepo } from "./paths";
  * Story W-home-dec9 (home_word_cap) adds the terminal card's new line and Google Drive within the same cap: it cuts
  * "Client hubs: Claude, or Gemini with the client's yes." from Available now, which Security and Cost still say (owner
  * pick A, 2026-12-09).
- * Story W-simple (owner, 2026-12-14: "simplify", "less wording") says each thing once: the cap is 600.
+ * Story W-simple (owner, 2026-12-14: "simplify", "less wording") says each thing once: the cap was 600.
+ * Then "simplify the website": six sections a new visitor reads in a minute, so the cap is 350.
  * Its sections are held in tests/siteVersionC.test.ts.
  */
 const home = parse(readBuilt("index.html"));
@@ -29,8 +30,8 @@ function visibleWords(doc: Document): number {
 }
 
 describe("home_word_count", () => {
-  it("the visible home page text is 600 words or fewer", () => {
-    expect(visibleWords(home)).toBeLessThanOrEqual(600);
+  it("the visible home page text is 350 words or fewer", () => {
+    expect(visibleWords(home)).toBeLessThanOrEqual(350);
   });
 });
 

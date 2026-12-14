@@ -70,7 +70,7 @@ describe("every page", () => {
     for (const { path, doc } of SHARED) {
       const items = [...doc.querySelectorAll("#site-nav a")].map((a) => (a.textContent ?? "").trim());
       // Story W-one-menu: the home page's menu, on every page.
-      expect(items, path).toEqual(["Product", "How it works", "Apps", "Security", "Channels", "Paper", "GitHub", "Ask for a preview"]);
+      expect(items, path).toEqual(["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask for a preview"]);
       expect(doc.querySelector(".brand small"), path).toBeNull();
     }
   });
