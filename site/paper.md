@@ -24,7 +24,7 @@ ADE (an AI delivery environment) is an open set of tools and working rules that 
 while a person stays in control. Its central rule is simple: **work is Done only when a verification command passes, and
 that command is run by an agent other than the one that built the work.** Around that rule ADE adds roles, risk-scaled
 review, a per-project memory, separate computers, a control surface on the owner's phone, and a security model designed so agents never need a key. This paper describes the method, the architecture, the security model and what we learned
-building ADE with ADE: 142 pull requests merged across eight repositories in the first four days (as of 23 November 2026), and 436 across ten repositories from 20 November to 9 December (as of 9 December 2026); all 17 adversarial reviews with a recorded verdict in the first days found at least one blocking flaw before merge.
+building ADE with ADE: 142 pull requests merged across eight repositories in the first four days (as of 23 November 2026), and 500 across ten repositories from 20 November to 14 December (as of 14 December 2026); all 17 adversarial reviews with a recorded verdict in the first days found at least one blocking flaw before merge.
 
 *ADE was conceived in May 2025; this paper reports on the system as built and released in November and December 2026.*
 
@@ -127,7 +127,7 @@ Its layout is deliberately plain:
 | `<folder>/ACCESS.md` | Which repositories, machines and services the folder may touch, and where each credential lives (by name) |
 | `memory/` | The memory index and the owner's confirmed preferences and corrections |
 | `journal/` | One dated file per day: what happened, by whom, and why |
-| `bin/` | The hub's own scripts: `work`, `chat`, `sessions`, `sync`, `keys`, `adopt`, `checkin`, `learn`, `update`, `brain` and others |
+| `bin/` | The hub's own scripts: `work`, `chat`, `sessions`, `sync`, `keys`, `link`, `adopt`, `checkin`, `learn`, `update`, `brain` and others |
 
 Every session starts by reading its folder's state and the recent journal, and ends by updating them. A hook at
 compaction time writes the state before the conversation is summarised, so nothing in progress is lost.
@@ -145,6 +145,10 @@ hooks, permissions, folder settings or the list of template-owned files always w
 **A hub changes hands.** `ade hub import <url>` brings in someone's hub: `--share` joins it, `--handover` makes it
 yours, and `--clone` starts a new hub of your own from it (ade-cli 0.2.11, through ade-brain's `bin/adopt`). No secret
 is copied; keys travel as section 5 describes. A hub runs from any path on any machine (ade-brain 1.1.0).
+
+**A hub reads another, read-only.** Since ade-brain 1.4.0, `bin/link` links another hub: it keeps a fetch of that
+hub's newest commit, never checked out or pushed, and `bin/sync --auto` refreshes it. Its text reaches an agent one
+way only, `bin/context hubs/<name>`, quoted and capped; the briefing and the brain never read it.
 
 ### 3.2 Roles
 
@@ -172,7 +176,9 @@ What the owner teaches (a correction, a preference, a rule for one folder) is ca
 the morning briefing as quoted data, and only becomes part of the agents' context after the owner confirms it at a
 terminal. Entries are scanned for instruction-like content before they load, so a planted "rule" cannot steer an agent.
 Since ade-brain 1.3.0 an agent can also record what the work taught (`bin/learn work`): a note with a checked source, a
-commit or a file line, which waits, unseen, until the person confirms it; confirmed notes are not searched yet.
+commit or a file line, which waits, unseen, until the person confirms it. Since 1.4.0 the Stop hook
+asks for a note once a session, after the agent's own commit; the person can confirm it from Telegram; and
+`bin/brain search` finds a confirmed note in its own folder and at the hub root.
 `bin/brain eval` (1.2.0) runs the owner's own questions through the same search and reports hit@1, hit@5 and MRR; a
 drop is written to the journal at session end.
 
@@ -189,8 +195,9 @@ One container is one computer: an Ubuntu desktop served to the browser on the ow
 volume, its own network and its own desktop password, holding one engagement or several with their projects, and
 optionally saved as an image. It is a container, not a separate machine: it reaches the internet and, on Docker Desktop, services listening on
 the host. Inside it, ADE is installed from its tagged release, checked against published checksums.
-The image (v0.1.5) also carries Claude Code, the Gemini CLI, the ADE terminal, VS Code, the Brave browser, DBeaver and
-the psql, mysql and sqlite3 clients.
+The image (v0.1.8) also carries Claude Code, the Gemini CLI, the ADE terminal, VS Code, the Brave browser, DBeaver and
+the psql, mysql, sqlite3 and redis-cli clients. Since v0.1.7 it has a PDF viewer (Atril) and LibreOffice Writer, Calc
+and Impress.
 
 ### 3.7 Data flow: a request from the owner's phone
 
@@ -238,6 +245,8 @@ Since v0.32.0 each session has a live Changes panel with its edits and a read-on
 comments on lines go to the agent as one prompt. Since v0.34.0 the Linux builds are x64 and arm64; saved SSH sessions
 open in a tab (v0.35.0), slides and sheets open in the app (v0.36.0), and saved database connections (psql, mysql or
 sqlite3) and Redis connections (redis-cli) open in a tab too (v0.37.0).
+The Scratchpad attaches a PDF and sub-terminals sit in a strip on the right (v0.38.0), and a Recent tab lists the
+changed files by date (v0.39.0).
 
 ## 4. The owner's control surface
 
@@ -260,7 +269,7 @@ The owner should not have to sit at a terminal. ADE's chat channel connects the 
 
 The design assumption is that an agent can be wrong, confused, or steered by content it reads. So:
 
-1. **Keys live in secure storage** (the macOS keychain, or ade-secrets on top of it), typed only at a hidden prompt in the owner's own terminal. The design goal is that agents never need a value: Claude Code receives a key through its key helper when it needs it, and `ACCESS.md` and `hub.conf` hold names and locations only. This held for every key ADE manages; section 6 reports the one time a credential reached an agent's output, through a tool outside that design, and what changed afterwards.
+1. **Keys live in secure storage** (the macOS keychain, or ade-secrets on top of it), typed only at a hidden prompt in the owner's own terminal, or in a 1Password vault that `bin/secret` only reads, through the `op` CLI (ade-brain 1.4.0). The design goal is that agents never need a value: Claude Code receives a key through its key helper when it needs it, and `ACCESS.md` and `hub.conf` hold names and locations only. This held for every key ADE manages; section 6 reports the one time a credential reached an agent's output, through a tool outside that design, and what changed afterwards.
 
    <figure class="paper-fig">
    <img src="{{ '/assets/img/paper/keys.svg' | relative_url }}" alt="Figure 4. Where a key can and cannot go. A key is typed once, at a hidden prompt; Claude Code receives it at request time; an agent&#x27;s shell has no path to the value, and the guard refuses the commands that would print one." loading="lazy">
@@ -277,7 +286,7 @@ The design assumption is that an agent can be wrong, confused, or steered by con
 4. **Content is data.** Messages, pages and files an agent reads never become instructions (the prompt-injection risk catalogued by OWASP [6]); the rules say so, and the
    skills that read external content repeat it.
 5. **Refuse the known token-printing commands.** Owner-level settings refuse a list of commands that print a credential, for every session and agent, in addition to the guard. This is a deny-list, not a default deny: it narrows a known risk and does not replace isolation (section 8).
-6. **Keys go to one person, sealed to them.** Handing a hub over or sharing it used to end with "send me your keys". `bin/keys share` seals the chosen keys with age to one person: to the public SSH keys GitHub publishes for them (their fingerprints are shown, and the sender confirms), or to a one-off age key they make. The values go from secure storage into age through a pipe, never into a file, an argument, git or a server. The sealed block can travel any way, by chat or email; only that person's private key opens it. `bin/keys receive` checks the hub and the expiry and stores the keys straight into the recipient's own secure storage, listing names, never values. age does not prove who sealed a block, so the sender signs its contents with their SSH key before sealing, and the signature travels inside the seal. `bin/keys receive` checks it against the keys GitHub publishes for that sender and shows `verified` with the key's fingerprint. It refuses a block that was changed after signing, signed by a key the sender does not publish, or sealed to someone else and passed on; with `--from <user>` it refuses any other sender. An unsigned block still shows as not verified, and either way receive asks before storing anything. With `--link`, share posts the sealed block to a Onetime Secret service instead and prints a link that opens once; the service holds only ciphertext, and if receive then refuses the block, it keeps the sealed copy so the receiver can try again.
+6. **Keys go to one person, sealed to them.** Handing a hub over or sharing it used to end with "send me your keys". `bin/keys share` seals the chosen keys with age to one person: to the public SSH keys GitHub publishes for them (their fingerprints are shown, and the sender confirms), or to a one-off age key they make, including the post-quantum kind that age 1.4 makes by default (ade-brain 1.4.0). The values go from secure storage into age through a pipe, never into a file, an argument, git or a server. The sealed block can travel any way, by chat or email; only that person's private key opens it. `bin/keys receive` checks the hub and the expiry and stores the keys straight into the recipient's own secure storage, listing names, never values. age does not prove who sealed a block, so the sender signs its contents with their SSH key before sealing, and the signature travels inside the seal. `bin/keys receive` checks it against the keys GitHub publishes for that sender and shows `verified` with the key's fingerprint. It refuses a block that was changed after signing, signed by a key the sender does not publish, or sealed to someone else and passed on; with `--from <user>` it refuses any other sender. An unsigned block still shows as not verified, and either way receive asks before storing anything. With `--link`, share posts the sealed block to a Onetime Secret service instead and prints a link that opens once; the service holds only ciphertext, and if receive then refuses the block, it keeps the sealed copy so the receiver can try again.
 
    <figure class="paper-fig">
    <img src="{{ '/assets/img/paper/sharing.svg' | relative_url }}" alt="Figure 5. Keys signed by the sender and sealed to one person. Values go from the sender&#x27;s secure storage into age through a pipe; the sealed block can travel any way, and only the recipient&#x27;s private key opens it, straight into their own secure storage." loading="lazy">
@@ -300,26 +309,26 @@ The design assumption is that an agent can be wrong, confused, or steered by con
 
 We built ADE with its own method, in the open. The first build took four days (20 to 23 November 2026); its numbers are
 as of 23 November 2026, 14:10 UTC, and are kept here as they were counted. The second column counts the same way over a
-longer window, from 20 November to 9 December 2026, 08:45 UTC; its numbers are as of 9 December 2026. It adds two
-repositories the first count did not include: ade-terminal (the ADE terminal, built since February 2026, with 176 pull
+longer window, from 20 November to 14 December 2026, 09:27 UTC; its numbers are as of 14 December 2026. It adds two
+repositories the first count did not include: ade-terminal (the ADE terminal, built since February 2026, with 193 pull
 requests merged in all; only those from 20 November are counted) and ade-drill (the nightly tests across the
 repositories, from 24 November). Two are not counted: ade-metrics (one pull request, on 8 December) and the `.github`
 repository (six). A count is the pull requests GitHub lists as merged in the window; a release is the repository's
-latest on 9 December 2026.
+latest on 14 December 2026.
 
-| Repository | Merged, 20 to 23 Nov | Merged, 20 Nov to 9 Dec | Latest release |
+| Repository | Merged, 20 to 23 Nov | Merged, 20 Nov to 14 Dec | Latest release |
 |---|---|---|---|
-| ade-cli | 56 | 115 | v0.2.22 |
-| ade-brain | 46 | 103 | v1.3.0 |
+| ade-cli | 56 | 119 | v0.2.24 |
+| ade-brain | 46 | 123 | v1.4.0 |
 | ade-skills | 19 | 27 | v0.14.0 |
-| ade-website | 8 | 60 | (site) |
-| ade-secrets | 4 | 9 | v0.3.1 |
+| ade-website | 8 | 71 | (site) |
+| ade-secrets | 4 | 10 | v0.3.1 |
 | ade-method | 3 | 12 | v2.4.0 |
 | ade-agent-registry | 3 | 4 | v1.1.0 |
-| ADE Computer | 3 | 13 | v0.1.5 |
-| ade-terminal | (not counted) | 81 | v0.37.0 |
-| ade-drill | (none) | 12 | v0.1.0 |
-| **Total** | **142** | **436** | |
+| ADE Computer | 3 | 21 | v0.1.8 |
+| ade-terminal | (not counted) | 98 | v0.39.1 |
+| ade-drill | (none) | 15 | v0.1.0 |
+| **Total** | **142** | **500** | |
 
 The review figures below are from the first build and were not counted again: the hub's journal after 23 November
 does not record each adversarial verdict in the same form.
@@ -351,6 +360,11 @@ deny rules for every token-printing command, a rule that test inputs for shell-p
 pass through a shell, and empty credential folders for test runs. We report it because it is the clearest evidence for
 the paper's thesis: agents make mistakes with confidence, and the defence is layers that do not depend on the agent
 being right.
+
+**An upstream release turned main red.** Homebrew's age 1.4.0 makes post-quantum keys by default, and `bin/keys
+share` accepted only the older form. Once the macOS runners had it, ade-brain's verification command failed on main;
+the Linux run, on Ubuntu's older age, stayed green. Hub pull requests waited until the fix (story KP1, high risk: a
+thorough review and an adversarial pass) merged, and the release that followed, 1.4.0, carries it.
 
 ## 7. Related work
 
