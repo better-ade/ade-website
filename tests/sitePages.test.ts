@@ -70,7 +70,7 @@ describe("every page", () => {
     for (const { path, doc } of SHARED) {
       const items = [...doc.querySelectorAll("#site-nav a")].map((a) => (a.textContent ?? "").trim());
       // Story W-one-menu: the home page's menu, on every page.
-      expect(items, path).toEqual(["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask for a preview"]);
+      expect(items, path).toEqual(["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask us to set one up"]);
       expect(doc.querySelector(".brand small"), path).toBeNull();
     }
   });
@@ -320,6 +320,25 @@ describe("ADE Computer is available (story W-computer-available)", () => {
       const said = words(doc).replace(/VS Code['’]s open-source build/g, "");
       expect(said.match(/\bVS Code\b|\bBrave\b/g) ?? [], path).toEqual([]);
     }
+  });
+});
+
+/** Story W-computer-available-2: no link still calls ADE Computer a preview. */
+describe("no link calls ADE Computer a preview (story W-computer-available-2)", () => {
+  const said = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
+
+  it("ask_links: no built page has a link that says Ask for a preview; the header and the home page's Start menu say Ask us to set one up", () => {
+    for (const { path, doc } of PAGES) {
+      expect([...doc.querySelectorAll("a")].map(said).filter((t) => /ask for (a|an early) preview/i.test(t)), path).toEqual([]);
+      const header = doc.querySelector("header.vc-header a[data-preview-mail]");
+      expect(said(header), path).toBe("Ask us to set one up");
+      expect(header!.getAttribute("href"), path).toBe(PREVIEW_URL);
+    }
+    const home = PAGES.find((p) => p.path === "index.html")!.doc;
+    const start = [...home.querySelectorAll('footer nav[aria-label="Start"] a')];
+    expect(start.map(said)).toEqual(["Get started", "Install", "Ask us to set one up"]);
+    expect(start[2].getAttribute("href")).toBe(PREVIEW_URL);
+    expect(start[2].hasAttribute("data-preview-mail")).toBe(true);
   });
 });
 

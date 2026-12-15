@@ -72,7 +72,7 @@ Alternates:
   goes there. The image carries VSCodium and Chromium, never "VS Code" or "Brave".
 - **Ask us to set it up.** "or ask us to set one up" under the hero's buttons, "Ask us to set it up" in the close and at
   the end of Get started's ADE Computer item: each opens an email to the preview address (the mailbox "preview" at
-  ardata.tech), with the subject "ADE Computer early preview" and a short body asking what they would use it for, their
+  ardata.tech), with the subject "Set up an ADE Computer" and a short body asking what they would use it for, their
   team size and their platform. The address is never written in a page: a small script (`site/assets/js/preview.js`)
   builds the link on click. Without JavaScript each opens this repo's issue form
   (`.github/ISSUE_TEMPLATE/ade-computer-preview.yml`). The form itself says that an issue is public.
@@ -108,8 +108,8 @@ day). Details live on Get started, the paper and the repos' READMEs.
 - **Page title.** "ADE: AI-native delivery environment for product engineers".
 - **Announcement.** None: the hero says it (story W-computer-available; owner, 2026-12-16: "do we need this on the
   site?").
-- **Menu.** Product, How it works, Apps, Security, Paper (to `/paper/`), GitHub, and the button "Ask for a
-  preview".
+- **Menu.** Product, How it works, Apps, Security, Paper (to `/paper/`), GitHub, and the button "Ask us to
+  set one up".
 - **Hero.** Eyebrow "ADE Computer · available now". Headline: "People lead. Agents do the work. Every result is
   verified." Sub-line: "Self-improving AI delivery for product engineers, in a computer you control. Done only when
   the tests pass." Buttons: "Get an ADE Computer" (to Get started's ADE Computer item) and "See how it works". Under
@@ -159,7 +159,7 @@ day). Details live on Get started, the paper and the repos' READMEs.
 - **Close.** "Lead the work. Ship it verified." "Start one yourself, or tell us about your team and we set it up with
   you." Buttons: "Get started" (to Get started's ADE Computer item) and "Ask us to set it up".
 - **Footer.** "People lead. Agents do the work. Every result is verified." Product (ADE Computer, How it works,
-  Shipped with ADE), Trust (Security, Source on GitHub, The technical paper), Start (Install, Ask for a preview). "ADE · open
+  Shipped with ADE), Trust (Security, Source on GitHub, The technical paper), Start (Install, Ask us to set one up). "ADE · open
   source tools, MIT" · "macOS and Ubuntu". No partner badge (story W-version-c-fit).
 - **Kept from before.** The email and issue form of "Ask us to set it up" (ADE Computer, above); the download count
   line under the hero's buttons; the light and dark themes and their switch.

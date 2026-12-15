@@ -38,6 +38,6 @@
      meant a CSS change could be invisible for ten minutes after shipping. -->
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<!-- Builds the early-preview email link on click, so no address is written in a page. A file of the site's own,
+<!-- Builds the email link on click, so no address is written in a page. A file of the site's own,
      which the policy's script-src 'self' already allows: no nonce, no hash and no wider allowance is needed. -->
 <script defer src="{{ '/assets/js/preview.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

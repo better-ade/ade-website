@@ -112,7 +112,10 @@ describe("the script builds the email on click", () => {
     expect(query).not.toMatch(/[+\s]/);
     const parts = Object.fromEntries(query.split("&").map((kv) => kv.split("=").map(decodeURIComponent)));
     expect(Object.keys(parts)).toEqual(["subject", "body"]);
-    expect(parts.subject).toBe("ADE Computer early preview");
+    // Story W-computer-available-2: it asks for help setting one up, not for a preview.
+    expect(parts.subject).toBe("Set up an ADE Computer");
+    expect(parts.body).toContain("I would like help setting up an ADE Computer.");
+    expect(`${parts.subject}\n${parts.body}`).not.toMatch(/preview/i);
     const lines = parts.body.split("\n").filter((l: string) => l.trim() !== "");
     expect(lines.length).toBeLessThanOrEqual(6);
     expect(parts.body).toMatch(/What would you use it for\?/);
@@ -136,6 +139,17 @@ describe("the address is never in a page as plain text", () => {
       expect(built.match(/preview\s*(@|&#0*64;|&#x0*40;|&commat;|%40|\(at\)|\[at\])\s*ardata/gi) ?? [], page).toEqual([]);
       expect(parse(built).body.textContent!.includes(ADDRESS), page).toBe(false);
     }
+  });
+
+  it("the script's top comment names the link it serves, Ask us to set one up, not a preview (story W-computer-available-2)", () => {
+    const top = script.slice(0, script.indexOf("(function"));
+    expect(top.split("\n")[0]).toBe('// ADE website: "Ask us to set one up" opens an email.');
+    expect(top).not.toMatch(/early preview|Ask for/i);
+    // So does the comment in head.html that loads it.
+    const head = readSite("_includes/head.html");
+    const comment = head.slice(head.lastIndexOf("<!--", head.indexOf("/assets/js/preview.js")), head.indexOf("/assets/js/preview.js"));
+    expect(comment).toMatch(/^<!-- Builds the email link on click/);
+    expect(comment).not.toMatch(/preview/i);
   });
 
   it("nor does the script's own source: it joins the parts when asked", () => {

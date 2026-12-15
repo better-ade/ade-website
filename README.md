@@ -64,8 +64,8 @@ This repo is the site that describes them.
     today, and each of the rest carries its own Coming label.
   - `sitePaper`: the technical paper's page. One `h1`, in the sitemap and the menu,
     on every page but the home page; its table of contents, tables, figures (the site's own
-    files, caption as alt text), references and PDF link; and its roles, releases,
-    services and plugins against the repos.
+    files, caption as alt text), references and PDF link; the PDF's text names the image's
+    release and apps (VSCodium and Chromium); and its roles, releases, services and plugins against the repos.
   - `siteCsp`, `siteThemeContrast`, `fetchInstallers`: the content security policy on
     every page (scripts connect to nothing but the site), the light/dark contrast rule,
     and the installer copy script.
@@ -97,7 +97,8 @@ This repo is the site that describes them.
 ## Verification command
 
 Needs Node 22, Ruby 3.3 with Bundler, Playwright's Chromium and WebKit (`npx playwright install chromium webkit`
-after `npm ci`; CI adds `--with-deps`), and checkouts of ade-cli, ade-brain, ade-method,
+after `npm ci`; CI adds `--with-deps`), `pdftotext` (poppler: `brew install poppler`, or `poppler-utils` on Ubuntu),
+and checkouts of ade-cli, ade-brain, ade-method,
 ade-agent-registry, ade-skills, ade-secrets and ade-computer at `main`: in `./repos/<name>` (what CI
 makes), in `../<name>`, or at the paths in `ADE_CLI_DIR`, `ADE_BRAIN_DIR`, `ADE_METHOD_DIR`,
 `ADE_REGISTRY_DIR`, `ADE_SKILLS_DIR`, `ADE_SECRETS_DIR` and `ADE_COMPUTER_DIR`. The site is built before the tests, because

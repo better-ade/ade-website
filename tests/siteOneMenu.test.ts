@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { builtPages, parse, readBuilt, readSite } from "./paths";
 
 /** Story W-one-menu: every page has the home page's menu (_includes/header.html). */
-const MENU = ["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask for a preview"];
+const MENU = ["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask us to set one up"];
 const SECTIONS = ["#computer", "#how", "#apps", "#security"];
 const pages = builtPages().map((path) => ({ path, doc: parse(readBuilt(path)) }));
 const home = pages.find((p) => p.path === "index.html")!.doc;

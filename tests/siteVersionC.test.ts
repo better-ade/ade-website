@@ -75,7 +75,7 @@ describe("vc_sections", () => {
     expect(texts(".vc-eyebrow")).toEqual([
       "ADE Computer · available now", "How it works", "The computer", "The apps", "Security and governance",
     ]);
-    expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask for a preview"]);
+    expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask us to set one up"]);
     expect(texts("#apps .vc-lede")).toEqual(["A fast desktop terminal built around Claude Code.", "ADE in any terminal."]);
     expect(said(home.querySelector("#security .vc-talk"))).toBe("Talk to it on Telegram or in the terminal. Only you can answer.");
     // "Soon" and "Planned" read as Coming; neither word is left on the page.
@@ -150,7 +150,7 @@ describe("vc_preview", () => {
   it("every 'Ask' link is a data-preview-mail link that falls back to the issue form", () => {
     const asks = [...home.querySelectorAll("a")].filter((a) => /^(or )?ask\b/i.test(said(a)));
     expect(asks.map((a) => said(a))).toEqual([
-      "Ask for a preview", "or ask us to set one up", "Ask us to set it up", "Ask for a preview"]);
+      "Ask us to set one up", "or ask us to set one up", "Ask us to set it up", "Ask us to set one up"]);
     for (const a of asks) {
       expect(a.getAttribute("href")).toBe(FORM_URL);
       expect(a.hasAttribute("data-preview-mail")).toBe(true);
@@ -229,6 +229,22 @@ describe("computer_available", () => {
     const close = designDoc.querySelector("#start")!;
     expect([...close.querySelectorAll("a")].map((a) => said2(a))).toEqual(AVAILABLE.closeButtons);
     expect(plain(designDoc.body.textContent ?? "")).not.toMatch(/early preview|Tell us about your team\. We set up/);
+  });
+
+  // Story W-computer-available-2: the header button and the Start menu say "Ask us to set one up", and the email's
+  // subject is "Set up an ADE Computer", in docs/messaging.md and the design as on the page.
+  it("ask_words: docs/messaging.md and the design name the header button and Start menu Ask us to set one up, and the email's new subject", () => {
+    const words = plain(messaging);
+    expect(words).not.toMatch(/Ask for a preview|ADE Computer early preview/);
+    expect(words).toContain('the subject "Set up an ADE Computer"');
+    expect(words).toContain('GitHub, and the button "Ask us to set one up"');
+    expect(words).toContain("Start (Install, Ask us to set one up)");
+    const links = [...designDoc.querySelectorAll("a")].map((a) => said2(a));
+    expect(links.filter((t) => /ask for a preview/i.test(t))).toEqual([]);
+    const header = [...designDoc.querySelectorAll('a.btn-ink[href="#preview-mail"]')].map((a) => said2(a));
+    expect(header).toEqual(["Ask us to set one up"]);
+    const start = [...designDoc.querySelectorAll('nav[aria-label="Start"] a')].map((a) => said2(a));
+    expect(start).toEqual(["Install", "Ask us to set one up"]);
   });
 });
 
@@ -646,7 +662,7 @@ const design = readFileSync(resolve(__dirname, "../docs/design/version-c.dc.html
 describe("fit_paper", () => {
   it("the menu has Paper between Security and GitHub, and the footer's Trust column has The technical paper", () => {
     expect(texts(".vc-header nav a")).toEqual(
-      ["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask for a preview"]);
+      ["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask us to set one up"]);
     const paper = [...home.querySelectorAll(".vc-header nav a")].find((a) => said(a) === "Paper")!;
     expect(paper.getAttribute("href")).toBe("/paper/");
     const trust = home.querySelector('footer.vc-footer nav[aria-label="Trust"]')!;

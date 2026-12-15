@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { BUILT, REPOS, builtPages, parse, readBuilt, readRepo, readSite } from "./paths";
@@ -126,6 +127,20 @@ describe("the technical paper's page", () => {
     expect(print).toMatch(/\.site-header, \.site-footer, \.skip, \.paper-actions\s*\{\s*display:\s*none/);
     expect(print).toMatch(/\.prose table\s*\{[^}]*display:\s*table/);
     expect(css).toMatch(/@page\s*\{\s*size:\s*A4/);
+  });
+
+  // Story W-computer-available-2: the PDF is rebuilt from the paper's source, which names the image's apps as
+  // ade-computer v0.1.9 ships them. Its text is read with pdftotext (poppler; CI installs it).
+  it("paper_pdf_apps: the PDF's text says the image is v0.1.9 with VSCodium and Chromium, and names neither VS Code nor Brave as its apps", () => {
+    const raw = execFileSync("pdftotext", ["-enc", "UTF-8", join(BUILT, PDF), "-"], { encoding: "utf8" });
+    // A word the column hyphenated at a line end is joined again; then one space between words.
+    const pdf = raw.replace(/-\n(?=\S)/g, "").replace(/\s+/g, " ");
+    expect(pdf).toContain("The image (v0.1.9) also carries");
+    expect(pdf).toMatch(/VSCodium \(VS Code['’]s open-?source build\)/);
+    expect(pdf).toContain("the Chromium browser");
+    expect(pdf).not.toContain("The image (v0.1.8)");
+    expect(pdf).not.toMatch(/early preview/i);
+    expect(pdf.replace(/VS Code['’]s open-?source build/g, "").match(/\bVS Code\b|\bBrave\b/g) ?? []).toEqual([]);
   });
 });
 
