@@ -20,6 +20,7 @@ export const REPOS = {
   registry: process.env.ADE_REGISTRY_DIR!,
   skills: process.env.ADE_SKILLS_DIR!,
   secrets: process.env.ADE_SECRETS_DIR!,
+  computer: process.env.ADE_COMPUTER_DIR!,
 };
 export const readRepo = (repo: keyof typeof REPOS, path: string) => readFileSync(resolve(REPOS[repo], path), "utf8");
 

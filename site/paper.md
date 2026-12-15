@@ -104,7 +104,7 @@ are separate):
 | **ade-skills** | Plugins: connectors (ClickUp, Jira, Linear, Google Drive, Orgo), ElevenLabs and Fish Audio for voice, the connector recipes `ade connect` reads, and the guard |
 | **ade-agent-registry** | Specialist agents (support, sysadmin and others), loaded only when a task needs one |
 | **ade-secrets** | A local key store (the system keychain, pass or age) and a terminal vault; it never runs inside an agent session |
-| **ADE Computer** | An isolated Ubuntu desktop image with ADE, the ADE terminal and the usual tools (early preview) |
+| **ADE Computer** | An isolated Ubuntu desktop image with ADE, the ADE terminal and the usual tools |
 | **ade-drill** | Nightly tests across the repositories |
 
 <figure class="paper-fig">
@@ -195,9 +195,9 @@ One container is one computer: an Ubuntu desktop served to the browser on the ow
 volume, its own network and its own desktop password, holding one engagement or several with their projects, and
 optionally saved as an image. It is a container, not a separate machine: it reaches the internet and, on Docker Desktop, services listening on
 the host. Inside it, ADE is installed from its tagged release, checked against published checksums.
-The image (v0.1.8) also carries Claude Code, the Gemini CLI, the ADE terminal, VS Code, the Brave browser, DBeaver and
-the psql, mysql, sqlite3 and redis-cli clients. Since v0.1.7 it has a PDF viewer (Atril) and LibreOffice Writer, Calc
-and Impress.
+The image (v0.1.9) also carries Claude Code, the Gemini CLI, the ADE terminal, VSCodium (VS Code's open-source build),
+the Chromium browser, DBeaver and the psql, mysql, sqlite3 and redis-cli clients. Since v0.1.7 it has a PDF viewer
+(Atril) and LibreOffice Writer, Calc and Impress.
 
 ### 3.7 Data flow: a request from the owner's phone
 

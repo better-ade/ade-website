@@ -7,16 +7,10 @@
 <a class="skip" href="#main">Skip to content</a>
 {%- comment -%}
   The Version C home page (story W-version-c; design docs/design/version-c.dc.html; copy docs/messaging.md). It has
-  its own announcement and footer, as the design does; the other pages keep _includes/footer.html. The menu is
-  _includes/header.html, the same on every page (story W-one-menu).
+  its own footer, as the design does; the other pages keep _includes/footer.html. The menu is _includes/header.html,
+  the same on every page (story W-one-menu). No announcement bar: the hero says ADE Computer is available (story
+  W-computer-available).
 {%- endcomment %}
-<div class="vc-announce">
-  <div class="vc-wrap">
-    <span class="vc-dot live" aria-hidden="true"></span>
-    <span>The ADE Computer early preview is open.</span>
-    <a href="{{ site.preview_url }}" data-preview-mail><span>Ask for one</span></a>
-  </div>
-</div>
 {% include header.html %}
 <main id="main">
 {{ content }}

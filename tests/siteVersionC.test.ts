@@ -31,9 +31,10 @@ const said = (el: Element | null) => {
 };
 const texts = (sel: string, root: ParentNode = home) => [...root.querySelectorAll(sel)].map((e) => said(e));
 
-/** The page's six sections (story W-simple), in order: the element that holds each, and its heading. */
+/** The page's six sections (story W-simple), in order: the element that holds each, and its heading. Story
+ * W-computer-available took the announcement bar off (owner, 2026-12-16: "do we need this on the site?"): the menu
+ * comes first. */
 const SECTIONS: [string, string][] = [
-  [".vc-announce", ""],
   ["header.vc-header", ""],
   ["main > section#top", "People lead. Agents do the work. Every result is verified."],
   ["main > section#how", "You own the judgment."],
@@ -65,15 +66,14 @@ describe("vc_sections", () => {
     }
     expect(texts("main h2")).toEqual(SECTIONS.filter(([s, h]) => h && !s.endsWith("#top")).map(([, h]) => h));
     expect(texts("main h3")).toEqual(H3S);
-    // The labels, the announcement and the points, word for word.
-    expect(said(home.querySelector(".vc-announce"))).toBe("The ADE Computer early preview is open. Ask for one");
+    // The labels and the points, word for word.
     expect(texts("#how .vc-checks li")).toEqual([
       "Pick one of 13 personas, or your own.", "Give it your repos, ClickUp, Jira, Linear, Google Drive.",
       "ade dispatch: agents on everything that's ready, side by side.", "They learn from your corrections, with your OK.",
       "Failing test first, then the code.", "A reviewer runs the tests, never the builder.",
     ]);
     expect(texts(".vc-eyebrow")).toEqual([
-      "ADE Computer · early preview", "How it works", "The computer", "The apps", "Security and governance",
+      "ADE Computer · available now", "How it works", "The computer", "The apps", "Security and governance",
     ]);
     expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask for a preview"]);
     expect(texts("#apps .vc-lede")).toEqual(["A fast desktop terminal built around Claude Code.", "ADE in any terminal."]);
@@ -147,16 +147,88 @@ describe("vc_csp", () => {
 });
 
 describe("vc_preview", () => {
-  it("every 'Ask for' link is a data-preview-mail link that falls back to the issue form", () => {
-    const asks = [...home.querySelectorAll("a")].filter((a) => /^Ask for/.test(said(a)));
+  it("every 'Ask' link is a data-preview-mail link that falls back to the issue form", () => {
+    const asks = [...home.querySelectorAll("a")].filter((a) => /^(or )?ask\b/i.test(said(a)));
     expect(asks.map((a) => said(a))).toEqual([
-      "Ask for one", "Ask for a preview", "Ask for an early preview", "Ask for an early preview", "Ask for a preview"]);
+      "Ask for a preview", "or ask us to set one up", "Ask us to set it up", "Ask for a preview"]);
     for (const a of asks) {
       expect(a.getAttribute("href")).toBe(FORM_URL);
       expect(a.hasAttribute("data-preview-mail")).toBe(true);
     }
     expect(home.querySelector("#preview")!.hasAttribute("data-preview-mail")).toBe(true);
+    expect(said(home.querySelector("#preview"))).toBe("Ask us to set it up");
     expect(html).not.toMatch(/#preview-mail|mailto:/);
+  });
+});
+
+/* ---------- Story W-computer-available: ADE Computer is available ---------- */
+
+/** The home page's words for it (docs/messaging.md, "The home page"), the same on the page and in the design. */
+const AVAILABLE = {
+  eyebrow: "ADE Computer · available now",
+  hero: ["Get an ADE Computer", "See how it works"],
+  under: "or ask us to set one up",
+  close: "Start one yourself, or tell us about your team and we set it up with you.",
+  closeButtons: ["Get started", "Ask us to set it up"],
+};
+const GET = "/get-started/#computer";
+
+describe("computer_available", () => {
+  const designDoc = new JSDOM(readFileSync(resolve(__dirname, "../docs/design/version-c.dc.html"), "utf8")).window.document;
+  const said2 = (el: Element | null) => (el ? plain((el.cloneNode(true) as Element).textContent ?? "") : "");
+
+  it("no announcement bar: not on the page, not in the CSS, not in the design (the hero says it)", () => {
+    expect(home.querySelector(".vc-announce")).toBeNull();
+    expect(home.body.firstElementChild!.matches("a.skip")).toBe(true);
+    expect(home.querySelector("a.skip")!.nextElementSibling!.matches("header.vc-header")).toBe(true);
+    expect(css).not.toMatch(/\.vc-announce\b/);
+    for (const gone of ["The ADE Computer early preview is open.", "Ask for one", "ADE Computer is available."]) {
+      expect(said(home.body), gone).not.toContain(gone);
+      expect(plain(designDoc.body.textContent ?? ""), gone).not.toContain(gone);
+    }
+    expect(designDoc.body.innerHTML).not.toMatch(/<!-- Announcement -->/);
+  });
+
+  it("the hero: the label says it is available, the first button goes to Get started, the line under it asks us", () => {
+    const hero = home.querySelector("#top")!;
+    expect(said(hero.querySelector(".vc-eyebrow"))).toBe(AVAILABLE.eyebrow);
+    const buttons = [...hero.querySelectorAll(".hero-cta a")];
+    expect(buttons.map((a) => said(a))).toEqual(AVAILABLE.hero);
+    expect(buttons[0].getAttribute("href")).toBe(GET);
+    expect(buttons[0].hasAttribute("data-preview-mail")).toBe(false);
+    const under = hero.querySelector(".hero-meta a")!;
+    expect(said(under)).toBe(AVAILABLE.under);
+    expect(under.getAttribute("href")).toBe(FORM_URL);
+    expect(under.hasAttribute("data-preview-mail")).toBe(true);
+  });
+
+  it("the close: start one yourself or ask us, Get started and Ask us to set it up", () => {
+    const close = home.querySelector("#start")!;
+    expect(said(close.querySelector("p"))).toBe(AVAILABLE.close);
+    const buttons = [...close.querySelectorAll(".vc-cta a")];
+    expect(buttons.map((a) => said(a))).toEqual(AVAILABLE.closeButtons);
+    expect(buttons[0].getAttribute("href")).toBe(GET);
+    expect(buttons[0].hasAttribute("data-preview-mail")).toBe(false);
+    expect(buttons[1].id).toBe("preview");
+  });
+
+  it("docs/messaging.md and the design say the same, and neither calls it an early preview", () => {
+    const words = plain(messaging);
+    const home_ = words.slice(words.indexOf("## The home page (Version C"), words.indexOf("## The pages"));
+    for (const w of [AVAILABLE.eyebrow, ...AVAILABLE.hero, AVAILABLE.under, AVAILABLE.close, ...AVAILABLE.closeButtons]) {
+      expect(home_, w).toContain(w);
+    }
+    expect(home_).not.toMatch(/early preview|Ask for one|Ask for an early preview|or open a GitHub issue/);
+    expect(home_).toMatch(/\*\*Announcement\.\*\* None/);
+    // The design: the hero's label and buttons, and the close.
+    const ps = [...designDoc.querySelectorAll("p")].map((p) => said2(p));
+    expect(ps).toContain(AVAILABLE.eyebrow);
+    expect(ps).toContain(AVAILABLE.close);
+    const links = [...designDoc.querySelectorAll("a")].map((a) => said2(a));
+    for (const b of [...AVAILABLE.hero, ...AVAILABLE.closeButtons]) expect(links, b).toContain(b);
+    const close = designDoc.querySelector("#start")!;
+    expect([...close.querySelectorAll("a")].map((a) => said2(a))).toEqual(AVAILABLE.closeButtons);
+    expect(plain(designDoc.body.textContent ?? "")).not.toMatch(/early preview|Tell us about your team\. We set up/);
   });
 });
 
