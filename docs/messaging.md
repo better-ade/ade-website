@@ -61,22 +61,26 @@ Alternates:
 
 ## ADE Computer (the home page leads with it)
 
-- **What it is.** An isolated Ubuntu desktop with ADE, VS Code, a terminal and database tools already installed. One
+- **What it is.** An isolated Ubuntu desktop with ADE, VSCodium (VS Code's open-source build), Chromium, a terminal and
+  database tools already installed. One
   holds many tasks and several engagements, each with its own hub (`ade hub new`, `ade dispatch`), on your own Docker today.
   Engagements in one computer share its user, files and sign-ins: say "add another" for a customer to keep apart. Never
   "one per engagement" (owner, 2026-12-14; story W-many-engagements). You watch its desktop in your browser, on your own machine only.
-- **Early preview.** The image and its launcher are not public yet. The home page's first button is **Ask for an
-  early preview**: it opens an email to the preview address (the mailbox "preview" at ardata.tech), with the subject
-  "ADE Computer early preview" and a short body asking what they would use it for, their team size and their
-  platform. The address is never written in a page: a small script (`site/assets/js/preview.js`) builds the link on
-  click. Without JavaScript the button opens this repo's issue form
-  (`.github/ISSUE_TEMPLATE/ade-computer-preview.yml`), and a small link under the button, "or open a GitHub issue",
-  opens the same form. The form itself says that an issue is public.
+- **Available** (since v0.1.9; story W-computer-available). The image (`ghcr.io/better-ade/computer`) and its
+  launcher (better-ade/ade-computer) are public. Get started gives the three commands ade-computer's README gives:
+  pull the image, clone the repo, `bin/ade-computer up try`. The home page's first button, **Get an ADE Computer**,
+  goes there. The image carries VSCodium and Chromium, never "VS Code" or "Brave".
+- **Ask us to set it up.** "or ask us to set one up" under the hero's buttons, "Ask us to set it up" in the close and at
+  the end of Get started's ADE Computer item: each opens an email to the preview address (the mailbox "preview" at
+  ardata.tech), with the subject "ADE Computer early preview" and a short body asking what they would use it for, their
+  team size and their platform. The address is never written in a page: a small script (`site/assets/js/preview.js`)
+  builds the link on click. Without JavaScript each opens this repo's issue form
+  (`.github/ISSUE_TEMPLATE/ade-computer-preview.yml`). The form itself says that an issue is public.
 - **Honest about the wall.** A computer is a container, not a separate machine. It is not given your home folder,
   your keys or the Docker socket, and a project folder is shared only when you name one. It can reach the internet
   and, on Docker Desktop, services on your machine that listen on localhost. Say this wherever "isolated" is said.
 - **In the cloud.** Coming. Name no provider and promise no service: it is a computer you start, not one we run.
-- **Never on the site:** a link to its repo (private), a command that installs or starts it, a date.
+- **Never on the site:** a date. The commands that start one are only on Get started.
 
 ## AI services per role (on Get started, under step 2)
 
@@ -98,21 +102,23 @@ it was small dev team firms: agencies and dev shops doing client work). The word
 
 **Say each thing once, in one short sentence** (owner, 2026-12-14, story W-simple: "simplify", "less wording"). A
 section is a headline, at most one sentence, and the thing itself. A truth that fits two sections goes in one. Six
-sections and 395 words at most (350 before story W-three): a new visitor understands the page in one minute ("simplify the website", the same
+sections and 401 words at most (350 before story W-three, 395 before story W-computer-available): a new visitor understands the page in one minute ("simplify the website", the same
 day). Details live on Get started, the paper and the repos' READMEs.
 
 - **Page title.** "ADE: AI-native delivery environment for product engineers".
-- **Announcement.** "The ADE Computer early preview is open." Link: "Ask for one".
+- **Announcement.** None: the hero says it (story W-computer-available; owner, 2026-12-16: "do we need this on the
+  site?").
 - **Menu.** Product, How it works, Apps, Security, Paper (to `/paper/`), GitHub, and the button "Ask for a
   preview".
-- **Hero.** Eyebrow "ADE Computer · early preview". Headline: "People lead. Agents do the work. Every result is
+- **Hero.** Eyebrow "ADE Computer · available now". Headline: "People lead. Agents do the work. Every result is
   verified." Sub-line: "Self-improving AI delivery for product engineers, in a computer you control. Done only when
-  the tests pass." Buttons: "Ask for an early preview" and "See how it works". Three ticks: "Open source tools, MIT",
+  the tests pass." Buttons: "Get an ADE Computer" (to Get started's ADE Computer item) and "See how it works". Under
+  them, a small link: "or ask us to set one up". Three ticks: "Open source tools, MIT",
   "macOS and Ubuntu", "Works best with Docker". Then one line, each maker's logo before its name: "Works with frontier
   models: Anthropic, DeepSeek and Google." (story W-version-c-fit: the partner badge is gone from the home page;
   story W-logos: the logos).
 - **The ADE Computer, a real picture** (story W-simple; it was a drawing). A window titled "ADE Computer", "live",
-  around a screenshot of one with a made-up project in it: VS Code, and the ADE terminal where `npm test` reports four
+  around a screenshot of one with a made-up project in it: the code editor, and the ADE terminal where `npm test` reports four
   tests passed. Around it: the seal "VERIFIED · TESTS DECIDE DONE"; the Telegram note "Telegram · your bot" "now"
   "The refunds feature is Done" "4 tests pass, with proof". A picture of a computer never shows a real project, a name or a key.
 - **The ADE agent.** The logo as a mascot on the window: the hexagon, its three corner nodes, the `>_` prompt as its
@@ -150,18 +156,18 @@ day). Details live on Get started, the paper and the repos' READMEs.
   - "A record of every change": Journal, decisions, and commits with the test output.
   - One line for the channels that work today, each logo before its name: "Talk to it on Telegram or in the terminal.
     Only you can answer." Slack, Discord and Teams are not named until they work.
-- **Close.** "Lead the work. Ship it verified." "Tell us about your team. We set up your first ADE Computer with you."
-  Button: "Ask for an early preview".
+- **Close.** "Lead the work. Ship it verified." "Start one yourself, or tell us about your team and we set it up with
+  you." Buttons: "Get started" (to Get started's ADE Computer item) and "Ask us to set it up".
 - **Footer.** "People lead. Agents do the work. Every result is verified." Product (ADE Computer, How it works,
   Shipped with ADE), Trust (Security, Source on GitHub, The technical paper), Start (Install, Ask for a preview). "ADE · open
   source tools, MIT" · "macOS and Ubuntu". No partner badge (story W-version-c-fit).
-- **Kept from before.** The early-preview mechanism below; the small "or open a GitHub issue" link under the hero's
-  buttons; the download count line under them; the light and dark themes and their switch.
+- **Kept from before.** The email and issue form of "Ask us to set it up" (ADE Computer, above); the download count
+  line under the hero's buttons; the light and dark themes and their switch.
 
 ## The pages
 
 - The site is three pages: the home page, **Get started** and the **technical paper**.
-- **The home page** is the page above, in its order: announcement, menu, hero with the ADE Computer's picture, how it
+- **The home page** is the page above, in its order: menu, hero with the ADE Computer's picture, how it
   works, the computer, the apps, security, the close and its footer. Everything else is on Get started.
 - **Get started** is numbered steps, one command each, then the ADE Computer, the verification commands and what
   ships. The guide, the Repos page
@@ -215,8 +221,8 @@ works today (approvals are given at your own terminal) or carries the Coming lab
 ## What ships with ADE (Get started)
 
 One line per public better-ade repo listed with a `job` in `site/_data/repos.yml`: its job, its latest release (from
-`site/_data/releases.yml`, held to each repo's `VERSION` by the tests) and a link to the repo. ADE Computer is a line
-marked early preview, with no link. `/repos/` redirects to `/get-started/#what-ships-with-ade`.
+`site/_data/releases.yml`, held to each repo's `VERSION` by the tests) and a link to the repo. ade-computer is one of
+them (public since v0.1.9). `/repos/` redirects to `/get-started/#what-ships-with-ade`.
 
 ## The download count (the hero and Get started)
 

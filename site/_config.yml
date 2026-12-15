@@ -16,8 +16,8 @@ brain_repo: https://github.com/better-ade/ade-brain
 skills_repo: https://github.com/better-ade/ade-skills
 # The one-line installer for the ade command (ade-cli's install.sh, piped).
 cli_install: curl -fsSL https://raw.githubusercontent.com/better-ade/ade-cli/main/install.sh | bash
-# The issue form (.github/ISSUE_TEMPLATE/ade-computer-preview.yml). The home page's first button opens an email
-# (assets/js/preview.js builds the link); this is where it goes without JavaScript, and the small link under it.
+# The issue form (.github/ISSUE_TEMPLATE/ade-computer-preview.yml). The "ask us to set one up" links open an email
+# (assets/js/preview.js builds the link); this is where they go without JavaScript.
 preview_url: https://github.com/better-ade/ade-website/issues/new?template=ade-computer-preview.yml
 
 plugins:

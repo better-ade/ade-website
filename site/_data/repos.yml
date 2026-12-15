@@ -1,5 +1,6 @@
 # The public better-ade repos: the only ones a page may link to. tests/sitePages.test.ts fails on a link to any
-# other better-ade repo, so a private repo is never linked. A repo with a `job` is a line of Get started's "What ships
+# other better-ade repo, so a private repo is never linked. ade-computer is public since 0.1.9 (story
+# W-computer-available). A repo with a `job` is a line of Get started's "What ships
 # with ADE" section: its one-line job and its release (a key of releases.yml), or its state when it has no release there, or
 # neither.
 - name: ade-cli
@@ -20,6 +21,9 @@
 - name: ade-secrets
   job: "A local key store and terminal vault that refuses to run inside an agent session."
   release: ade_secrets
+- name: ade-computer
+  job: "The ADE Computer image and its launcher: an Ubuntu desktop with ADE, in a container on your own Docker."
+  release: ade_computer
 - name: ade-terminal
   job: "The ADE terminal, the desktop app: agent status in each tab, the edits and pull request beside each session, a command guard, and <code>ade open</code>."
 - name: ade-website

@@ -4,9 +4,11 @@ import { join } from "node:path";
 import { BUILT, builtPages, parse, readBuilt, readSite } from "./paths";
 
 /**
- * "Ask for an early preview" opens an email. The address is never written in a page: site/assets/js/preview.js
- * builds the mailto link when the button is clicked. Without JavaScript the button is a plain link to this repo's
- * issue form, which a small link under it also opens.
+ * Asking us opens an email. The address is never written in a page: site/assets/js/preview.js builds the mailto link
+ * when the link is clicked. Without JavaScript the link is a plain link to this repo's issue form.
+ * Story W-computer-available: ADE Computer is available, so the hero's first button goes to Get started; the email is
+ * the "ask us to set it up" path: the small link under the hero's buttons, the close's second button, and the end of
+ * Get started's ADE Computer item.
  */
 const FORM = ".github/ISSUE_TEMPLATE/ade-computer-preview.yml";
 const FORM_URL = "https://github.com/better-ade/ade-website/issues/new?template=ade-computer-preview.yml";
@@ -14,32 +16,35 @@ const ADDRESS = ["preview", "ardata.tech"].join("@");
 const html = readBuilt("index.html");
 const home = parse(html);
 const hero = home.querySelector("main section")!;
+const close = home.querySelector("main section#start")!;
+const start = parse(readBuilt("get-started/index.html"));
 const script = readSite("assets/js/preview.js");
+const ASK = /^(or )?ask us to set (one|it) up$/i;
 
-describe("the early preview button", () => {
-  it("is the hero's first button, and without JavaScript it opens the issue form in this repo", () => {
+describe("the ask-us path", () => {
+  it("the hero's first button goes to Get started's ADE Computer item, not to the email", () => {
     const first = hero.querySelector("a.btn")!;
-    expect((first.textContent ?? "").trim()).toMatch(/^Ask for an early preview/);
-    expect(first.getAttribute("href")).toBe(FORM_URL);
-    expect(first.hasAttribute("data-preview-mail")).toBe(true);
-    expect(existsSync(join(BUILT, "..", FORM))).toBe(true);
+    expect((first.textContent ?? "").trim()).toBe("Get an ADE Computer");
+    expect(first.getAttribute("href")).toBe("/get-started/#computer");
+    expect(first.hasAttribute("data-preview-mail")).toBe(false);
   });
 
-  it("has a small link under it, 'or open a GitHub issue', to the same form, and no note about a public issue", () => {
+  it("the small link under the buttons, 'or ask us to set one up', opens the email; without JavaScript the issue form; no note about a public issue", () => {
     const cta = hero.querySelector(".hero-cta")!;
     const under = cta.nextElementSibling!;
     expect(under.classList.contains("hero-meta")).toBe(true);
     const link = under.querySelector("a")!;
-    expect((link.textContent ?? "").trim()).toBe("or open a GitHub issue");
+    expect((link.textContent ?? "").trim()).toBe("or ask us to set one up");
     expect(link.getAttribute("href")).toBe(FORM_URL);
-    expect(link.hasAttribute("data-preview-mail")).toBe(false);
+    expect(link.hasAttribute("data-preview-mail")).toBe(true);
     expect(link.classList.contains("btn")).toBe(false);
+    expect(existsSync(join(BUILT, "..", FORM))).toBe(true);
     expect((hero.textContent ?? "").replace(/\s+/g, " ")).not.toMatch(/public GitHub issue|Put nothing private/);
   });
 
-  it("every other link that asks for a preview on the home page behaves the same way", () => {
-    const asks = [...home.querySelectorAll("main a")].filter((a) => /^Ask for an early preview/.test((a.textContent ?? "").trim()));
-    expect(asks.length).toBeGreaterThanOrEqual(2);
+  it("every link that asks us, on the home page and on Get started, behaves the same way", () => {
+    const asks = [home, start].flatMap((d) => [...d.querySelectorAll("main a")].filter((a) => ASK.test((a.textContent ?? "").trim())));
+    expect(asks.map((a) => (a.textContent ?? "").trim())).toEqual(["or ask us to set one up", "Ask us to set it up", "ask us to set one up"]);
     for (const a of asks) {
       expect(a.getAttribute("href")).toBe(FORM_URL);
       expect(a.hasAttribute("data-preview-mail")).toBe(true);
@@ -67,24 +72,33 @@ describe("the script builds the email on click", () => {
   let after: string | null;
   let other: string | null;
 
+  let under: string | null;
+
   beforeAll(async () => {
-    // The built hero, in this test's document; then the script itself, run as the page runs it.
-    document.body.innerHTML = hero.outerHTML;
+    // The built hero and close, in this test's document; then the script itself, run as the page runs it.
+    document.body.innerHTML = hero.outerHTML + close.outerHTML;
     // Stop the browser's own navigation, after the script has had the click.
     window.addEventListener("click", (e) => e.preventDefault());
     await import("../site/assets/js/preview.js");
-    const button = document.querySelector<HTMLAnchorElement>("a[data-preview-mail]")!;
+    const button = document.querySelector<HTMLAnchorElement>("#preview")!;
     before = button.getAttribute("href");
-    // A click on the arrow inside the button counts as a click on the button.
+    // A click on the text inside the button counts as a click on the button.
     button.querySelector("span")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
     after = button.getAttribute("href");
-    const plain = document.querySelector<HTMLAnchorElement>(".hero-meta a")!;
-    plain.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-    other = plain.getAttribute("href");
+    const small = document.querySelector<HTMLAnchorElement>(".hero-meta a")!;
+    small.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    under = small.getAttribute("href");
+    const get = document.querySelector<HTMLAnchorElement>(".hero-cta a.btn")!;
+    get.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    other = get.getAttribute("href");
   });
 
   it("until then the button still points at the issue form", () => {
     expect(before).toBe(FORM_URL);
+  });
+
+  it("the small link under the hero's buttons becomes the same mailto", () => {
+    expect(under).toBe(after);
   });
 
   it("on click it becomes a mailto to the preview address", () => {
@@ -108,8 +122,8 @@ describe("the script builds the email on click", () => {
     expect(parts.body).not.toMatch(/\$|pric|subscri|hosted/i);
   });
 
-  it("leaves the GitHub link under the button alone", () => {
-    expect(other).toBe(FORM_URL);
+  it("leaves the Get started button alone", () => {
+    expect(other).toBe("/get-started/#computer");
   });
 });
 

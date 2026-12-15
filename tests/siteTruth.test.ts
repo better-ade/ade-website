@@ -133,11 +133,12 @@ describe("commands and scripts the pages name exist on main", () => {
     expect(existsSync(resolve(REPOS.skills, "plugins/orgo/skills/install-ade/SKILL.md"))).toBe(true);
   });
 
-  it("every `bin/<script>` is a script in ade-brain's bin/", () => {
+  it("every `bin/<script>` is a script in ade-brain's bin/ (`bin/ade-computer`: ade-computer's launcher)", () => {
     const wrong: string[] = [];
     for (const { path, el } of codes) {
       for (const m of (el.textContent ?? "").matchAll(/(?<![\w./~])bin\/([a-z][a-z0-9.-]*)/g)) {
-        if (!existsSync(resolve(REPOS.brain, "bin", m[1])) && !labelledComing(el)) wrong.push(`${path}: bin/${m[1]}`);
+        const repo = m[1] === "ade-computer" ? REPOS.computer : REPOS.brain;
+        if (!existsSync(resolve(repo, "bin", m[1])) && !labelledComing(el)) wrong.push(`${path}: bin/${m[1]}`);
       }
     }
     expect(wrong).toEqual([]);
@@ -174,7 +175,10 @@ describe("numbers and versions", () => {
     const data = Object.fromEntries(
       [...readSite("_data/releases.yml").matchAll(/^([a-z_]+):\s*(\S+)\s*$/gm)].map((m) => [m[1], m[2]]),
     );
-    const repos = { ade_cli: "cli", ade_brain: "brain", ade_skills: "skills", ade_secrets: "secrets", ade_method: "method", ade_agent_registry: "registry" } as const;
+    const repos = {
+      ade_cli: "cli", ade_brain: "brain", ade_skills: "skills", ade_secrets: "secrets", ade_method: "method", ade_agent_registry: "registry",
+      ade_computer: "computer",
+    } as const;
     expect(Object.keys(data).sort()).toEqual(Object.keys(repos).sort());
     for (const [k, repo] of Object.entries(repos)) expect(data[k], k).toBe(readRepo(repo, "VERSION").trim());
   });
@@ -202,6 +206,35 @@ describe("numbers and versions", () => {
       const command = /command:\s*"([^"]+)"/.exec(ci)![1];
       expect(claimed[name], name).toBe(command);
     }
+  });
+
+  // Story W-computer-available: Get started says how to start one, as ade-computer's README does (story PC22).
+  it("computer_start: Get started gives the three commands that start an ADE Computer, held to ade-computer's main", () => {
+    const version = readRepo("computer", "VERSION").trim();
+    const item = page("get-started/index.html").getElementById("computer")!;
+    const lines = (item.querySelector("pre code")!.textContent ?? "").trim().split("\n");
+    expect(lines).toEqual([
+      `docker pull ghcr.io/better-ade/computer:${version}`,
+      "git clone https://github.com/better-ade/ade-computer && cd ade-computer",
+      "bin/ade-computer up try",
+    ]);
+    // The tag is the release Get started's What ships line shows.
+    expect(page("get-started/index.html").body.textContent).toContain(`ade-computer (v${version})`);
+    // The image is the public one the launcher starts by default, and `up` is one of the launcher's commands.
+    const launcher = readRepo("computer", "bin/ade-computer");
+    expect(launcher).toMatch(/^DEFAULT_IMAGE="\$\{ADE_COMPUTER_IMAGE:-ghcr\.io\/better-ade\/computer:\$\{VERSION/m);
+    const dispatch = launcher.slice(launcher.lastIndexOf('case "${1:-}" in'));
+    expect(dispatch).toMatch(/^\s+up\) /m);
+    // ade-computer's README gives the same pull line.
+    expect(readRepo("computer", "README.md")).toContain(lines[0]);
+  });
+
+  it("computer_apps: the editor and the browser the pages name are in ade-computer's image", () => {
+    const apps = readRepo("computer", "image/apps.sh");
+    expect(apps).toMatch(/^app "VSCodium" codium$/m);
+    expect(apps).toMatch(/"Chromium"/);
+    const item = (page("get-started/index.html").getElementById("computer")!.textContent ?? "").replace(/\s+/g, " ").replace(/’/g, "'");
+    expect(item).toContain("VSCodium (VS Code's open-source build), Chromium");
   });
 
   it("any terminal output a page shows names only ade-cli's own suites", () => {

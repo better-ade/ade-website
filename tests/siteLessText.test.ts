@@ -11,7 +11,9 @@ import { builtPages, isRedirect, parse, readBuilt, readRepo, readSite } from "./
  * pick A, 2026-12-09).
  * Story W-simple (owner, 2026-12-14: "simplify", "less wording") says each thing once: the cap was 600.
  * Then "simplify the website": six sections a new visitor reads in a minute, so the cap is 350.
- * Story W-three adds the owner's three cards (coding agents, browser automation, sync to hub): the cap is 395.
+ * Story W-three adds the owner's three cards (coding agents, browser automation, sync to hub): the cap was 395.
+ * Story W-computer-available (owner, 2026-12-15): "Get started" and "Ask us to set it up" in place of the early preview
+ * add six words: the cap is 401.
  * Its sections are held in tests/siteVersionC.test.ts.
  */
 const home = parse(readBuilt("index.html"));
@@ -31,8 +33,8 @@ function visibleWords(doc: Document): number {
 }
 
 describe("home_word_count", () => {
-  it("the visible home page text is 395 words or fewer", () => {
-    expect(visibleWords(home)).toBeLessThanOrEqual(395);
+  it("the visible home page text is 401 words or fewer", () => {
+    expect(visibleWords(home)).toBeLessThanOrEqual(401);
   });
 });
 

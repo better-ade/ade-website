@@ -13,6 +13,7 @@ const REPOS: Record<string, { name: string; marker: string }> = {
   ADE_REGISTRY_DIR: { name: "ade-agent-registry", marker: "registry.json" },
   ADE_SKILLS_DIR: { name: "ade-skills", marker: ".claude-plugin/marketplace.json" },
   ADE_SECRETS_DIR: { name: "ade-secrets", marker: "bin/ade-secrets" },
+  ADE_COMPUTER_DIR: { name: "ade-computer", marker: "bin/ade-computer" },
 };
 
 function find(env: string): string {

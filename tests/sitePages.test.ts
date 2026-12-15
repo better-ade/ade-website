@@ -140,7 +140,7 @@ describe("the ADE app's installers", () => {
   // The app's page is gone; the scripts stay, because installs of the app and its own README fetch them from here.
 });
 
-/** The issue form the home page's first button falls back to. GitHub reads it from the default branch of this repo. */
+/** The issue form the "ask us to set one up" links fall back to. GitHub reads it from the default branch of this repo. */
 const PREVIEW_FORM = ".github/ISSUE_TEMPLATE/ade-computer-preview.yml";
 const PREVIEW_URL = "https://github.com/better-ade/ade-website/issues/new?template=ade-computer-preview.yml";
 
@@ -158,16 +158,18 @@ describe("the home page leads with ADE Computer", () => {
     // What is inside it is on Get started.
     const start = CONTENT.find((p) => p.path === "get-started/index.html")!.doc;
     const inside = [...start.querySelectorAll("main li")].map((li) => (li.textContent ?? "").replace(/\s+/g, " ")).find((t) => /ADE Computer/.test(t))!;
-    for (const word of ["Ubuntu desktop", "VS Code", "terminal", "database tools", "many engagements", "your own Docker"]) {
+    for (const word of ["Ubuntu desktop", "VSCodium", "Chromium", "terminal", "database tools", "many engagements", "your own Docker"]) {
       expect(inside, word).toContain(word);
     }
   });
 
-  // Story W-home-dec9: the image carries the ADE terminal and the Brave browser (ADE Computer v0.1.5).
-  it("get_started_computer: Get started's ADE Computer line names the ADE terminal and a browser", () => {
+  // Story W-home-dec9: the image carries the ADE terminal and a browser. Story W-computer-available: since v0.1.9 the
+  // editor is VSCodium and the browser Chromium (VS Code, Brave and Chrome can't be redistributed in a public image).
+  it("get_started_computer: Get started's ADE Computer line names the ADE terminal, VSCodium and Chromium", () => {
     const start = CONTENT.find((p) => p.path === "get-started/index.html")!.doc;
-    const inside = [...start.querySelectorAll("main li")].map((li) => (li.textContent ?? "").replace(/\s+/g, " ")).find((t) => /ADE Computer/.test(t))!;
-    expect(inside).toContain("Inside: an Ubuntu desktop with ADE, the ADE terminal, VS Code, a browser and database tools. One computer holds several engagements, each with its own hub and projects, and runs many tasks at once.");
+    // kramdown curls the apostrophe in "VS Code's"; the words are the same.
+    const inside = [...start.querySelectorAll("main li")].map((li) => (li.textContent ?? "").replace(/\s+/g, " ").replace(/’/g, "'")).find((t) => /ADE Computer/.test(t))!;
+    expect(inside).toContain("Inside: an Ubuntu desktop with ADE, the ADE terminal, VSCodium (VS Code's open-source build), Chromium and database tools. One computer holds several engagements, each with its own hub and projects, and runs many tasks at once.");
     // What sharing one computer means is said next to it.
     expect(inside).toContain("Engagements in one computer share its user, files and sign-ins: use another computer for a customer you must keep apart.");
   });
@@ -184,17 +186,25 @@ describe("the home page leads with ADE Computer", () => {
     expect(form).toContain("one for all your engagements, or one each");
   });
 
-  // The button itself, and the email it opens, are held in tests/sitePreview.test.ts.
-  it("the issue form the button falls back to exists, and Get started links it with the note that an issue is public", () => {
+  // The links themselves, and the email they open, are held in tests/sitePreview.test.ts. Story W-computer-available:
+  // Get started's ADE Computer item ends "Or ask us to set one up."; the form it falls back to says an issue is public.
+  it("the issue form the ask-us links fall back to exists, and Get started's ADE Computer item ends with one", () => {
     expect(existsSync(join(BUILT, "..", PREVIEW_FORM))).toBe(true);
     const start = CONTENT.find((p) => p.path === "get-started/index.html")!.doc;
     const link = [...start.querySelectorAll("main a")].find((a) => a.getAttribute("href") === PREVIEW_URL)!;
     expect(link).toBeTruthy();
-    expect((link.closest("li")!.textContent ?? "").replace(/\s+/g, " ")).toMatch(/public[^.]*put nothing private in it/);
+    expect((link.textContent ?? "").trim()).toBe("ask us to set one up");
+    expect(link.hasAttribute("data-preview-mail")).toBe(true);
+    expect(link.closest("li")!.id).toBe("computer");
+    expect((link.parentElement!.textContent ?? "").replace(/\s+/g, " ").trim()).toBe("Or ask us to set one up.");
   });
 
   it("the issue form asks the four questions, and opens with the note that issues are public", () => {
     const form = readFileSync(join(BUILT, "..", PREVIEW_FORM), "utf8");
+    // Story W-computer-available: the form is the ask-us path for a computer that is available; it names the image's
+    // apps as the pages do.
+    expect(form).not.toMatch(/early preview|not public yet/i);
+    expect(form.replace(/VS Code's open-source build/g, "")).not.toMatch(/\bVS Code\b|\bBrave\b/);
     expect(form).toMatch(/^name: \S/m);
     expect(form).toMatch(/^description: \S/m);
     const types = [...form.matchAll(/^  - type: (\w+)/gm)].map((m) => m[1]);
@@ -262,7 +272,8 @@ describe("what the pages never say", () => {
   it("no link to a better-ade repo that is not on the list of public repos (a private repo is never linked)", () => {
     const listed = new Set([...readSite("_data/repos.yml").matchAll(/^- name: (\S+)/gm)].map((m) => m[1]));
     expect(listed.has("ade-cli") && listed.has("ade-website")).toBe(true);
-    expect(listed.has("ade-computer")).toBe(false);
+    // Story W-computer-available: ade-computer is public, so it is listed (it was the private repo never linked).
+    expect(listed.has("ade-computer")).toBe(true);
     for (const { path, doc } of PAGES) {
       for (const a of doc.querySelectorAll('a[href*="github.com/better-ade/"], a[href*="githubusercontent.com/better-ade/"]')) {
         const repo = /\/better-ade\/([^/?#]+)/.exec(a.getAttribute("href")!)![1];
@@ -270,10 +281,44 @@ describe("what the pages never say", () => {
       }
     }
   });
+});
 
-  it("no command that installs or starts an ADE Computer, and no address of its image", () => {
-    for (const { path, body } of text) {
-      expect(body.match(/ade-computer\b|docker (pull|run|build|login)|ghcr\.io/gi) ?? [], path).toEqual([]);
+/** Story W-computer-available: ADE Computer 0.1.9 is an open image anyone can pull. */
+describe("ADE Computer is available (story W-computer-available)", () => {
+  const start = CONTENT.find((p) => p.path === "get-started/index.html")!.doc;
+  /** A page's words, and the words of its pictures (alt text): the hero's screenshot is described in its alt. */
+  const words = (doc: Document) =>
+    [doc.body.textContent ?? "", ...[...doc.querySelectorAll("[alt]")].map((e) => e.getAttribute("alt") ?? "")].join(" ").replace(/\s+/g, " ");
+
+  it("computer_available: no page says early preview or not public yet about ADE Computer", () => {
+    for (const { path, doc } of CONTENT) expect(words(doc).match(/early preview|not public yet/gi) ?? [], path).toEqual([]);
+  });
+
+  it("computer_linked: ade-computer is a line of What ships with ADE, linked, with its release; the unlinked line is gone", () => {
+    const ships = [...start.querySelectorAll("main li")].filter((li) => li.closest("ul")!.previousElementSibling?.id === "what-ships-with-ade");
+    const line = ships.find((li) => (li.textContent ?? "").trim().startsWith("ade-computer"))!;
+    expect(line).toBeTruthy();
+    expect(line.querySelector("a")!.getAttribute("href")).toBe("https://github.com/better-ade/ade-computer");
+    const release = /^ade_computer:\s*(\S+)\s*$/m.exec(readSite("_data/releases.yml"))![1];
+    expect(line.textContent).toContain(`ade-computer (v${release}):`);
+    expect(ships.filter((li) => /^ADE Computer\b/.test((li.textContent ?? "").trim()))).toEqual([]);
+  });
+
+  it("computer_commands: the commands that start an ADE Computer are only in Get started's ADE Computer item (siteTruth holds them to ade-computer)", () => {
+    const item = start.getElementById("computer")!;
+    expect(item.tagName).toBe("LI");
+    expect((item.querySelector("pre code")?.textContent ?? "").trim().split("\n").length).toBe(3);
+    for (const { path, doc } of CONTENT) {
+      const copy = doc.body.cloneNode(true) as HTMLElement;
+      if (path === "get-started/index.html") copy.querySelector("#computer")!.remove();
+      expect((copy.textContent ?? "").match(/docker (pull|run|build|login)|ghcr\.io|bin\/ade-computer/gi) ?? [], path).toEqual([]);
+    }
+  });
+
+  it("image_apps: no page says the image carries VS Code or Brave (it carries VSCodium and Chromium)", () => {
+    for (const { path, doc } of CONTENT) {
+      const said = words(doc).replace(/VS Code['’]s open-source build/g, "");
+      expect(said.match(/\bVS Code\b|\bBrave\b/g) ?? [], path).toEqual([]);
     }
   });
 });

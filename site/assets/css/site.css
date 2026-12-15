@@ -1114,11 +1114,7 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc .lift { transition: transform .28s cubic-bezier(.2, .7, .2, 1), box-shadow .28s ease, border-color .28s ease; }
 .vc .lift:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -22px var(--vc-shadow); border-color: var(--vc-line-2); }
 
-/* Announcement, header and footer */
-.vc-announce { background: #0F0F10; color: #F4F3EE; font-size: 14px; }
-.vc-announce .vc-wrap { padding-top: 10px; padding-bottom: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
-.vc .vc-announce a { color: #FF9A6B; font-weight: 500; }
-.vc .vc-announce a:hover { color: #FFB892; }
+/* Header and footer */
 .vc-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF7A45; flex: none; }
 .vc-header { position: sticky; top: 0; z-index: 10; background: var(--vc-bg); border-bottom: 1px solid var(--vc-line); }
 /* The same type as body.vc, so the menu matches on every page (story W-one-menu). */

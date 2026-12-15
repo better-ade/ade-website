@@ -7,8 +7,8 @@ Where it fits: [ade](https://github.com/better-ade/ade-cli) is the command,
 [ade-brain](https://github.com/better-ade/ade-brain) the hub, [ade-method](https://github.com/better-ade/ade-method)
 the rules, [ade-skills](https://github.com/better-ade/ade-skills) the skills,
 [ade-secrets](https://github.com/better-ade/ade-secrets) the keys, [ade-terminal](https://github.com/better-ade/ade-terminal)
-the desktop app, and ade-computer (a private repo, so not linked here or on the site) an isolated desktop to run it
-in. This repo is the site that describes them.
+the desktop app, and [ade-computer](https://github.com/better-ade/ade-computer) an isolated desktop to run it in.
+This repo is the site that describes them.
 
 ## Layout
 
@@ -20,8 +20,8 @@ in. This repo is the site that describes them.
   address (the guide, the Repos page, the ADE app page and everything older), each
   pointing at the home page or Get started. `_data/repos.yml` lists the public
   better-ade repos, the only ones a page may link to.
-- `site/assets/js/preview.js`: builds the "Ask for an early preview" email link on
-  click, so the address is in no page. Without JavaScript the button opens the issue
+- `site/assets/js/preview.js`: builds the "ask us to set one up" email link on
+  click, so the address is in no page. Without JavaScript the link opens the issue
   form `.github/ISSUE_TEMPLATE/ade-computer-preview.yml`.
 - `tests/`: vitest tests, run on the built site.
   - `sitePages`: the site is its three pages; every page has a title, a description
@@ -30,19 +30,21 @@ in. This repo is the site that describes them.
     one; the header's menu (the home page has its own); the sitemap is complete; `/install.sh` and `/install.ps1`
     are built; no pricing, no AI attribution, no GitHub link outside the better-ade
     organisation and none to a repo that is not in `_data/repos.yml` (a private repo is
-    never linked); no command that installs an ADE Computer. The home page leads with
+    never linked); the commands that start an ADE Computer only on Get started, no page
+    saying early preview or that the image carries VS Code or Brave. The home page leads with
     ADE Computer; the issue form is held to its four questions and its "issues are
     public" note; the home page says where a key is typed; no page shows anything
     shaped like a key.
-  - `sitePreview`: the early preview button. Its fallback address, the small "or open
-    a GitHub issue" link under it, the script loaded the way `site.js` is, the mailto
-    it builds on click (address, subject and body), and that the address is in no built
-    page and not in one piece in the script.
+  - `sitePreview`: the "ask us to set one up" links (the hero's first button goes to
+    Get started instead). Their fallback address, the script loaded the way `site.js` is,
+    the mailto it builds on click (address, subject and body), and that the address is
+    in no built page and not in one piece in the script.
   - `siteTruth`: holds the pages to `main` of the repos they describe. Every `ade`
     command and hub `bin/` script named exists, and each `ade` command is in `ade help`;
     every `ade ui` key and `ade-secrets` command named exists; the connectors named are
     ade-skills plugins that ask before a change; role, specialist and version numbers
-    (`site/_data/releases.yml`) match; each repo's verification command, as the home
+    (`site/_data/releases.yml`) match; Get started's commands that start an ADE Computer
+    match ade-computer's `main` (its VERSION, launcher, README and image); each repo's verification command, as the home
     page gives it, matches its CI; and anything not merged yet carries a **Coming**
     label (the `NOT_MERGED` list).
   - `siteVersionC`: the Version C home page (story W-version-c, design `docs/design/version-c.dc.html`). Its
@@ -54,7 +56,8 @@ in. This repo is the site that describes them.
     Story W-version-c-fit (the `fit_*` tests): the menu and footer link the paper; no partner badge; the hero's models
     line; the numbers row's four counts and Self-improving; no sideways scroll from 360 to 1440px.
     Story W-simple (the `simple_*` tests): each truth once, one short sentence under a heading, and two real pictures
-    of an ADE Computer.
+    of an ADE Computer. Story W-computer-available (`computer_available`): no announcement bar; the hero and the
+    close go to Get started or ask us, the same in the mockup and `docs/messaging.md`.
   - `siteServices`: "Mix AI services per role", the section under the hero. A card for
     each role with its service, two ade-agent-registry specialists "loaded when
     needed", and the services: one is listed as available only when ade-cli runs it
@@ -95,9 +98,9 @@ in. This repo is the site that describes them.
 
 Needs Node 22, Ruby 3.3 with Bundler, Playwright's Chromium and WebKit (`npx playwright install chromium webkit`
 after `npm ci`; CI adds `--with-deps`), and checkouts of ade-cli, ade-brain, ade-method,
-ade-agent-registry, ade-skills and ade-secrets at `main`: in `./repos/<name>` (what CI
+ade-agent-registry, ade-skills, ade-secrets and ade-computer at `main`: in `./repos/<name>` (what CI
 makes), in `../<name>`, or at the paths in `ADE_CLI_DIR`, `ADE_BRAIN_DIR`, `ADE_METHOD_DIR`,
-`ADE_REGISTRY_DIR`, `ADE_SKILLS_DIR` and `ADE_SECRETS_DIR`. The site is built before the tests, because
+`ADE_REGISTRY_DIR`, `ADE_SKILLS_DIR`, `ADE_SECRETS_DIR` and `ADE_COMPUTER_DIR`. The site is built before the tests, because
 most tests read the built pages. Each line must exit 0:
 
 ```
