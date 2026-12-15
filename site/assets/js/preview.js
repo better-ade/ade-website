@@ -1,15 +1,15 @@
-// ADE website: "Ask for an early preview" opens an email.
+// ADE website: "Ask us to set one up" opens an email.
 // The address is not written in any page, and not in one piece here either: this builds the mailto link when a link
 // marked data-preview-mail is clicked, and the browser then follows it. Without JavaScript those links keep the
 // address they were built with, the GitHub issue form.
 (function () {
   "use strict";
 
-  var SUBJECT = "ADE Computer early preview";
+  var SUBJECT = "Set up an ADE Computer";
   var BODY = [
     "Hello,",
     "",
-    "I would like an early preview of ADE Computer.",
+    "I would like help setting up an ADE Computer.",
     "",
     "What would you use it for?",
     "Team size:",
