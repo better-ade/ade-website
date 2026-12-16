@@ -36,9 +36,11 @@ started.
 **Never "ticket"** (owner, 2026-12-14: "it makes it looks like it's too scoped"): say the work, a goal, a feature. Only the
 dashboard's real `[tickets]` button keeps the word.
 
-For product engineers who want AI to ship real work, ADE is the self-improving, AI-native delivery environment that
-turns your goals into verified, reviewed changes, unlike general AI assistants that leave you to check everything they do.
-(Owner, 2026-12-10: the site speaks to product engineers; ADE reads as "AI-native Delivery Environment".)
+For product and forward deployed engineers who want AI to ship real work, ADE is the self-improving, AI-native
+delivery environment that turns your goals into verified, reviewed changes, unlike general AI assistants that leave
+you to check everything they do.
+(Owner, 2026-12-10: the site speaks to product engineers; ADE reads as "AI-native Delivery Environment". Owner,
+2026-12-16, story W-fde: and to forward deployed engineers, in the hero and the page title.)
 
 ## Tagline
 
@@ -102,17 +104,18 @@ it was small dev team firms: agencies and dev shops doing client work). The word
 
 **Say each thing once, in one short sentence** (owner, 2026-12-14, story W-simple: "simplify", "less wording"). A
 section is a headline, at most one sentence, and the thing itself. A truth that fits two sections goes in one. Six
-sections and 401 words at most (350 before story W-three, 395 before story W-computer-available): a new visitor understands the page in one minute ("simplify the website", the same
+sections and 404 words at most (350 before story W-three, 395 before story W-computer-available, 401 before story W-fde): a new visitor understands the page in one minute ("simplify the website", the same
 day). Details live on Get started, the paper and the repos' READMEs.
 
-- **Page title.** "ADE: AI-native delivery environment for product engineers".
+- **Page title.** "ADE: AI-native delivery environment for product and forward deployed engineers".
 - **Announcement.** None: the hero says it (story W-computer-available; owner, 2026-12-16: "do we need this on the
   site?").
 - **Menu.** Product, How it works, Apps, Security, Paper (to `/paper/`), GitHub, and the button "Ask us to
   set one up".
 - **Hero.** Eyebrow "ADE Computer · available now". Headline: "People lead. Agents do the work. Every result is
-  verified." Sub-line: "Self-improving AI delivery for product engineers, in a computer you control. Done only when
-  the tests pass." Buttons: "Get an ADE Computer" (to Get started's ADE Computer item) and "See how it works". Under
+  verified." Sub-line: "Self-improving AI delivery for product and forward deployed engineers, in a computer you
+  control. Done only when the tests pass." Buttons: "Get an ADE Computer" (to Get started's ADE Computer item) and
+  "See how it works". Under
   them, a small link: "or ask us to set one up". Three ticks: "Open source tools, MIT",
   "macOS and Ubuntu", "Works best with Docker". Then one line, each maker's logo before its name: "Works with frontier
   models: Anthropic, DeepSeek and Google." (story W-version-c-fit: the partner badge is gone from the home page;
