@@ -12,8 +12,8 @@ const home = new JSDOM(readBuilt("index.html")).window.document;
 const css = readSite("assets/css/site.css");
 const messaging = readFileSync(resolve(__dirname, "../docs/messaging.md"), "utf8");
 const said = (el: Element | null) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
-const SUB = "Self-improving AI delivery for product engineers, in a computer you control. Done only when the tests pass.";
-const TITLE = "ADE: AI-native delivery environment for product engineers";
+const SUB = "Self-improving AI delivery for product and forward deployed engineers, in a computer you control. Done only when the tests pass.";
+const TITLE = "ADE: AI-native delivery environment for product and forward deployed engineers";
 const LOGOS = join(SITE, "_includes/logos");
 
 describe("logos_tagline", () => {
@@ -23,7 +23,7 @@ describe("logos_tagline", () => {
     expect(messaging.replace(/\s+/g, " ")).toContain(`Sub-line: "${SUB}"`);
   });
 
-  it("the page title names product engineers, as docs/messaging.md does (owner, 2026-12-10)", () => {
+  it("the page title names product and forward deployed engineers, as docs/messaging.md does (owner, 2026-12-10; story W-fde, 2026-12-16)", () => {
     expect(said(home.querySelector("title"))).toBe(TITLE);
     expect(home.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(TITLE);
     expect(messaging.replace(/\s+/g, " ")).toContain(`**Page title.** "${TITLE}"`);
