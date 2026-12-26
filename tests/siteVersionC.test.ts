@@ -39,7 +39,7 @@ const SECTIONS: [string, string][] = [
   ["main > section#top", "People lead. Agents do the work. Every result is verified."],
   ["main > section#how", "You own the judgment."],
   ["main > section#computer", "One ADE Computer, many engagements."],
-  ["main > section#apps", "The app and the command."],
+  ["main > section#apps", "The apps and the command."],
   ["main > section#security", "Control by default."],
   ["main > section#start", "Lead the work. Ship it verified."],
   ["footer.vc-footer", ""],
@@ -47,7 +47,7 @@ const SECTIONS: [string, string][] = [
 const H3S = [
   "People lead", "Agents do the work", "Every result is verified",
   "Coding agents", "Browser automation", "Sync to hub",
-  "ADE terminal", "ade",
+  "ade-terminal", "ade-cli", "ade-computer", "ade-browser-extension",
   "Keys in secure storage", "Clients stay apart", "Your yes on risk", "A record of every change",
 ];
 
@@ -76,7 +76,7 @@ describe("vc_sections", () => {
       "ADE Computer · available now", "How it works", "The computer", "The apps", "Security and governance",
     ]);
     expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask us to set one up"]);
-    expect(texts("#apps .vc-lede")).toEqual(["A fast desktop terminal built around Claude Code.", "ADE in any terminal."]);
+    expect(texts("#apps .vc-lede")).toEqual(["A fast desktop terminal built around Claude Code.", "ADE in any terminal.", "An isolated computer for ADE, in Docker.", "Your agent uses the one tab you share."]);
     expect(said(home.querySelector("#security .vc-talk"))).toBe("Talk to it on Telegram or in the terminal. Only you can answer.");
     // "Soon" and "Planned" read as Coming; neither word is left on the page.
     expect(plain(home.querySelector("main")!.textContent!)).not.toMatch(/\bSoon\b|\bsoon\b|\bPlanned\b/);
@@ -741,13 +741,18 @@ describe("fit_learns", () => {
 const TERMINAL_FOOT = "macOS and Linux · no account, no telemetry";
 
 describe("home_terminal_card", () => {
-  it("each app card is one line and one install command, and the ADE terminal's foot is docs/messaging.md's", () => {
+  it("each app card is one line, one install command where there is one, and the ADE terminal's foot is docs/messaging.md's", () => {
     const cards = [...home.querySelectorAll("#apps .vc-app")];
-    expect(cards.length).toBe(2);
-    for (const c of cards) {
-      expect(c.querySelectorAll("p").length).toBe(1);
-      expect(c.querySelectorAll(".vc-copyrow code").length).toBe(1);
-    }
+    expect(cards.map((c) => said(c.querySelector("h3")))).toEqual(["ade-terminal", "ade-cli", "ade-computer", "ade-browser-extension"]);
+    for (const c of cards) expect(c.querySelectorAll("p").length).toBe(1);
+    // Only Get started shows ADE Computer's commands; the extension is added from the store.
+    expect(cards.map((c) => c.querySelectorAll(".vc-copyrow code").length)).toEqual([1, 1, 0, 0]);
+    const hrefs = (c: Element) => [...c.querySelectorAll(".vc-links a")].map((a) => a.getAttribute("href"));
+    expect(hrefs(cards[2])).toContain("https://github.com/better-ade/ade-computer");
+    expect(hrefs(cards[3])).toEqual([
+      "https://chromewebstore.google.com/detail/ade-browser/jmkpcbgejknmjahabngijjcgnaodpcbj",
+      "https://github.com/better-ade/ade-browser-extension",
+    ]);
     expect(said(cards[0].querySelector(".vc-app-foot > span:first-child"))).toBe(TERMINAL_FOOT);
     expect(plain(messaging)).toContain(TERMINAL_FOOT);
   });

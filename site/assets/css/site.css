@@ -1263,7 +1263,11 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-ico [stroke="#0F0F10"] { stroke: var(--vc-ink); }
 .vc-ico [stroke="#E04A12"], .vc-ico [fill="#E04A12"] { stroke: var(--vc-hot); }
 .vc-ico [fill="#E04A12"] { fill: var(--vc-hot); }
-.vc-apps { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.vc-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+/* Four cards: the picture sits above them, two by two */
+#apps .vc-duo { grid-template-columns: minmax(0, 1fr); }
+#apps .vc-shot { width: 100%; max-width: 880px; margin: 0 auto; }
+@media (max-width: 900px) { .vc-apps { grid-template-columns: minmax(0, 1fr); } }
 .vc-app { background: var(--vc-surface); border: 1px solid var(--vc-line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .vc-app-h { display: flex; align-items: center; gap: 12px; }
 .vc-kicker { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vc-accent); }
