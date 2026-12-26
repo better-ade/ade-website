@@ -287,6 +287,9 @@ const LATER: [string, RegExp][] = [
 ];
 const BLOCKS = "main p, main li, main td, main h2, main h3, main figcaption, main summary";
 
+// The privacy page has to say where the metrics collector runs: that one phrase is about usage data, not ADE Computer.
+const claims = (path: string, text: string) => (path === "privacy/index.html" ? text.replace("runs on Fly,", "") : text);
+
 describe("not merged yet is labelled Coming", () => {
   it.each(NOT_MERGED)("%s", (_name, re) => {
     const unlabelled: string[] = [];
@@ -295,7 +298,7 @@ describe("not merged yet is labelled Coming", () => {
         // Check the innermost block that says it: a paragraph inside a list item is judged on its own.
         if (el.querySelector("p, li, td")) continue;
         const text = el.textContent ?? "";
-        if (!re.test(text)) continue;
+        if (!re.test(claims(path, text))) continue;
         if (/^\s*Coming\b/.test(text) || labelledComing(el)) continue;
         unlabelled.push(`${path}: "${text.trim().slice(0, 90)}"`);
       }
@@ -331,7 +334,7 @@ describe("what comes later is one quiet line, not a list of labels", () => {
         if (el.querySelector("p, li, td")) continue;
         if (el.closest(".built-card")) continue;   // a product's own blurb (story W-built-with), not ADE's description
         const text = el.textContent ?? "";
-        if (re.test(text) && !inLater(el)) elsewhere.push(`${path}: "${text.trim().slice(0, 90)}"`);
+        if (re.test(claims(path, text)) && !inLater(el)) elsewhere.push(`${path}: "${text.trim().slice(0, 90)}"`);
       }
     }
     expect(elsewhere).toEqual([]);

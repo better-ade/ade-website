@@ -17,15 +17,17 @@
     "",
   ].join("\n");
 
-  function mailto() {
+  function mailto(subject, body) {
     var to = ["preview", ["ardata", "tech"].join(".")].join("@");
-    return "mailto:" + to + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + encodeURIComponent(BODY);
+    return "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
   // One listener for the page: it also covers a click on something inside the link, such as the button's arrow.
   document.addEventListener("click", function (event) {
     var target = event.target;
-    var link = target && target.closest ? target.closest("a[data-preview-mail]") : null;
-    if (link) link.setAttribute("href", mailto());
+    var link = target && target.closest ? target.closest("a[data-preview-mail], a[data-privacy-mail]") : null;
+    if (!link) return;
+    var privacy = link.hasAttribute("data-privacy-mail");
+    link.setAttribute("href", privacy ? mailto("Privacy request", "") : mailto(SUBJECT, BODY));
   });
 })();
