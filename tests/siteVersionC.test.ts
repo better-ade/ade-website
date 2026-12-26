@@ -656,7 +656,7 @@ describe("vc_hero_top_gap", () => {
 
 /* ---------- Story W-version-c-fit: the home page fits, links the paper, and names its models ---------- */
 
-const MODELS = "Works with frontier models: Anthropic, DeepSeek and Google.";
+const MODELS = "Works on Anthropic Frontier Models and Claude Code.";
 const design = readFileSync(resolve(__dirname, "../docs/design/version-c.dc.html"), "utf8");
 
 describe("fit_paper", () => {
@@ -685,7 +685,7 @@ describe("fit_no_partner", () => {
 describe("fit_models", () => {
   it("the hero says which frontier models ADE works with, in the words of docs/messaging.md", () => {
     const hero = home.querySelector("#top")!;
-    const line = [...hero.querySelectorAll("p")].filter((p) => said(p).includes("frontier models"));
+    const line = [...hero.querySelectorAll("p")].filter((p) => said(p).includes("Frontier Models"));
     expect(line.map((p) => said(p))).toEqual([MODELS]);
     expect(said(hero).split(MODELS).length).toBe(2);
     expect(plain(messaging)).toContain(MODELS);

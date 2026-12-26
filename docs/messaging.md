@@ -117,8 +117,8 @@ day). Details live on Get started, the paper and the repos' READMEs.
   control. Done only when the tests pass." Buttons: "Get an ADE Computer" (to Get started's ADE Computer item) and
   "See how it works". Under
   them, a small link: "or ask us to set one up". Three ticks: "Open source tools, MIT",
-  "macOS and Ubuntu", "Works best with Docker". Then one line, each maker's logo before its name: "Works with frontier
-  models: Anthropic, DeepSeek and Google." (story W-version-c-fit: the partner badge is gone from the home page;
+  "macOS and Ubuntu", "Works best with Docker". Then one line, the maker's logo before its name: "Works on Anthropic
+  Frontier Models and Claude Code." (story W-version-c-fit: the partner badge is gone from the home page;
   story W-logos: the logos).
 - **The ADE Computer, a real picture** (story W-simple; it was a drawing). A window titled "ADE Computer", "live",
   around a screenshot of one with a made-up project in it: the code editor, and the ADE terminal where `npm test` reports four
@@ -297,3 +297,8 @@ the ADE Computer or How it works.
 - No hosted service, subscription or pricing. No customer names or full names. "Free during the preview." is not a price. No AI attribution.
 - GitHub links go only to better-ade's public repos (the Repos page's list). Never a private repo.
 - **Keys.** The site never shows a key, and never tells anyone to paste one into a chat, a file or a command line.
+
+## Privacy and Terms
+
+Two pages, `/privacy/` and `/terms/`, linked from the footer of every page. Their words are in `site/privacy.md` and
+`site/terms.md`: a change to what a tool sends changes the privacy page in the same release.

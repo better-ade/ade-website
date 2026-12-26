@@ -31,17 +31,15 @@ describe("logos_tagline", () => {
 });
 
 describe("logos_models", () => {
-  it("each model in the hero's line has its maker's logo before its name, hidden from screen readers", () => {
+  it("the hero's model line has Anthropic's logo before its name, hidden from screen readers", () => {
     const models = [...home.querySelectorAll("#top .vc-models .vc-model")];
-    expect(models.map((m) => said(m))).toEqual(["Anthropic", "DeepSeek", "Google"]);
-    for (const [m, slug] of models.map((m, i) => [m, ["anthropic", "deepseek", "google"][i]] as const)) {
-      const svg = m.firstElementChild!;
-      expect(svg.tagName.toLowerCase(), slug).toBe("svg");
-      expect(svg.getAttribute("class"), slug).toBe(`logo logo-${slug}`);
-      expect(svg.getAttribute("aria-hidden"), slug).toBe("true");
-      // No space between the mark and the name: the margin is the only gap.
-      expect(svg.nextSibling?.textContent, slug).toBe(["Anthropic", "DeepSeek", "Google"][models.indexOf(m)]);
-    }
+    expect(models.map((m) => said(m))).toEqual(["Anthropic"]);
+    const svg = models[0].firstElementChild!;
+    expect(svg.tagName.toLowerCase()).toBe("svg");
+    expect(svg.getAttribute("class")).toBe("logo logo-anthropic");
+    expect(svg.getAttribute("aria-hidden")).toBe("true");
+    // No space between the mark and the name: the margin is the only gap.
+    expect(svg.nextSibling?.textContent).toBe("Anthropic");
     // Anthropic's mark is black: it takes the text colour, so it shows in the dark theme too.
     const a = home.querySelector("#top .logo-anthropic")!;
     expect([...a.querySelectorAll("[fill]")].map((e) => e.getAttribute("fill"))).toEqual(["currentColor"]);
@@ -66,7 +64,7 @@ describe("logos_channels", () => {
 describe("logos_safe", () => {
   it("the marks carry no script, link, inline style or handler, and their ids are unique on the page", () => {
     const logos = [...home.querySelectorAll("svg.logo")];
-    expect(logos.length).toBe(6);
+    expect(logos.length).toBe(4);
     for (const svg of logos) {
       const all = [svg, ...svg.querySelectorAll("*")];
       const what = svg.getAttribute("class")!;

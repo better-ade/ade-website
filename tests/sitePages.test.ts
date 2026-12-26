@@ -35,8 +35,8 @@ const OLDER = [
 const SHIPS = "/get-started/#what-ships-with-ade";
 
 describe("every page", () => {
-  it("the site is four pages: the home page, Get started, Shipped and the technical paper", () => {
-    expect(CONTENT.map((p) => urlOf(p.path)).sort()).toEqual(["/", "/get-started/", "/paper/", "/shipped/"]);
+  it("the site is six pages: the home page, Get started, Shipped, the technical paper, Privacy and Terms", () => {
+    expect(CONTENT.map((p) => urlOf(p.path)).sort()).toEqual(["/", "/get-started/", "/paper/", "/privacy/", "/shipped/", "/terms/"]);
   });
 
   it("the guide, the Repos page and the ADE app page are gone, and each of their addresses redirects to the home page (Repos to Get started's list of what ships)", () => {
@@ -127,6 +127,31 @@ describe("every page", () => {
     const locs = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
     for (const { path } of CONTENT) expect(locs, path).toContain(urlOf(path));
     for (const { path } of PAGES.filter((p) => isRedirect(p.doc))) expect(locs, path).not.toContain(urlOf(path));
+  });
+});
+
+describe("privacy and terms", () => {
+  const footerLinks = (path: string) => [...parse(readBuilt(path)).querySelectorAll("footer a")].map((a) => a.getAttribute("href"));
+  const text = (path: string) => parse(readBuilt(path)).body.textContent!.replace(/\s+/g, " ");
+
+  it("every content page links both from its footer", () => {
+    for (const { path } of CONTENT) {
+      expect(footerLinks(path), path).toContain("/privacy/");
+      expect(footerLinks(path), path).toContain("/terms/");
+    }
+  });
+
+  it("the privacy policy says what is sent, what is not kept and how to ask for deletion", () => {
+    const t = text("privacy/index.html");
+    for (const said of ["off until you say yes", "install ID", "no IP address", "ade metrics off", "Google Fonts", "GitHub Pages", "Fly", "delete"]) {
+      expect(t, said).toContain(said);
+    }
+    expect(parse(readBuilt("privacy/index.html")).querySelector("a[data-privacy-mail]")).not.toBeNull();
+  });
+
+  it("the terms say the software is MIT licensed and comes without warranty", () => {
+    const t = text("terms/index.html");
+    for (const said of ["MIT", "without warranty", "AR Data Intelligence Solutions Inc."]) expect(t, said).toContain(said);
   });
 });
 
