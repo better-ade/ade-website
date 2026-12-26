@@ -15,7 +15,7 @@ This repo is the site that describes them.
 - `docs/messaging.md`: the source of truth for every word on the site (the story,
   positioning, tagline, pillars, audiences, comparisons, objections and tone). Change
   the copy there first, then the pages.
-- `site/`: the Jekyll source. Three pages: the home page, Get started and the technical
+- `site/`: the Jekyll source. Four pages: the home page, Get started, Shipped and the technical
   paper (`paper.md`, made by `scripts/paper-page.py`). `redirects/` holds every old
   address (the guide, the Repos page, the ADE app page and everything older), each
   pointing at the home page or Get started. `_data/repos.yml` lists the public
@@ -24,7 +24,7 @@ This repo is the site that describes them.
   click, so the address is in no page. Without JavaScript the link opens the issue
   form `.github/ISSUE_TEMPLATE/ade-computer-preview.yml`.
 - `tests/`: vitest tests, run on the built site.
-  - `sitePages`: the site is its three pages; every page has a title, a description
+  - `sitePages`: the site is its four pages; every page has a title, a description
     and one `h1`; every internal link, image and `#anchor` resolves; every removed and
     older address redirects to the home page (or Get started) and nothing links to
     one; the header's menu (the home page has its own); the sitemap is complete; `/install.sh` and `/install.ps1`
