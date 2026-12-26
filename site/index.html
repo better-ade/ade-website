@@ -95,21 +95,31 @@ description: "People lead. Agents do the work. Every result is verified. Self-im
 
 <section id="apps" class="vc-sec vc-band">
 <div class="vc-wrap vc-col">
-<div class="rv vc-head"><p class="vc-eyebrow">The apps</p><h2>The app and the command.</h2><p>The tools are free and MIT. You pay your AI provider.</p></div>
+<div class="rv vc-head"><p class="vc-eyebrow">The apps</p><h2>The apps and the command.</h2><p>The tools are free and MIT. You pay your AI provider.</p></div>
 <div class="vc-duo">
 <figure class="rv vc-shot"><img src="{{ img }}ade-terminal.webp" width="1440" height="900" loading="lazy" alt="The ADE terminal: tabs api, web and claude; two split panes running git log and npm test; a live Markdown preview of the plan; and the Thoughts scratchpad below, with Send to Terminal."><figcaption>Split panes, a live preview, and the scratchpad below.</figcaption></figure>
 <div class="vc-apps">
 <article class="lift rv vc-app">
-<div class="vc-app-h"><span class="vc-ico vc-ico-sm"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"></rect><path d="M2.5 8.5h19M12 8.5V20"></path><path d="M5.5 12.5l2 1.5-2 1.5" stroke="#E04A12"></path></svg></span><span class="vc-stack"><span class="vc-kicker">Desktop app</span><h3>ADE terminal</h3></span></div>
+<div class="vc-app-h"><span class="vc-ico vc-ico-sm"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"></rect><path d="M2.5 8.5h19M12 8.5V20"></path><path d="M5.5 12.5l2 1.5-2 1.5" stroke="#E04A12"></path></svg></span><span class="vc-stack"><span class="vc-kicker">Desktop app</span><h3>ade-terminal</h3></span></div>
 <p class="vc-lede">A fast desktop terminal built around Claude Code.</p>
 <div class="vc-copyrow"><span class="vc-prompt">$</span><code id="vc-app-cmd">curl -fsSL https://ade.ardata.tech/install.sh | bash</code><button type="button" class="vc-copy" data-vc-copy="vc-app-cmd">Copy</button></div>
 <div class="vc-app-foot"><span>macOS and Linux · no account, no telemetry</span><span class="vc-links"><a href="https://github.com/better-ade/ade-terminal/releases/latest" class="nl">Download</a><a href="https://github.com/better-ade/ade-terminal" class="nl">Source</a></span></div>
 </article>
 <article class="lift rv vc-app">
-<div class="vc-app-h"><span class="vc-ico vc-ico-sm"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"></rect><path d="M6.5 9.5l3 2.5-3 2.5" stroke="#E04A12"></path><path d="M12 15h5"></path></svg></span><span class="vc-stack"><span class="vc-kicker">Command line</span><h3>ade</h3></span></div>
+<div class="vc-app-h"><span class="vc-ico vc-ico-sm"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"></rect><path d="M6.5 9.5l3 2.5-3 2.5" stroke="#E04A12"></path><path d="M12 15h5"></path></svg></span><span class="vc-stack"><span class="vc-kicker">Command line</span><h3>ade-cli</h3></span></div>
 <p class="vc-lede">ADE in any terminal.</p>
 <div class="vc-copyrow"><span class="vc-prompt">$</span><code id="vc-cli-cmd">{{ site.cli_install }}</code><button type="button" class="vc-copy" data-vc-copy="vc-cli-cmd">Copy</button></div>
 <div class="vc-app-foot"><span>macOS and Ubuntu</span><span class="vc-links"><a href="{{ site.cli_repo }}" class="nl">Source</a></span></div>
+</article>
+<article class="lift rv vc-app">
+<div class="vc-app-h"><span class="vc-ico vc-ico-sm"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M9 20h6M12 16v4"></path><path d="M9 10l2 2 4-4" stroke="#E04A12"></path></svg></span><span class="vc-stack"><span class="vc-kicker">Isolated computer</span><h3>ade-computer</h3></span></div>
+<p class="vc-lede">An isolated computer for ADE, in Docker.</p>
+<div class="vc-app-foot"><span>Docker · amd64 and arm64</span><span class="vc-links"><a href="{{ '/get-started/#computer' | relative_url }}" class="nl">Start it</a><a href="https://github.com/better-ade/ade-computer" class="nl">Source</a></span></div>
+</article>
+<article class="lift rv vc-app">
+<div class="vc-app-h"><span class="vc-ico vc-ico-sm"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F0F10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"></rect><path d="M2.5 8.5h19"></path><path d="M11 12l5 2.2-2.2.8-.8 2.2z" stroke="#E04A12"></path></svg></span><span class="vc-stack"><span class="vc-kicker">Browser extension</span><h3>ade-browser-extension</h3></span></div>
+<p class="vc-lede">Your agent uses the one tab you share.</p>
+<div class="vc-app-foot"><span>Chrome and Brave</span><span class="vc-links"><a href="https://chromewebstore.google.com/detail/ade-browser/jmkpcbgejknmjahabngijjcgnaodpcbj" class="nl">Chrome Web Store</a><a href="https://github.com/better-ade/ade-browser-extension" class="nl">Source</a></span></div>
 </article>
 </div>
 </div>

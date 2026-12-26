@@ -203,7 +203,8 @@ describe("numbers and versions", () => {
     expect(Object.keys(claimed).sort()).toEqual(Object.keys(dirs).sort());
     for (const [name, key] of Object.entries(dirs)) {
       const ci = readRepo(key, ".github/workflows/ci.yml");
-      const command = /command:\s*"([^"]+)"/.exec(ci)![1];
+      // A repo may run its command in shards: the shard is CI's, the command is the repo's.
+      const command = /command:\s*"([^"]+)"/.exec(ci)![1].replace(/^TEST_SHARD=\$\{\{ matrix\.shard \}\}\/\d+ /, "");
       expect(claimed[name], name).toBe(command);
     }
   });

@@ -143,14 +143,18 @@ day). Details live on Get started, the paper and the repos' READMEs.
     "Ask first". Not "watch the agent's browser": ade-brain story V6 is not merged.)
   - "Sync to hub": Each session's notes go to your hub's git repo, after a secret check. (ade-brain's `bin/session-end`
     runs `bin/sync --auto`, which refuses to commit without gitleaks.)
-- **The apps.** "The app and the command." "The tools are free and MIT. You pay your AI provider." The ADE terminal's
-  screenshot (caption: "Split panes, a live preview, and the scratchpad below."), and two cards, each one line and one
-  install command:
-  - Desktop app, "ADE terminal": A fast desktop terminal built around Claude Code.
+- **The apps.** "The apps and the command." "The tools are free and MIT. You pay your AI provider." The ADE terminal's
+  screenshot (caption: "Split panes, a live preview, and the scratchpad below."), and four cards, each one line, with one
+  install command where there is one:
+  - Desktop app, "ade-terminal": A fast desktop terminal built around Claude Code.
     `curl -fsSL https://ade.ardata.tech/install.sh | bash`. "macOS and Linux · no account, no telemetry". Download,
     Source.
-  - Command line, "ade": ADE in any terminal. The ade-cli install line. "macOS and Ubuntu".
+  - Command line, "ade-cli": ADE in any terminal. The ade-cli install line. "macOS and Ubuntu".
     Source.
+  - Isolated computer, "ade-computer": An isolated computer for ADE, in Docker. No command.
+    "Docker · amd64 and arm64". Start it, Source.
+  - Browser extension, "ade-browser-extension": Your agent uses the one tab you share. No command. "Chrome and Brave".
+    Chrome Web Store, Source.
 - **Security and governance.** "Control by default."
   - "Keys in secure storage": Keychain, pass, or a file only you can read. Agents never see them.
   - "Clients stay apart": One hub per client. Client hubs run on Claude. DeepSeek never; Gemini only with your client's

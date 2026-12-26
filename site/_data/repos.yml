@@ -26,5 +26,6 @@
   release: ade_computer
 - name: ade-terminal
   job: "The ADE terminal, the desktop app: agent status in each tab, the edits and pull request beside each session, a command guard, and <code>ade open</code>."
+- name: ade-browser-extension
 - name: ade-website
 - name: .github
