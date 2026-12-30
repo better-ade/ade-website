@@ -342,7 +342,10 @@ describe("ADE Computer is available (story W-computer-available)", () => {
 
   it("image_apps: no page says the image carries VS Code or Brave (it carries VSCodium and Chromium)", () => {
     for (const { path, doc } of CONTENT) {
-      const said = words(doc).replace(/VS Code['’]s open-source build/g, "");
+      // ADE Browser's own section names the person's browsers, not the image's (story W-browser-extension).
+      const rest = doc.cloneNode(true) as Document;
+      rest.querySelector("#browser")?.remove();
+      const said = words(rest).replace(/VS Code['’]s open-source build/g, "");
       expect(said.match(/\bVS Code\b|\bBrave\b/g) ?? [], path).toEqual([]);
     }
   });

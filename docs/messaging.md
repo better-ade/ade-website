@@ -155,6 +155,12 @@ day). Details live on Get started, the paper and the repos' READMEs.
     "Docker · amd64 and arm64". Start it, Source.
   - Browser extension, "ade-browser-extension": Your agent uses the one tab you share. No command. "Chrome and Brave".
     Chrome Web Store, Source.
+- **The browser extension** (owner, 2026-12-31; story W-browser-extension). "Your browser, one shared tab." "ADE Browser
+  lets your agent work in your own Chrome or Brave." A picture of a shared tab (caption: "A shared tab, and Stop."), and three points:
+  - Your agent asks for a tab. You check its code and share one.
+  - Each click and key press asks you first. Stop ends it at once. (Reading the shared tab does not ask: never say it does.)
+  - Automation mode, off by default: its own tabs, any site, no prompts. It never types into a password field.
+  - Buttons: "Add to Chrome or Brave" (the Chrome Web Store) and "Source". Under them: "Needs ADE on the same computer."
 - **Security and governance.** "Control by default."
   - "Keys in secure storage": Keychain, pass, or a file only you can read. Agents never see them.
   - "Clients stay apart": One hub per client. Client hubs run on Claude. DeepSeek never; Gemini only with your client's

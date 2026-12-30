@@ -16,6 +16,7 @@ import { builtPages, isRedirect, parse, readBuilt, readRepo, readSite } from "./
  * add six words: the cap was 401.
  * Story W-fde (owner, 2026-12-16: "pick A") names forward deployed engineers in the hero's sub-line: the cap is 404.
  * The apps section holds four cards (owner, 2026-12-26: ade-terminal, ade-cli, ade-computer, ade-browser-extension): the cap is 433.
+ * Story W-browser-extension (owner, 2026-12-31) gives ADE Browser a section of its own: the cap is 515.
  * Its sections are held in tests/siteVersionC.test.ts.
  */
 const home = parse(readBuilt("index.html"));
@@ -35,8 +36,8 @@ function visibleWords(doc: Document): number {
 }
 
 describe("home_word_count", () => {
-  it("the visible home page text is 433 words or fewer", () => {
-    expect(visibleWords(home)).toBeLessThanOrEqual(433);
+  it("the visible home page text is 515 words or fewer", () => {
+    expect(visibleWords(home)).toBeLessThanOrEqual(515);
   });
 });
 

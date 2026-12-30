@@ -31,7 +31,7 @@ const said = (el: Element | null) => {
 };
 const texts = (sel: string, root: ParentNode = home) => [...root.querySelectorAll(sel)].map((e) => said(e));
 
-/** The page's six sections (story W-simple), in order: the element that holds each, and its heading. Story
+/** The page's seven sections (stories W-simple, W-browser-extension), in order: the element that holds each, and its heading. Story
  * W-computer-available took the announcement bar off (owner, 2026-12-16: "do we need this on the site?"): the menu
  * comes first. */
 const SECTIONS: [string, string][] = [
@@ -40,6 +40,7 @@ const SECTIONS: [string, string][] = [
   ["main > section#how", "You own the judgment."],
   ["main > section#computer", "One ADE Computer, many engagements."],
   ["main > section#apps", "The apps and the command."],
+  ["main > section#browser", "Your browser, one shared tab."],
   ["main > section#security", "Control by default."],
   ["main > section#start", "Lead the work. Ship it verified."],
   ["footer.vc-footer", ""],
@@ -52,7 +53,7 @@ const H3S = [
 ];
 
 describe("vc_sections", () => {
-  it("the home page has its six sections in order, one h1, and each heading word for word", () => {
+  it("the home page has its seven sections in order, one h1, and each heading word for word", () => {
     const els = SECTIONS.map(([sel]) => home.querySelector(sel));
     els.forEach((e, i) => expect(e, SECTIONS[i][0]).not.toBeNull());
     for (let i = 1; i < els.length; i++) {
@@ -73,7 +74,7 @@ describe("vc_sections", () => {
       "Failing test first, then the code.", "A reviewer runs the tests, never the builder.",
     ]);
     expect(texts(".vc-eyebrow")).toEqual([
-      "ADE Computer · available now", "How it works", "The computer", "The apps", "Security and governance",
+      "ADE Computer · available now", "How it works", "The computer", "The apps", "The browser extension", "Security and governance",
     ]);
     expect(texts(".vc-header nav a")).toEqual(["Product", "How it works", "Apps", "Security", "Paper", "GitHub", "Ask us to set one up"]);
     expect(texts("#apps .vc-lede")).toEqual(["A fast desktop terminal built around Claude Code.", "ADE in any terminal.", "An isolated computer for ADE, in Docker.", "Your agent uses the one tab you share."]);
@@ -115,7 +116,7 @@ describe("vc_sections", () => {
 
   it("simple_sentence: a section's head says at most one sentence, apart from the ADE Computer's Hosted: Coming", () => {
     const heads = [...home.querySelectorAll("main .vc-head > p:not(.vc-eyebrow)")];
-    expect(heads.length).toBe(3);
+    expect(heads.length).toBe(4);
     for (const p of heads) {
       const t = said(p);
       expect(t.split(/\s+/).length, t).toBeLessThanOrEqual(p.closest("#computer") ? 25 : 16);
@@ -755,6 +756,49 @@ describe("home_terminal_card", () => {
     ]);
     expect(said(cards[0].querySelector(".vc-app-foot > span:first-child"))).toBe(TERMINAL_FOOT);
     expect(plain(messaging)).toContain(TERMINAL_FOOT);
+  });
+});
+
+/** Story W-browser-extension: each claim is held to the hub's side of the extension (ade-brain). */
+describe("browser_section", () => {
+  const sec = home.querySelector("#browser")!;
+  const points = [
+    "Your agent asks for a tab. You check its code and share one.",
+    "Each click and key press asks you first. Stop ends it at once.",
+    "Automation mode, off by default: its own tabs, any site, no prompts. It never types into a password field.",
+  ];
+
+  it("says how a tab is shared, what asks and what automation mode does, in the words of docs/messaging.md", () => {
+    expect(texts(".vc-checks li", sec)).toEqual(points);
+    const words = [...points, said(sec.querySelector(".vc-head > p:last-child")), said(sec.querySelector("figcaption")), "Needs ADE on the same computer."];
+    for (const w of words) {
+      expect(said(sec), w).toContain(w);
+      expect(plain(messaging), w).toContain(w);
+    }
+    expect(said(sec)).not.toMatch(/everything asks|every act|reading asks/i);
+  });
+
+  it("each claim is what ade-brain's main does", () => {
+    const contract = plain(readRepo("brain", ".ade/context/browser-extension.md"));
+    for (const tool of ["browser_click", "browser_type", "browser_press_key"]) expect(contract).toMatch(new RegExp(`Ask rules[^.]*${tool}`));
+    expect(contract).toContain("No read asks.");
+    expect(contract).toContain("The person's Stop");
+    expect(contract).toContain("only a stored `true` is on");
+    expect(contract).toContain("never into a password or secret field");
+    expect(plain(readRepo("brain", "README.md"))).toContain("automation mode, off by default");
+  });
+
+  it("links the store and the source, and its picture is the site's own file, sized and described", () => {
+    expect([...sec.querySelectorAll("a")].map((a) => [said(a), a.getAttribute("href")])).toEqual([
+      ["Add to Chrome or Brave", "https://chromewebstore.google.com/detail/ade-browser/jmkpcbgejknmjahabngijjcgnaodpcbj"],
+      ["Source", "https://github.com/better-ade/ade-browser-extension"],
+    ]);
+    const img = sec.querySelector("img")!;
+    expect(["src", "width", "height", "loading"].map((a) => img.getAttribute(a))).toEqual(["/assets/img/browser-shared-tab.webp", "1216", "500", "lazy"]);
+    expect(img.getAttribute("alt")!.length).toBeGreaterThan(40);
+    const bytes = readFileSync(join(BUILT, "assets/img/browser-shared-tab.webp"));
+    expect(bytes.subarray(8, 12).toString()).toBe("WEBP");
+    expect(bytes.length).toBeLessThan(150_000);
   });
 });
 
