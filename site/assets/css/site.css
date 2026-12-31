@@ -1255,6 +1255,8 @@ body.vc { background: var(--vc-bg); color: var(--vc-ink); font: 400 16px/1.55 va
 .vc-duo { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 24px; align-items: center; }
 .vc-duo-text { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 48px; }
 .vc-shot figcaption code { font-size: 13px; }
+.vc-side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.vc-side-note { font-size: 13.5px; color: var(--vc-ink-3); }
 @media (max-width: 900px) { .vc-duo, .vc-duo-text { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 
 /* The apps */
